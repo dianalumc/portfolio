@@ -96,124 +96,8 @@
   font-weight: var(--weight-regular);
 }
 
-/* Área interior del PDF: tarjeta blanca redondeada */
-.book-stage .pdf-book {
-  border-radius: 24px;
-  overflow: hidden;
-  margin: 0;
-  padding: 0;
-}
-
-/* Controles sobre fondo oscuro */
-.book-stage .book-controls {
-  padding: var(--space-small) var(--space-medium);
-}
-
-/* Botones nav/zoom flotando sobre el fondo oscuro */
-.book-stage .book-controls app-button button {
-  background: var(--white);
-  border-color: transparent;
-  color: var(--gray-dark);
-  box-shadow: 0 2px 6px rgb(0 0 0 / 0.25), 0 1px 2px rgb(0 0 0 / 0.15);
-  transition: box-shadow 0.2s ease, transform 0.15s ease, background 0.2s ease;
-}
-.book-stage .book-controls app-button button:hover:not(:disabled) {
-  background: var(--gray-pale);
-  box-shadow: 0 4px 12px rgb(0 0 0 / 0.30), 0 2px 4px rgb(0 0 0 / 0.20);
-  transform: translateY(-1px);
-  color: var(--gray-dark);
-}
-.book-stage .book-controls app-button button:disabled {
-  opacity: 0.4;
-  box-shadow: none;
-}
-
-/* Barra de progreso sobre fondo oscuro */
-.book-stage .progress-track {
-  background: rgb(255 255 255 / 0.2);
-}
-.book-stage .progress-track span {
-  background: var(--white);
-}
-
-.pdf-book {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  width: min(1360px, 100%);
-  margin: auto;
-  overflow: hidden;
-  background: var(--white);
-  perspective: 1400px;
-}
-.pdf-page {
-  position: relative;
-  display: grid;
-  min-width: 0;
-  aspect-ratio: 1;
-  place-items: center;
-  overflow: hidden;
-  background: var(--white);
-}
-.pdf-page canvas {
+app-pdf-viewer {
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  transition: transform 220ms ease;
-  transform-origin: center;
-}
-.pdf-loading {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-content: center;
-  gap: var(--space-small);
-  color: var(--gray-dark);
-  font-size: var(--size-small);
-  text-align: center;
-}
-.book-controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-small);
-  width: 100%;
-  margin: var(--space-small) auto 0;
-  position: relative;
-}
-.zoom-controls {
-  display: flex;
-  gap: var(--space-small);
-}
-.zoom-status {
-  position: absolute;
-  right: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--violet-light);
-  font-size: 14px;
-  font-weight: var(--weight-middle);
-}
-.zoom-status button {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-  text-decoration: underline;
-}
-.progress-track {
-  width: 80px;
-  height: 1px;
-  background: var(--gray-light);
-}
-.progress-track span {
-  display: block;
-  height: 1px;
-  background: var(--gray-dark);
-  transition: width 0.35s ease;
 }
 app-divider {
   display: block;
@@ -273,8 +157,8 @@ app-divider {
   cursor: pointer;
   /* sombra que da el efecto "flotando" sobre el fondo oscuro */
   box-shadow:
-    0 2px 6px rgb(0 0 0 / 0.25),
-    0 1px 2px rgb(0 0 0 / 0.15);
+    0 2px 6px rgb(var(--black-rgb) / 0.25),
+    0 1px 2px rgb(var(--black-rgb) / 0.15);
   transition: box-shadow 0.2s ease, transform 0.15s ease,
               background 0.2s ease, color 0.2s ease;
 }
@@ -287,8 +171,8 @@ app-divider {
 .portfolio-tabs button:hover:not(.active) {
   background: var(--gray-pale);
   box-shadow:
-    0 4px 12px rgb(0 0 0 / 0.30),
-    0 2px 4px rgb(0 0 0 / 0.20);
+    0 4px 12px rgb(var(--black-rgb) / 0.3),
+    0 2px 4px rgb(var(--black-rgb) / 0.2);
   transform: translateY(-1px);
 }
 
@@ -296,8 +180,8 @@ app-divider {
   background: var(--violet-light);
   color: var(--white);
   box-shadow:
-    0 4px 14px rgb(183 169 201 / 0.55),
-    0 2px 4px rgb(0 0 0 / 0.20);
+    0 4px 14px rgb(var(--violet-light-rgb) / 0.55),
+    0 2px 4px rgb(var(--black-rgb) / 0.2);
   transform: translateY(-1px);
   animation: tab-bounce 460ms cubic-bezier(0.2, 1.5, 0.4, 1) both;
 }
@@ -311,25 +195,6 @@ app-divider {
 
 
 
-.graphic-portfolio-placeholder {
-  display: grid;
-  min-height: 420px;
-  place-content: center;
-  gap: var(--space-small);
-  padding: var(--space-large);
-  background: var(--gray-pale);
-  text-align: center;
-}
-.graphic-portfolio-placeholder h3,
-.graphic-portfolio-placeholder p {
-  max-width: 520px;
-  margin: 0 auto;
-}
-.graphic-portfolio-placeholder h3 {
-  font-family: var(--font-display);
-  font-size: var(--size-medium);
-  font-weight: var(--weight-regular);
-}
 .section-heading em {
   font-style: normal;
   color: var(--gray-light);
@@ -338,20 +203,6 @@ app-divider {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--space-small);
-}
-@keyframes page-turn-forward {
-  0% {
-    opacity: 1;
-    transform: rotateY(0);
-  }
-  48% {
-    opacity: 0.72;
-    transform: rotateY(-4deg) scale(0.985);
-  }
-  100% {
-    opacity: 1;
-    transform: rotateY(0);
-  }
 }
 @keyframes tab-bounce {
   0% {
@@ -376,26 +227,6 @@ app-divider {
     letter-spacing: 0;
   }
 }
-@keyframes page-turn-backward {
-  0% {
-    opacity: 1;
-    transform: rotateY(0);
-  }
-  48% {
-    opacity: 0.72;
-    transform: rotateY(4deg) scale(0.985);
-  }
-  100% {
-    opacity: 1;
-    transform: rotateY(0);
-  }
-}
-.pdf-book.is-turning-forward {
-  animation: page-turn-forward 0.48s ease both;
-}
-.pdf-book.is-turning-backward {
-  animation: page-turn-backward 0.48s ease both;
-}
 @media (max-width: 700px) {
   .portfolio-shell {
     padding: var(--space-small);
@@ -417,12 +248,6 @@ app-divider {
     margin-right: calc(var(--space-small) * -1);
     padding: var(--space-small);
     border-radius: 24px;
-  }
-  .pdf-book {
-    grid-template-columns: 1fr;
-  }
-  .pdf-page {
-    aspect-ratio: 1 / 0.92;
   }
   .projects-section {
     margin-left: calc(var(--space-small) * -1);
@@ -446,14 +271,5 @@ app-divider {
     height: 34px;
     padding: 0 12px;
     font-size: 12px;
-  }
-  .zoom-status {
-    position: static;
-    width: 100%;
-    justify-content: center;
-    order: 3;
-  }
-  .book-controls {
-    flex-wrap: wrap;
   }
 }

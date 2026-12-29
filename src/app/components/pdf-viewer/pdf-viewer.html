@@ -1,0 +1,51 @@
+<div class="pdf-book" #bookEl>
+  <div class="pdf-page pdf-page-left">
+    <canvas
+      #leftCanvas
+      [style.transform]="'scale(' + zoom() + ')'"
+      [attr.aria-label]="'Página izquierda del portafolio' + (label ? ' ' + label : '')"
+    ></canvas>
+  </div>
+  <div class="pdf-page pdf-page-right">
+    <canvas
+      #rightCanvas
+      [style.transform]="'scale(' + zoom() + ')'"
+      [attr.aria-label]="'Página derecha del portafolio' + (label ? ' ' + label : '')"
+    ></canvas>
+  </div>
+  @if (error()) {
+    <div class="pdf-loading pdf-error">
+      No se pudo abrir el PDF<span>{{ errorMessage() }}</span>
+    </div>
+  } @else if (!pageCount()) {
+    <div class="pdf-loading">Abriendo portafolio<span>—</span></div>
+  }
+</div>
+<div class="book-controls">
+  <div class="zoom-controls" aria-label="Controles de zoom">
+    <app-button icon="pi pi-minus" variant="zoom-button" [disabled]="zoom() === 1" (pressed)="zoomOut()" />
+    <app-button icon="pi pi-refresh" variant="zoom-button" [disabled]="zoom() === 1" (pressed)="resetZoom()" />
+    <app-button icon="pi pi-plus" variant="zoom-button" [disabled]="zoom() === 1.5" (pressed)="zoomIn()" />
+  </div>
+  @if (zoomIsActive) {
+    <span class="zoom-status"
+      >Zoom {{ zoom() * 100 | number: '1.0-0' }}% activo
+      <button type="button" (click)="resetZoom()">Restablecer</button></span
+    >
+  }
+  <app-button
+    icon="pi pi-arrow-left"
+    variant="nav-button"
+    [disabled]="pageIndex() === 0 || isTurning()"
+    (pressed)="previousSpread()"
+  />
+  <div class="progress-track">
+    <span [style.width.%]="pageCount() ? ((pageIndex() + 2) / pageCount()) * 100 : 0"></span>
+  </div>
+  <app-button
+    icon="pi pi-arrow-right"
+    variant="nav-button"
+    [disabled]="!pageCount() || pageIndex() + 2 >= pageCount() || isTurning()"
+    (pressed)="nextSpread()"
+  />
+</div>

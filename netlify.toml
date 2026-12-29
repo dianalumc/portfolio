@@ -1,0 +1,12 @@
+[build]
+  command = "npm run build"
+  publish = "dist/diana-lu-portfolio/browser"
+
+[build.environment]
+  NODE_VERSION = "22.22.3"
+
+# Angular maneja las rutas: los links directos deben cargar index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

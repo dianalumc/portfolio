@@ -6,6 +6,11 @@
   --violet-light: #B7A9C9;
   --violet-dark: #412e56;
 
+  /* Canales RGB para colores que necesitan alfa, p.ej. rgb(var(--violet-light-rgb) / 0.5) */
+  --black-rgb: 0 0 0;
+  --white-rgb: 255 255 255;
+  --violet-light-rgb: 183 169 201;
+
   --font-ui: 'Google Sans', sans-serif;
   --font-display: 'Happy Monkey', cursive;
 

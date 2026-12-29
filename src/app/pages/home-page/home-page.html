@@ -38,84 +38,13 @@
         <span class="tab-raise__corner tab-raise__corner--right"></span>
       </div>
     </div>
-    @if (activePortfolio() === 'web') {
-    <div class="pdf-book" [class.is-loading]="!webPageCount()">
-      <div class="pdf-page pdf-page-left">
-        <canvas #leftCanvas [style.transform]="'scale(' + webZoom() + ')'" aria-label="Página izquierda del portafolio"></canvas>
-      </div>
-      <div class="pdf-page pdf-page-right">
-        <canvas #rightCanvas [style.transform]="'scale(' + webZoom() + ')'" aria-label="Página derecha del portafolio"></canvas>
-      </div>
-      @if (webError()) {
-        <div class="pdf-loading pdf-error">
-          No se pudo abrir el PDF<span>{{ webErrorMessage() }}</span>
-        </div>
-      } @else if (!webPageCount()) {
-        <div class="pdf-loading">Abriendo portafolio<span>—</span></div>
-      }
-    </div>
-    <div class="book-controls">
-      <div class="zoom-controls" aria-label="Controles de zoom">
-        <app-button icon="pi pi-minus" variant="zoom-button" [disabled]="webZoom() === 1" (pressed)="webZoomOut()" />
-        <app-button icon="pi pi-refresh" variant="zoom-button" [disabled]="webZoom() === 1" (pressed)="webResetZoom()" />
-        <app-button icon="pi pi-plus" variant="zoom-button" [disabled]="webZoom() === 1.5" (pressed)="webZoomIn()" />
-      </div>
-      @if (webZoomIsActive) { <span class="zoom-status">Zoom {{ webZoom() * 100 | number: '1.0-0' }}% activo <button type="button" (click)="webResetZoom()">Restablecer</button></span> }
-      <app-button
-        icon="pi pi-arrow-left"
-        variant="nav-button"
-        [disabled]="webPageIndex() === 0 || webIsTurning()"
-        (pressed)="webPreviousSpread()"
+    <app-pdf-viewer src="assets/Portafolio-Web.pdf" [hidden]="activePortfolio() !== 'web'" />
+    @if (graphicMounted()) {
+      <app-pdf-viewer
+        src="assets/Portafolio-Dise%C3%B1oGrafico.pdf"
+        label="de diseño gráfico"
+        [hidden]="activePortfolio() !== 'graphic'"
       />
-      <div class="progress-track">
-        <span [style.width.%]="webPageCount() ? ((webPageIndex() + 2) / webPageCount()) * 100 : 0"></span>
-      </div>
-      <app-button
-        icon="pi pi-arrow-right"
-        variant="nav-button"
-        [disabled]="!webPageCount() || webPageIndex() + 2 >= webPageCount() || webIsTurning()"
-        (pressed)="webNextSpread()"
-      />
-    </div>
-    } @else if (activePortfolio() === 'graphic') {
-    <div class="pdf-book" [class.is-loading]="!graphicPageCount()">
-      <div class="pdf-page pdf-page-left">
-        <canvas #leftCanvasG [style.transform]="'scale(' + graphicZoom() + ')'" aria-label="Página izquierda del portafolio de diseño gráfico"></canvas>
-      </div>
-      <div class="pdf-page pdf-page-right">
-        <canvas #rightCanvasG [style.transform]="'scale(' + graphicZoom() + ')'" aria-label="Página derecha del portafolio de diseño gráfico"></canvas>
-      </div>
-      @if (graphicError()) {
-        <div class="pdf-loading pdf-error">
-          No se pudo abrir el PDF<span>{{ graphicErrorMessage() }}</span>
-        </div>
-      } @else if (!graphicPageCount()) {
-        <div class="pdf-loading">Abriendo portafolio<span>—</span></div>
-      }
-    </div>
-    <div class="book-controls">
-      <div class="zoom-controls" aria-label="Controles de zoom">
-        <app-button icon="pi pi-minus" variant="zoom-button" [disabled]="graphicZoom() === 1" (pressed)="graphicZoomOut()" />
-        <app-button icon="pi pi-refresh" variant="zoom-button" [disabled]="graphicZoom() === 1" (pressed)="graphicResetZoom()" />
-        <app-button icon="pi pi-plus" variant="zoom-button" [disabled]="graphicZoom() === 1.5" (pressed)="graphicZoomIn()" />
-      </div>
-      @if (graphicZoomIsActive) { <span class="zoom-status">Zoom {{ graphicZoom() * 100 | number: '1.0-0' }}% activo <button type="button" (click)="graphicResetZoom()">Restablecer</button></span> }
-      <app-button
-        icon="pi pi-arrow-left"
-        variant="nav-button"
-        [disabled]="graphicPageIndex() === 0 || graphicIsTurning()"
-        (pressed)="graphicPreviousSpread()"
-      />
-      <div class="progress-track">
-        <span [style.width.%]="graphicPageCount() ? ((graphicPageIndex() + 2) / graphicPageCount()) * 100 : 0"></span>
-      </div>
-      <app-button
-        icon="pi pi-arrow-right"
-        variant="nav-button"
-        [disabled]="!graphicPageCount() || graphicPageIndex() + 2 >= graphicPageCount() || graphicIsTurning()"
-        (pressed)="graphicNextSpread()"
-      />
-    </div>
     }
   </section>
   <app-divider />

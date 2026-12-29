@@ -1,0 +1,141 @@
+:host {
+  display: block;
+}
+:host([hidden]) {
+  display: none;
+}
+
+.pdf-book {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(1360px, 100%);
+  margin: 0;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--white);
+  perspective: 1400px;
+}
+.pdf-page {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  aspect-ratio: 1;
+  place-items: center;
+  overflow: hidden;
+  background: var(--white);
+}
+.pdf-page canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 220ms ease;
+  transform-origin: center;
+}
+.pdf-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: var(--space-small);
+  color: var(--gray-dark);
+  font-size: var(--size-small);
+  text-align: center;
+}
+.book-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-small);
+  width: 100%;
+  margin: var(--space-small) auto 0;
+  padding: var(--space-small) var(--space-medium);
+  position: relative;
+}
+.zoom-controls {
+  display: flex;
+  gap: var(--space-small);
+}
+.zoom-status {
+  position: absolute;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--violet-light);
+  font-size: 14px;
+  font-weight: var(--weight-middle);
+}
+.zoom-status button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.progress-track {
+  width: 80px;
+  height: 1px;
+  background: rgb(var(--white-rgb) / 0.2);
+}
+.progress-track span {
+  display: block;
+  height: 1px;
+  background: var(--white);
+  transition: width 0.35s ease;
+}
+
+@keyframes page-turn-forward {
+  0% {
+    opacity: 1;
+    transform: rotateY(0);
+  }
+  48% {
+    opacity: 0.72;
+    transform: rotateY(-4deg) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateY(0);
+  }
+}
+@keyframes page-turn-backward {
+  0% {
+    opacity: 1;
+    transform: rotateY(0);
+  }
+  48% {
+    opacity: 0.72;
+    transform: rotateY(4deg) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateY(0);
+  }
+}
+.pdf-book.is-turning-forward {
+  animation: page-turn-forward 0.48s ease both;
+}
+.pdf-book.is-turning-backward {
+  animation: page-turn-backward 0.48s ease both;
+}
+
+@media (max-width: 700px) {
+  .pdf-book {
+    grid-template-columns: 1fr;
+  }
+  .pdf-page {
+    aspect-ratio: 1 / 0.92;
+  }
+  .zoom-status {
+    position: static;
+    width: 100%;
+    justify-content: center;
+    order: 3;
+  }
+  .book-controls {
+    flex-wrap: wrap;
+  }
+}

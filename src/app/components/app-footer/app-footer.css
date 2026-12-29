@@ -35,19 +35,6 @@
   filter: invert(1);
   width: 28px;
 }
-.footer-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-small);
-  padding: var(--space-small);
-  border-radius: 30px;
-  background: var(--gray-light);
-  color: var(--gray-dark);
-  font-weight: var(--weight-middle);
-}
-.footer-cta:hover {
-  opacity: 0.7;
-}
 @media (max-width: 700px) {
   .footer {
     align-items: flex-start;
