@@ -1,5 +1,6 @@
 import type { Metric } from '../components/stats/stats';
 import { forView } from './drafts';
+import { oeceProjects } from './oece';
 import { onpeProjects } from './onpe';
 import { promperuProjects } from './promperu';
 
@@ -110,6 +111,7 @@ export const categories: Category[] = [
 
 /** Los textos entre corchetes [COMPLETAR: ...] son datos que faltan: solo se ven en tu computadora. */
 const all: Project[] = [
+  ...oeceProjects,
   ...promperuProjects,
   ...onpeProjects,
   {

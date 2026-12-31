@@ -22,6 +22,26 @@ export interface Client {
 
 const all: Client[] = [
   {
+    slug: 'oece',
+    name: 'OECE',
+    period: 'Set. 2025 – dic. 2026',
+    kind: 'Design system · UX/UI',
+    highlight: '129 componentes · 26 productos',
+    headline: 'De un UI kit básico a un sistema común',
+    text: 'Lideré el diseño UX/UI transversal de 26 productos.',
+    role: 'Líder UX/UI transversal y Frontend',
+    metrics: [
+      { value: '129', label: 'componentes' },
+      { value: '26', label: 'productos' },
+      { value: '16', label: 'diseñadores a cargo' },
+    ],
+    projectSlugs: ['ui-kit-oece', 'seace-4'],
+    pending: [
+      { title: 'Observatorio', text: 'Salió del mismo UI kit.' },
+      { title: 'Buscador Público', text: 'Salió del mismo UI kit.' },
+    ],
+  },
+  {
     slug: 'promperu',
     name: 'PROMPERÚ',
     kind: 'Plataformas web · UX/UI',
