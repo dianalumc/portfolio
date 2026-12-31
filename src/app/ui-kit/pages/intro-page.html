@@ -6,6 +6,9 @@
   text="Sigue el método con el que trabajo un sistema de diseño, a menor escala y hecho desde cero. Lo que ves son los componentes reales de este sitio."
   [full]="true"
 >
+  @if (notice) {
+    <p lang="en"><app-tag variant="soft" icon="pi pi-globe" [label]="notice" /></p>
+  }
   <app-button actions label="Ver componentes" icon="pi pi-arrow-right" link="/ui-kit/componentes" />
   <app-kit-bento media />
 

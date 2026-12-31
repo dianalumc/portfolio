@@ -32,21 +32,11 @@
 app-spark {
   margin-left: -8px;
 }
-.round {
-  position: relative;
-  display: grid;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  place-items: center;
-  border: var(--border-control);
-  border-radius: 50%;
-  background: var(--surface);
-  color: var(--text);
-  cursor: pointer;
+.language {
+  font-weight: var(--weight-bold);
 }
-.round:hover {
-  background: var(--surface-soft);
+.theme {
+  position: relative;
 }
 .theme svg {
   width: 24px;
@@ -129,7 +119,7 @@ app-spark {
 }
 .wide {
   display: flex;
-  gap: 4px;
+  gap: var(--space-tiny);
   margin-inline: auto;
 }
 nav a {
@@ -154,20 +144,16 @@ nav a {
 .open {
   display: none;
 }
-.open i {
-  font-size: 20px;
-}
-
 .drawer-nav {
   display: grid;
   width: 100%;
-  gap: 4px;
+  gap: var(--space-tiny);
 }
 .drawer-nav a {
-  padding: 12px 20px;
+  padding: var(--space-snug) 20px;
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
-  font-size: 18px;
+  font-size: var(--size-lead);
 }
 .drawer-nav a:hover {
   background: var(--surface-soft);
@@ -182,14 +168,25 @@ nav a {
     display: none;
   }
   .open {
-    display: grid;
+    display: block;
   }
-  .topbar > .theme {
+  .language {
     margin-left: auto;
   }
 }
 /* “Escríbeme” pasa a verse solo en el panel */
 @media (max-width: 700px) {
+  /* Marca y tres botones en una sola fila */
+  .topbar,
+  .wordmark {
+    column-gap: var(--space-xsmall);
+  }
+  .heart {
+    width: 40px;
+  }
+  app-spark {
+    margin-left: -4px;
+  }
   .write {
     display: none;
   }

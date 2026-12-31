@@ -4,6 +4,15 @@
 </p>
 
 <section>
+  <h2 app-heading>Qué tan cubierto está</h2>
+  <div class="coverage">
+    <p><strong>{{ coverage }}%</strong> {{ passing }} de los {{ applicable }} criterios que aplican a este sitio ya se probaron y cumplen.</p>
+    <div class="bar" aria-hidden="true"><span [style.width.%]="coverage"></span></div>
+    <app-stats variant="inline" [metrics]="totals" [note]="totalNote" />
+  </div>
+</section>
+
+<section>
   <h2 app-heading>Qué se cuida</h2>
   <ul class="grid">
     @for (item of rules.criteria; track item.title) {
@@ -43,25 +52,36 @@
 </section>
 
 <section>
-  <h2 app-heading>Con el teclado</h2>
-  <app-data-table label="Teclas" [columns]="keyColumns" [rows]="rules.keyboard" />
-</section>
-
-<section>
-  <h2 app-heading>Por componente</h2>
-  @for (component of components; track component.id) {
+  <h2 app-heading>Más detalle</h2>
+  <div class="details">
     <details>
-      <summary>{{ component.name }}</summary>
-      <ul>
-        @for (item of component.a11y; track item) {
-          <li>{{ item }}</li>
-        }
-      </ul>
+      <summary>Qué falta</summary>
+      @for (group of missing; track group.title) {
+        <h3 app-heading size="small">{{ group.title }}</h3>
+        <ul>
+          @for (item of group.items; track item.name) {
+            <li><strong>{{ item.name }}.</strong> {{ item.text }}</li>
+          } @empty {
+            <li>Nada pendiente.</li>
+          }
+        </ul>
+      }
     </details>
-  }
-</section>
-
-<section>
-  <h2 app-heading>Cómo se revisa</h2>
-  <app-stepper [steps]="rules.review" orientation="vertical" />
+    <details>
+      <summary>Matriz WCAG 2.2, criterio por criterio</summary>
+      <app-wcag-matrix />
+    </details>
+    <details>
+      <summary>Qué cuida cada componente</summary>
+      <app-data-table label="Accesibilidad por componente" [columns]="componentColumns" [rows]="components" [cards]="true" />
+    </details>
+    <details>
+      <summary>Teclas para usar el sitio sin mouse</summary>
+      <app-data-table label="Teclas" [columns]="keyColumns" [rows]="rules.keyboard" />
+    </details>
+    <details>
+      <summary>Cómo se revisa</summary>
+      <app-stepper [steps]="rules.review" orientation="vertical" />
+    </details>
+  </div>
 </section>

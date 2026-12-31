@@ -4,13 +4,18 @@ import { DataTable } from '../../components/data-table/data-table';
 import { AppCard } from '../../components/app-card/app-card';
 import { Select } from '../../components/select/select';
 import { Stepper } from '../../components/stepper/stepper';
+import { Stats } from '../../components/stats/stats';
 import { ThemeService } from '../../theme';
 import { contrast } from '../contrast';
+import { WcagMatrix } from '../wcag-matrix';
 import { componentRules } from '../rules';
+import { criteria, Status, statuses } from '../rules/accessibility-matrix';
 import rules from '../rules/accessibility.json';
 
+const count = (status: Status) => criteria.filter((item) => item.status === status).length;
+
 @Component({
-  imports: [AppHeading, DataTable, AppCard, Select, Stepper],
+  imports: [AppHeading, DataTable, AppCard, Select, Stats, Stepper, WcagMatrix],
   selector: 'app-accessibility-page',
   templateUrl: './accessibility-page.html',
   styleUrls: ['./page.css', './accessibility-page.css'],
@@ -19,7 +24,37 @@ export class AccessibilityPage {
   private readonly theme = inject(ThemeService).theme;
 
   protected readonly rules = rules;
-  protected readonly components = componentRules;
+  /** Los totales salen de la matriz: al cambiar un estado, cambian solos. */
+  protected readonly totals = statuses.map((status) => ({ value: String(count(status)), label: status.toLowerCase() }));
+  protected readonly totalNote = `De ${criteria.length} criterios de los niveles A y AA.`;
+  protected readonly passing = count('Cumple');
+  protected readonly applicable = criteria.length - count('No aplica');
+  protected readonly coverage = Math.floor((this.passing / this.applicable) * 100);
+  protected readonly missing = [
+    {
+      title: 'Por corregir',
+      items: criteria.flatMap((item) =>
+        item.status === 'No cumple'
+          ? { name: `${item.id} ${item.name}`, text: item.missing.map(({ text }) => text).join(' ') }
+          : [],
+      ),
+    },
+    {
+      title: 'Por probar',
+      items: criteria.flatMap((item) =>
+        item.status === 'Por probar' ? { name: `${item.id} ${item.name}`, text: item.pending } : [],
+      ),
+    },
+  ];
+
+  protected readonly componentColumns = [
+    { key: 'name', label: 'Componente' },
+    { key: 'a11y', label: 'Qué cuida' },
+  ];
+  protected readonly components = componentRules.map((rule) => ({
+    name: { text: rule.name, link: `/ui-kit/componentes/${rule.id}` },
+    a11y: rule.a11y.join(' '),
+  }));
   protected readonly keyColumns = [
     { key: 'key', label: 'Tecla', kind: 'pill' as const },
     { key: 'action', label: 'Qué hace' },

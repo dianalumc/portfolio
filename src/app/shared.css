@@ -22,3 +22,13 @@ main {
 .skip-link:focus {
   transform: none;
 }
+
+/* Botones flotantes: debajo del encabezado y de los avisos */
+.floating {
+  position: fixed;
+  z-index: 9;
+  right: var(--space-small);
+  bottom: var(--space-small);
+  display: grid;
+  gap: var(--space-xsmall);
+}

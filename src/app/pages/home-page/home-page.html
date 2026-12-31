@@ -1,15 +1,15 @@
 <app-hero
-  heading="Hola, soy"
+  [heading]="t.home.greeting"
   [end]="profile.name"
-  text="Diseño UX/UI, front-end e ilustración."
-  tag="Lo mejor de dos mundos"
+  [text]="t.home.text"
+  [tag]="t.home.tag"
   tagIcon="pi pi-sparkles"
   [full]="true"
-  nextLabel="Ir a la siguiente sección"
+  [nextLabel]="t.home.next"
   (next)="goTo(next.element)"
 >
   <app-tabs
-    label="Elige una faceta"
+    [label]="t.home.tabs"
     panelId="modo"
     [tabs]="modes"
     [(value)]="modeId"
@@ -18,16 +18,16 @@
     (focusin)="stopTour()"
   />
   <p class="caption" id="modo" role="tabpanel" tabindex="0" [attr.aria-labelledby]="modeId() ? 'modo-' + modeId() : null"
-    [attr.aria-label]="modeId() ? null : 'Faceta elegida'">
+    [attr.aria-label]="modeId() ? null : t.home.tabChosen">
     {{ scene().caption }}
   </p>
 
   <ng-container ngProjectAs="[actions]">
-    <app-button label="Ver proyectos" icon="pi pi-arrow-right" link="/proyectos" />
+    <app-button [label]="t.home.seeProjects" icon="pi pi-arrow-right" link="/proyectos" />
     @if (profile.cvUrl) {
-      <app-button label="Descargar CV" icon="pi pi-download" variant="outline-button" [download]="profile.cvUrl" />
+      <app-button [label]="t.home.cv" icon="pi pi-download" variant="outline-button" [download]="profile.cvUrl" />
     } @else {
-      <app-button label="Descargar CV" icon="pi pi-download" variant="outline-button" [disabled]="true" />
+      <app-button [label]="t.home.cv" icon="pi pi-download" variant="outline-button" [disabled]="true" />
       @if (showDrafts) {
         <p class="note">[COMPLETAR: archivo PDF del CV]</p>
       }
@@ -38,7 +38,7 @@
 </app-hero>
 
 <app-container>
-  <app-section #next class="next" heading="Explora por especialidad" headingId="titulo-categorias" [reveal]="true">
+  <app-section #next class="next" [heading]="t.home.categories" headingId="titulo-categorias" [reveal]="true">
     <ul app-grid>
       @for (category of categories; track category.slug) {
         <li>
@@ -48,23 +48,23 @@
             [text]="category.description"
             [icon]="category.icon"
             [badge]="category.badge"
-            [link]="'/proyectos/' + category.slug"
+            [link]="category.link"
           />
         </li>
       }
     </ul>
   </app-section>
 
-  <app-banner id="sobre-mi" heading="Sobre mí" headingId="titulo-sobre-mi" [text]="profile.about">
-    <app-avatar media src="/assets/nanilu.webp" caption="Diseñadora e ingeniera" />
-    <app-button label="Ver portafolios en PDF" icon="pi pi-file-pdf" variant="outline-button" link="/portafolios" />
-    <app-button label="Explorar mi UI kit" icon="pi pi-th-large" variant="outline-button" link="/ui-kit" />
+  <app-banner id="sobre-mi" [heading]="t.home.aboutTitle" headingId="titulo-sobre-mi" [text]="t.home.about">
+    <app-avatar media src="/assets/nanilu.webp" [caption]="t.home.photo" />
+    <app-button [label]="t.home.seePortfolios" icon="pi pi-file-pdf" variant="outline-button" link="/portafolios" />
+    <app-button [label]="t.home.seeUiKit" icon="pi pi-th-large" variant="outline-button" link="/ui-kit" />
   </app-banner>
 
-  <app-section heading="Proyectos destacados" headingId="titulo-proyectos" [reveal]="true">
+  <app-section [heading]="t.home.featured" headingId="titulo-proyectos" [reveal]="true">
     <app-button
       action
-      [label]="'Ver todos (' + total + ')'"
+      [label]="seeAll"
       icon="pi pi-arrow-right"
       variant="outline-button"
       link="/proyectos"
@@ -81,10 +81,10 @@
 
 <app-banner
   [wide]="true"
-  heading="Hablemos de tu proyecto"
+  [heading]="t.home.contactTitle"
   headingId="titulo-contacto"
-  text="¿Tienes una idea o un producto que necesita diseño y código? Cuéntame un poco más."
+  [text]="t.home.contactText"
 >
   <app-stamp media size="large" />
-  <app-button label="Escríbeme" icon="pi pi-send" link="/contacto" />
+  <app-button [label]="t.common.write" icon="pi pi-send" link="/contacto" />
 </app-banner>

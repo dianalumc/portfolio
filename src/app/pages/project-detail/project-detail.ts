@@ -10,19 +10,22 @@ import { AppSection } from '../../components/app-section/app-section';
 import { AppStory } from '../../components/app-story/app-story';
 import { DataTable } from '../../components/data-table/data-table';
 import { HighlightBlock } from '../../components/highlight-block/highlight-block';
+import { LayerStack } from '../../components/layer-stack/layer-stack';
 import { AppCard } from '../../components/app-card/app-card';
 import { Stats } from '../../components/stats/stats';
 import { ProjectSummary } from '../../components/project-summary/project-summary';
 import { Stepper } from '../../components/stepper/stepper';
 import { categoryLabels, findProject, projects } from '../../data/projects';
+import { t } from '../../i18n/i18n';
 
 /** Plantilla única de caso de estudio: todo el contenido sale de la carpeta data. */
 @Component({
-  imports: [AppSidebar, AppBanner, AppButton, AppCard, AppGallery, AppGrid, AppHero, AppContainer, AppSection, AppStory, DataTable, HighlightBlock, Stats, ProjectSummary, Stepper],
+  imports: [AppSidebar, AppBanner, AppButton, AppCard, AppGallery, AppGrid, AppHero, AppContainer, AppSection, AppStory, DataTable, HighlightBlock, LayerStack, Stats, ProjectSummary, Stepper],
   selector: 'app-project-detail',
   templateUrl: './project-detail.html',
 })
 export class ProjectDetail {
+  protected readonly t = t;
   /** Llega desde la URL. La ruta solo coincide si el proyecto existe. */
   readonly slug = input.required<string>();
 
@@ -37,24 +40,28 @@ export class ProjectDetail {
   });
   protected readonly category = computed(() => categoryLabels(this.project()));
   protected readonly study = computed(() => this.project().caseStudy);
+  protected readonly handoff = computed(() => {
+    const layers = this.study().handoff;
+    return layers?.every(({ text }) => text) ? layers : null;
+  });
   protected readonly next = computed(
     () => projects[(projects.indexOf(this.project()) + 1) % projects.length],
   );
   protected readonly facts = computed(() => {
     const study = this.study();
     return [
-      { label: 'Cliente', value: study.client },
-      { label: /\d{4}.+\d{4}/.test(study.year) ? 'Periodo' : 'Año', value: study.year },
-      { label: 'Rol', value: study.role },
-      { label: 'Equipo', value: study.team },
+      { label: t.case.client, value: study.client },
+      { label: /\d{4}.+\d{4}/.test(study.year) ? t.case.period : t.case.year, value: study.year },
+      { label: t.case.role, value: study.role },
+      { label: t.case.team, value: study.team },
       ...(study.facts ?? []),
-      { label: 'Herramientas', value: study.tools },
+      { label: t.case.tools, value: study.tools },
     ].filter(({ value }) => value);
   });
 
   protected readonly crumbs = computed(() => [
-    { label: 'Inicio', link: '/' },
-    { label: 'Proyectos', link: '/proyectos' },
+    { label: t.case.home, link: '/' },
+    { label: t.projects.title, link: '/proyectos' },
     { label: this.project().title },
   ]);
 
@@ -64,8 +71,8 @@ export class ProjectDetail {
   ]);
 
   protected readonly comparison = [
-    { key: 'before', label: 'Antes' },
-    { key: 'proposal', label: 'Propuesta' },
-    { key: 'reason', label: 'Por qué' },
+    { key: 'before', label: t.case.before },
+    { key: 'proposal', label: t.case.proposal },
+    { key: 'reason', label: t.case.reason },
   ];
 }

@@ -39,7 +39,7 @@
   font-weight: var(--weight-regular);
 }
 .view p {
-  margin: 4px 0 var(--space-small);
+  margin: var(--space-tiny) 0 var(--space-small);
 }
 .view ul {
   margin: 0;
@@ -51,17 +51,9 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 4px 12px;
+  gap: var(--space-tiny) var(--space-snug);
   padding: 10px 0;
   border-top: 1px solid var(--line);
-}
-.view em {
-  padding: 2px 12px;
-  border-radius: var(--radius-pill);
-  background: var(--surface-soft);
-  color: var(--text);
-  font-size: var(--size-note);
-  font-style: normal;
 }
 @container (max-width: 640px) {
   .highlight {

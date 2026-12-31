@@ -1,5 +1,195 @@
 [
   {
+    "version": "0.2.0",
+    "date": "31 dic. 2026",
+    "areas": [
+      {
+        "name": "Componentes",
+        "items": [
+          {
+            "type": "Nuevo",
+            "text": "Botón flotante, menú de accesibilidad, capas apiladas y nota:",
+            "components": [
+              "fab",
+              "accessibility-menu",
+              "layer-stack",
+              "note"
+            ]
+          },
+          {
+            "type": "Cambio",
+            "text": "El aviso de error también sigue el tema claro:",
+            "components": [
+              "toast"
+            ]
+          },
+          {
+            "type": "Cambio",
+            "text": "Esquinas de 8 px:",
+            "components": [
+              "tag"
+            ]
+          },
+          {
+            "type": "Cambio",
+            "text": "La versión chica lleva fondo lila y ya no tiene línea:",
+            "components": [
+              "project-card",
+              "client-block"
+            ]
+          },
+          {
+            "type": "Cambio",
+            "text": "Línea de puntos más suave:",
+            "components": [
+              "project-summary"
+            ]
+          },
+          {
+            "type": "Nuevo",
+            "text": "Cada ficha trae un ejemplo completo para copiar."
+          },
+          {
+            "type": "Nuevo",
+            "text": "Estado de carga, que conserva el foco:",
+            "components": [
+              "button"
+            ]
+          },
+          {
+            "type": "Cambio",
+            "text": "Se nota al pasar el puntero y cuando está deshabilitado:",
+            "components": [
+              "text-field"
+            ]
+          },
+          {
+            "type": "Cambio",
+            "text": "El ícono es opcional:",
+            "components": [
+              "tabs"
+            ]
+          },
+          {
+            "type": "Nuevo",
+            "text": "Estados, medidas, notas y límites en tres fichas:",
+            "components": [
+              "button",
+              "text-field",
+              "toast"
+            ]
+          },
+          {
+            "type": "Cambio",
+            "text": "Ya se pueden usar casillas e interruptores dentro:",
+            "components": [
+              "drawer"
+            ]
+          },
+          {
+            "type": "Cambio",
+            "text": "Una sola variante de solo ícono, usada en todo el sitio:",
+            "components": [
+              "button"
+            ]
+          },
+          {
+            "type": "Cambio",
+            "text": "En claro, el aviso de éxito va en lilas; el lima queda para la explosión:",
+            "components": [
+              "toast"
+            ]
+          },
+          {
+            "type": "Cambio",
+            "text": "En celular, cada fila puede ser una tarjeta, y una celda puede llevar varias etiquetas:",
+            "components": [
+              "data-table"
+            ]
+          },
+          {
+            "type": "Cambio",
+            "text": "En celular, la portada se ve completa:",
+            "components": [
+              "project-card"
+            ]
+          },
+          {
+            "type": "Cambio",
+            "text": "El error se queda hasta cerrarlo, y ningún aviso tapa los botones flotantes:",
+            "components": [
+              "toast"
+            ]
+          },
+          {
+            "type": "Cambio",
+            "text": "Su nombre se cierra con Esc:",
+            "components": [
+              "fab"
+            ]
+          },
+          {
+            "type": "Cambio",
+            "text": "Anuncia el número de página, llega hasta la última y su avance se ve:",
+            "components": [
+              "pdf-viewer"
+            ]
+          },
+          {
+            "type": "Cambio",
+            "text": "La opción activa lleva una línea a un lado:",
+            "components": [
+              "nav-item"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "UX writing",
+        "items": [
+          {
+            "type": "Nuevo",
+            "text": "El sitio también está en inglés: los textos viven en archivos JSON, uno por idioma."
+          }
+        ]
+      },
+      {
+        "name": "Variables",
+        "items": [
+          {
+            "type": "Nuevo",
+            "text": "Radio de 8 px, tarjeta lila sin línea y línea de puntos."
+          },
+          {
+            "type": "Cambio",
+            "text": "El tema inicial es el del equipo de cada persona."
+          },
+          {
+            "type": "Nuevo",
+            "text": "Texto más grande y más contraste, desde el menú de accesibilidad."
+          },
+          {
+            "type": "Cambio",
+            "text": "El contador va en gris lila, y los espacios usan siempre la escala."
+          }
+        ]
+      },
+      {
+        "name": "Accesibilidad",
+        "items": [
+          {
+            "type": "Nuevo",
+            "text": "Resumen de lo que ya se cubre y matriz WCAG 2.2, criterio por criterio."
+          },
+          {
+            "type": "Cambio",
+            "text": "Al abrir otra página, el teclado sigue desde el inicio del contenido."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "version": "0.1.0",
     "date": "31 dic. 2026",
     "areas": [

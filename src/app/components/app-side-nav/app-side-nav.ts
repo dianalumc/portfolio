@@ -3,6 +3,7 @@ import { Component, effect, inject, input, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { Tag } from '../tag/tag';
+import { AppButton } from '../app-button/app-button';
 import { AppNavItem } from '../app-nav-item/app-nav-item';
 
 export interface SideNavItem {
@@ -16,7 +17,7 @@ export interface SideNavItem {
 
 /** Menú de una sección con muchas páginas. En desktop acompaña al bajar; en tablet y mobile se despliega. */
 @Component({
-  imports: [NgTemplateOutlet, RouterLink, AppNavItem, Tag],
+  imports: [AppButton, NgTemplateOutlet, RouterLink, AppNavItem, Tag],
   selector: 'app-side-nav',
   templateUrl: './app-side-nav.html',
   styleUrl: './app-side-nav.css',

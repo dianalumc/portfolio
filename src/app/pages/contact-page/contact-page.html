@@ -1,33 +1,33 @@
-<app-page-header heading="Hablemos de tu proyecto" text="¿Tienes una idea o un producto que necesita diseño y frontend? Cuéntame un poco más.">
+<app-page-header [heading]="t.contact.title" [text]="t.contact.text">
   <p>
-    También puedes escribirme a <a [href]="'mailto:' + profile.email">{{ profile.email }}</a> o llamarme al
+    {{ t.contact.also }} <a [href]="'mailto:' + profile.email">{{ profile.email }}</a> {{ t.contact.call }}
     <a [href]="profile.phoneHref">{{ profile.phone }}</a>.
   </p>
 </app-page-header>
 
 <app-container width="text">
   <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
-    <p>Los campos con <span aria-hidden="true">*</span><span class="sr-only">asterisco</span> son obligatorios.</p>
+    <p>{{ t.contact.requiredStart }} <span aria-hidden="true">*</span><span class="sr-only">{{ t.contact.asterisk }}</span> {{ t.contact.requiredEnd }}</p>
 
     <app-text-field
       fieldId="nombre"
-      label="Nombre"
+      [label]="t.contact.name"
       autocomplete="name"
-      error="Escribe tu nombre."
+      [error]="t.contact.nameError"
       [control]="form.controls.nombre"
     />
     <app-text-field
       fieldId="email"
-      label="Correo"
+      [label]="t.contact.email"
       type="email"
       autocomplete="email"
-      error="Usa el formato nombre&#64;correo.com."
+      [error]="t.contact.emailError"
       [control]="form.controls.email"
     />
     <app-text-field
       fieldId="mensaje"
-      label="Mensaje"
-      error="Escribe un mensaje."
+      [label]="t.contact.message"
+      [error]="t.contact.messageError"
       [multiline]="true"
       [control]="form.controls.mensaje"
     />
@@ -38,8 +38,8 @@
     <app-button
       type="submit"
       icon="pi pi-send"
-      [label]="sending() ? 'Enviando…' : 'Enviar mensaje'"
-      [disabled]="sending()"
+      [label]="sending() ? t.contact.sending : t.contact.send"
+      [loading]="sending()"
     />
   </form>
 </app-container>

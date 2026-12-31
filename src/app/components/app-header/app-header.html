@@ -1,18 +1,13 @@
 <header class="topbar shell">
-  <a class="wordmark" routerLink="/" routerLinkActive [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page" aria-label="Diana Lu, inicio">
+  <a class="wordmark" routerLink="/" routerLinkActive [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page" [attr.aria-label]="t.header.home">
     <span class="heart" aria-hidden="true"></span>
     <span>Diana Lu</span>
     <app-spark />
   </a>
   <nav class="wide" [attr.aria-label]="label()"><ng-container [ngTemplateOutlet]="menu" /></nav>
-  <button
-    type="button"
-    #toggle
-    class="round theme"
-    [class.changed]="changed()"
-    [attr.aria-label]="dark() ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'"
-    (click)="changed.set(true); themes.toggle(toggle)"
-  >
+  <app-button class="language" variant="icon-button" [attr.lang]="otherLanguage" [ariaLabel]="t.header.switchLanguage" (pressed)="switchLanguage()">{{ t.header.otherLanguage }}</app-button>
+  <span #toggle class="theme" [class.changed]="changed()">
+  <app-button variant="icon-button" [ariaLabel]="dark() ? t.header.toLight : t.header.toDark" (pressed)="changed.set(true); themes.toggle(toggle)">
     <!-- Muestra a qué modo se cambia: el sol brilla de noche; la luna espera de día -->
     @if (dark()) {
       <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
@@ -26,24 +21,17 @@
         <path class="star late" d="M20.5 9.5v2M19.5 10.5h2" />
       </svg>
     }
-  </button>
-  <app-button class="write" label="Escríbeme" icon="pi pi-heart-fill" link="/contacto" />
-  <button
-    type="button"
-    class="round open"
-    aria-label="Abrir el menú"
-    aria-haspopup="dialog"
-    (click)="drawer.open()"
-  >
-    <i class="pi pi-bars" aria-hidden="true"></i>
-  </button>
+  </app-button>
+  </span>
+  <app-button class="write" [label]="t.common.write" icon="pi pi-heart-fill" link="/contacto" />
+  <app-button class="open" variant="icon-button" icon="pi pi-bars" [ariaLabel]="t.header.openMenu" [opensPanel]="true" (pressed)="drawer.open()" />
 </header>
 
-<app-drawer #drawer label="Menú" closeLabel="Cerrar el menú">
+<app-drawer #drawer [label]="t.header.menu" [closeLabel]="t.header.closeMenu">
   <nav class="drawer-nav" [attr.aria-label]="label()" (click)="drawer.close()">
     <ng-container [ngTemplateOutlet]="menu" />
   </nav>
-  <app-button label="Escríbeme" icon="pi pi-heart-fill" link="/contacto" (click)="drawer.close()" />
+  <app-button [label]="t.common.write" icon="pi pi-heart-fill" link="/contacto" (click)="drawer.close()" />
 </app-drawer>
 
 <ng-template #menu>

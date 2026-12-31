@@ -1,7 +1,7 @@
-import { AfterViewInit, Component, ElementRef, Input, OnDestroy, ViewChild, signal } from '@angular/core';
-import { DecimalPipe } from '@angular/common';
+import { AfterViewInit, Component, ElementRef, Input, OnDestroy, ViewChild, computed, signal } from '@angular/core';
 import * as pdfjsLib from 'pdfjs-dist';
 import { AppButton } from '../app-button/app-button';
+import { fill, language, t } from '../../i18n/i18n';
 
 // Se configura una sola vez, al cargar el módulo, sea cual sea el número de visores montados.
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
@@ -16,12 +16,16 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
  * y el de diseño gráfico.
  */
 @Component({
-  imports: [DecimalPipe, AppButton],
+  imports: [AppButton],
   selector: 'app-pdf-viewer',
   templateUrl: './pdf-viewer.html',
   styleUrl: './pdf-viewer.css',
+  host: { '[attr.lang]': 'language' },
 })
 export class PdfViewer implements AfterViewInit, OnDestroy {
+  protected readonly language = language;
+  protected readonly t = t;
+  protected readonly fill = fill;
   /** Ruta del PDF, relativa a la base de la app (p.ej. "assets/Portafolio.pdf"). */
   @Input({ required: true }) src!: string;
   /** Sufijo para los aria-label de las páginas, p.ej. "de diseño gráfico". */
@@ -40,6 +44,19 @@ export class PdfViewer implements AfterViewInit, OnDestroy {
   protected readonly isTurning = signal(false);
   protected readonly zoom = signal(1);
 
+  /** Última página a la vista: la portada va sola y el final puede quedar sin pareja. */
+  protected readonly lastPage = computed(() => Math.min(this.pageCount(), this.pageIndex() + 1));
+  /** Lo que se anuncia al pasar de página. */
+  protected readonly position = computed(() => {
+    const values = { from: Math.max(1, this.pageIndex()), to: this.lastPage(), total: this.pageCount() };
+    if (!values.total) return '';
+    return fill(values.from === values.to ? t.portfolios.onePage : t.portfolios.twoPages, values);
+  });
+
+  protected pageLabel(page: number) {
+    return fill(t.portfolios.page, { page, total: this.pageCount(), name: this.label });
+  }
+
   protected get zoomIsActive() {
     return this.zoom() > 1;
   }
@@ -52,7 +69,7 @@ export class PdfViewer implements AfterViewInit, OnDestroy {
       await this.renderSpread(0);
     } catch (e) {
       this.error.set(true);
-      this.errorMessage.set(e instanceof Error ? e.message : 'Error desconocido.');
+      this.errorMessage.set(e instanceof Error ? e.message : t.portfolios.unknown);
     }
   }
 
@@ -65,7 +82,7 @@ export class PdfViewer implements AfterViewInit, OnDestroy {
   }
 
   protected async nextSpread() {
-    await this.turnTo(Math.min(this.pageCount() - 1, this.pageIndex() + 2), 'forward');
+    await this.turnTo(Math.min(this.pageCount(), this.pageIndex() + 2), 'forward');
   }
 
   protected zoomIn() {

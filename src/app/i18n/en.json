@@ -1,0 +1,272 @@
+{
+  "seo": {
+    "homeTitle": "UX/UI Design and Frontend",
+    "homeText": "Diana Lu's portfolio: UX/UI design, frontend development and graphic design.",
+    "projectsTitle": "Projects",
+    "projectsText": "Projects by Diana Lu in UX/UI, frontend and graphic design.",
+    "categoryTitle": "{category} projects",
+    "categoryText": "{category} projects by Diana Lu. {text}",
+    "caseText": "{title}: {summary} Case study by Diana Lu.",
+    "portfoliosTitle": "PDF portfolios",
+    "portfoliosText": "Diana Lu's portfolios in PDF: web design and graphic design.",
+    "contactTitle": "Contact",
+    "contactText": "Write to Diana Lu to talk about your design or frontend project."
+  },
+  "common": {
+    "skip": "Skip to content",
+    "loading": "Loading the page…",
+    "pending": "In progress",
+    "write": "Write to me",
+    "myRole": "My role:",
+    "oneProject": "{count} project",
+    "manyProjects": "{count} projects",
+    "newTab": "{label} (opens in a new tab)",
+    "closePanel": "Close panel",
+    "closeToast": "Close message",
+    "breadcrumbs": "Breadcrumbs",
+    "quickHelp": "Quick help",
+    "whatsapp": "Hi, Diana Lu. I saw your portfolio and I'd like to talk.",
+    "uiKitLanguage": "The UI kit is only in Spanish for now"
+  },
+  "header": {
+    "menuLabel": "Main",
+    "home": "Diana Lu, home",
+    "projects": "Projects",
+    "contact": "Contact",
+    "toLight": "Switch to light mode",
+    "toDark": "Switch to dark mode",
+    "otherLanguage": "ES",
+    "switchLanguage": "ES: ver este sitio en español",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menu": "Menu"
+  },
+  "footer": {
+    "portfolios": "PDF portfolios"
+  },
+  "home": {
+    "greeting": "Hi, I'm",
+    "text": "UX/UI design, frontend and illustration.",
+    "tag": "The best of both worlds",
+    "next": "Go to the next section",
+    "tabs": "Pick a side of me",
+    "tabChosen": "Selected side",
+    "seeProjects": "See projects",
+    "cv": "Download CV",
+    "categories": "Explore by specialty",
+    "aboutTitle": "About me",
+    "about": "I love both of my professions: I'm a systems engineer and a graphic designer. I bring together frontend logic and design sensibility to create products that work and make people smile.",
+    "photo": "Designer and engineer",
+    "seePortfolios": "See PDF portfolios",
+    "seeUiKit": "Explore my UI kit",
+    "featured": "Featured projects",
+    "seeAll": "See all ({count})",
+    "contactTitle": "Let's talk about your project",
+    "contactText": "Do you have an idea or a product that needs design and code? Tell me a little more.",
+    "graphicBadge": "PDF portfolio"
+  },
+  "scenes": {
+    "hello": "Hello!",
+    "otherHello": "¡Hola!",
+    "otherLanguage": "es",
+    "idle": {
+      "caption": "Pick a side and see what I do.",
+      "alt": "NaniLu, the illustrated version of Diana Lu, lying down and smiling with her hands on her face"
+    },
+    "digital": {
+      "label": "UX/UI & Frontend",
+      "caption": "Chaotic wireframes turned into code with soul.",
+      "alt": "NaniLu, the illustrated version of Diana Lu, coding on her laptop among books and coffee"
+    },
+    "graphic": {
+      "label": "Graphic design",
+      "caption": "Brands and doodles full of color and personality.",
+      "alt": "NaniLu, the illustrated version of Diana Lu, laughing with a pencil in her hand, among books and notebooks"
+    }
+  },
+  "projects": {
+    "title": "Projects",
+    "text": "Design systems, digital products, frontend and graphic pieces made with logic and heart.",
+    "filters": "Filter projects by category",
+    "all": "All",
+    "byClient": "By organization",
+    "others": "Other projects",
+    "inCategory": "{projects} in {category}",
+    "contactText": "Do you have an idea or a product that needs design and code?"
+  },
+  "categories": {
+    "ux-ui": {
+      "label": "UX/UI design",
+      "description": "Design systems, interactive flows, wireframes and accessibility."
+    },
+    "frontend": {
+      "label": "Frontend",
+      "description": "Semantic code in Angular, interactive components and smooth animations."
+    },
+    "diseno-grafico": {
+      "label": "Graphic design",
+      "description": "Branding, illustrations with personality, visual identity and editorial design."
+    }
+  },
+  "clients": {
+    "oece": {
+      "period": "Sep 2025 – Dec 2026",
+      "kind": "Design system · UX/UI",
+      "highlight": "129 components · 26 products",
+      "headline": "From a basic UI kit to a shared system",
+      "text": "I led UX/UI design across 26 products.",
+      "role": "Cross-product UX/UI and Frontend Lead",
+      "metrics": [
+        {
+          "value": "129",
+          "label": "components"
+        },
+        {
+          "value": "26",
+          "label": "products"
+        },
+        {
+          "value": "16",
+          "label": "designers led"
+        }
+      ],
+      "pending": [
+        {
+          "title": "Observatorio",
+          "text": "Built from the same UI kit."
+        },
+        {
+          "title": "Buscador Público",
+          "text": "Built from the same UI kit."
+        }
+      ]
+    },
+    "promperu": {
+      "kind": "Web platform · UX/UI",
+      "highlight": "~200 views",
+      "headline": "A platform for people who export",
+      "text": "I led the UX/UI design of PlanEx, for desktop and mobile.",
+      "role": "UX/UI Design Lead"
+    },
+    "onpe": {
+      "period": "2025",
+      "kind": "Accessibility · React",
+      "highlight": "Design and development",
+      "headline": "More people can read the same information",
+      "text": "I designed and coded the accessibility options of the Claridad portal.",
+      "role": "UX/UI design and React development"
+    }
+  },
+  "case": {
+    "sheet": "Project details",
+    "problem": "Problem",
+    "research": "Research",
+    "decisions": "Decisions",
+    "needsTable": "Design decisions: need and proposal",
+    "beforeAfter": "Before and after",
+    "beforeAfterTable": "Design decisions: before, proposal and reason",
+    "before": "Before",
+    "proposal": "Proposal",
+    "reason": "Why",
+    "guidelines": "The UX/UI guidelines",
+    "solution": "Solution",
+    "handoff": "How I handed off to development",
+    "handoffLayers": "Handoff layers",
+    "samples": "Specs for development",
+    "samplesText": "Three complete examples, made for this portfolio's UI kit.",
+    "gallery": "Gallery",
+    "products": "Products built from the UI kit",
+    "accessibility": "Accessibility",
+    "result": "Results",
+    "learnings": "What I learned",
+    "nextProject": "Next project",
+    "home": "Home",
+    "client": "Client",
+    "period": "Period",
+    "year": "Year",
+    "role": "Role",
+    "team": "Team",
+    "tools": "Tools",
+    "mine": "What I did",
+    "teamWork": "What the team did"
+  },
+  "gallery": {
+    "enlarge": "Enlarge",
+    "enlarged": "Enlarged image",
+    "close": "Close",
+    "scroll": "Image, scroll to explore it"
+  },
+  "portfolios": {
+    "title": "My portfolios",
+    "choose": "Choose a portfolio",
+    "web": "Web",
+    "graphic": "Graphic design",
+    "webName": "web",
+    "graphicName": "graphic design",
+    "download": "Download this PDF (in Spanish)",
+    "page": "Page {page} of {total} of the {name} portfolio",
+    "onePage": "Page {from} of {total}",
+    "twoPages": "Pages {from} and {to} of {total}",
+    "opening": "Opening portfolio…",
+    "failed": "The PDF could not be opened",
+    "unknown": "Unknown error.",
+    "zoom": "Zoom controls",
+    "zoomOut": "Zoom out",
+    "zoomReset": "Reset zoom",
+    "zoomIn": "Zoom in",
+    "zoomActive": "Zoom at {percent}%",
+    "previous": "Previous pages",
+    "next": "Next pages"
+  },
+  "contact": {
+    "title": "Let's talk about your project",
+    "text": "Do you have an idea or a product that needs design and frontend? Tell me a little more.",
+    "also": "You can also write to me at",
+    "call": "or call me at",
+    "requiredStart": "Fields with",
+    "asterisk": "an asterisk",
+    "requiredEnd": "are required.",
+    "name": "Name",
+    "nameError": "Enter your name.",
+    "email": "Email",
+    "emailError": "Use the format name@email.com.",
+    "message": "Message",
+    "messageError": "Write a message.",
+    "send": "Send message",
+    "sending": "Sending…",
+    "sent": "Message sent!",
+    "sentText": "Thanks for writing. I'll reply soon.",
+    "failed": "Your message could not be sent",
+    "failedText": "Your text is still here: try again or write to me at"
+  },
+  "accessibility": {
+    "title": "Accessibility",
+    "close": "Close accessibility",
+    "heading": "Adapt the site to you",
+    "saved": "Changes are saved in this browser.",
+    "fromSystem": "Your device already asks for it.",
+    "reset": "Reset",
+    "options": {
+      "text": {
+        "label": "Larger text",
+        "text": "Makes reading text bigger."
+      },
+      "contrast": {
+        "label": "More contrast",
+        "text": "Defines lines and removes soft backgrounds."
+      },
+      "cursor": {
+        "label": "Larger cursor",
+        "text": "Helps you find the pointer."
+      },
+      "links": {
+        "label": "Underline links",
+        "text": "So you can spot them without relying on color."
+      },
+      "motion": {
+        "label": "Less motion",
+        "text": "Removes animations."
+      }
+    }
+  }
+}

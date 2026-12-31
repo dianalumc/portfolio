@@ -13,10 +13,10 @@ export class TextField {
   readonly fieldId = input.required<string>();
   readonly label = input.required<string>();
   /** Dice qué hacer, no solo que hay un error. */
-  readonly error = input.required<string>();
+  readonly error = input('');
   /** Muestra el asterisco y exige el dato. */
   readonly required = input(true);
-  readonly type = input<'text' | 'email'>('text');
+  readonly type = input<'text' | 'email' | 'search'>('text');
   readonly autocomplete = input('off');
   readonly multiline = input(false);
 

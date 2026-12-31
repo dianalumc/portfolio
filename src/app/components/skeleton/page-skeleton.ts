@@ -1,12 +1,13 @@
 import { Component } from '@angular/core';
 import { AppGrid } from '../app-grid/app-grid';
+import { language, t } from '../../i18n/i18n';
 
 /** Lo que se ve si una página tarda en abrir. */
 @Component({
   imports: [AppGrid],
   selector: 'app-page-skeleton',
   template: `
-    <p class="sr-only" role="status">Cargando la página…</p>
+    <p [attr.lang]="language" class="sr-only" role="status">{{ t.common.loading }}</p>
     <div class="shell" aria-hidden="true">
       <span class="skeleton-box title"></span>
       <span class="skeleton-box text"></span>
@@ -41,4 +42,7 @@ import { AppGrid } from '../app-grid/app-grid';
     }
   `,
 })
-export class PageSkeleton {}
+export class PageSkeleton {
+  protected readonly language = language;
+  protected readonly t = t;
+}

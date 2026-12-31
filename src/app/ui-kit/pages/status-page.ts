@@ -1,4 +1,5 @@
 import { Component, computed, signal } from '@angular/core';
+import { Tag } from '../../components/tag/tag';
 import { AppHeading } from '../../components/app-heading/app-heading';
 import { DataTable } from '../../components/data-table/data-table';
 import { findRule } from '../rules';
@@ -13,27 +14,11 @@ interface PrivateStatus {
  * public/privado/estado.json, que git ignora.
  */
 @Component({
-  imports: [AppHeading, DataTable],
+  imports: [AppHeading, Tag, DataTable],
   selector: 'app-status-page',
   styleUrl: './page.css',
-  styles: `
-    .private {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0 0 12px;
-      padding: 4px 16px;
-      border-radius: var(--radius-pill);
-      background: var(--strong);
-      color: var(--on-strong);
-      font-size: 14px;
-    }
-    .private i {
-      color: var(--on-strong-accent);
-    }
-  `,
   template: `
-    <p class="private"><i class="pi pi-lock" aria-hidden="true"></i>Solo en tu computadora</p>
+    <app-tag variant="brand" icon="pi pi-lock" label="Solo en tu computadora" />
     <h1 app-heading size="title">Estado</h1>
     <p class="lead">Qué tan avanzado está cada componente y qué falta decidir.</p>
     @if (failed()) {

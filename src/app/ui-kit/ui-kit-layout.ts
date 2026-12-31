@@ -1,6 +1,8 @@
 import { Component, isDevMode } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { AppSideNav, SideNavItem } from '../components/app-side-nav/app-side-nav';
+import { Tag } from '../components/tag/tag';
+import { t } from '../i18n/i18n';
 import { Level } from './level-tag';
 import { changelog, ComponentRule, componentRules } from './rules';
 
@@ -12,12 +14,14 @@ const piecesOf = (title: string, level: Level) => ({
 });
 
 @Component({
-  imports: [AppSideNav, RouterOutlet],
+  imports: [AppSideNav, Tag, RouterOutlet],
   selector: 'app-ui-kit-layout',
   templateUrl: './ui-kit-layout.html',
   styleUrl: './ui-kit-layout.css',
 })
 export class UiKitLayout {
+  /** Aviso para quien llega desde la versión en inglés. */
+  protected readonly notice = t.common.uiKitLanguage;
   protected readonly version = changelog[0].version;
   protected readonly menu: SideNavItem[] = [
     { label: 'Novedades', link: '/ui-kit/novedades' },

@@ -1,7 +1,7 @@
 :host {
   --tone: var(--toast);
   --mix: var(--toast-mix);
-  --spark: var(--lime);
+  --spark: var(--toast-spark);
   --glow: var(--toast-glow);
   --shape: var(--radius-regular) var(--space-tiny) var(--radius-regular) var(--radius-regular);
   position: relative;
@@ -76,21 +76,8 @@ a {
   overflow-wrap: anywhere;
   text-decoration: underline;
 }
-button {
-  display: grid;
-  width: var(--space-medium);
-  height: var(--space-medium);
-  padding: 0;
-  place-items: center;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--text-soft);
-  cursor: pointer;
-}
-button:hover {
-  background: var(--surface-muted);
-  color: var(--text);
+.close {
+  --icon-button: var(--space-medium);
 }
 /* Línea de tiempo */
 .time {
@@ -199,4 +186,7 @@ path {
   .time {
     display: none;
   }
+}
+:host-context([data-a11y~='motion']) .time {
+  display: none;
 }

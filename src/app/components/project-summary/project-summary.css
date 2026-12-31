@@ -16,10 +16,12 @@ h3 {
   margin-top: var(--space-small);
   font-size: var(--size-small);
 }
+/* Puntos redondos: el borde "dotted" se ve cuadrado en tamaños chicos */
 hr {
+  height: 4px;
   margin: 0;
   border: 0;
-  border-top: 3px dotted var(--drawing);
+  background: radial-gradient(circle at 2px 2px, var(--dots) 1.5px, transparent 2px) 0 0 / 12px 4px repeat-x;
 }
 dl {
   margin: var(--space-snug) 0;

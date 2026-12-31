@@ -10,11 +10,16 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { FormControl } from '@angular/forms';
 import { DomSanitizer } from '@angular/platform-browser';
 import { AppHeading } from '../components/app-heading/app-heading';
+import { AppButton } from '../components/app-button/app-button';
+import { TextField } from '../components/text-field/text-field';
+import { AppTabs } from '../components/app-tabs/app-tabs';
 import { Checkbox } from '../components/checkbox/checkbox';
 import { Select } from '../components/select/select';
 import { demos, DemoState, DemoValue, loadingControl } from './demos';
+import { fullExample } from './example';
 import { highlight } from './highlight';
 import { findRule, isResponsive } from './rules';
 
@@ -23,7 +28,7 @@ import { findRule, isResponsive } from './rules';
  * La vista previa es un iframe para que cada tamaño use los puntos de quiebre reales.
  */
 @Component({
-  imports: [AppHeading, Checkbox, Select],
+  imports: [AppButton, TextField, AppHeading, AppTabs, Checkbox, Select],
   selector: 'app-component-demo',
   templateUrl: './component-demo.html',
   styleUrl: './component-demo.css',
@@ -44,11 +49,30 @@ export class ComponentDemo {
   protected readonly state = linkedSignal<DemoState>(() =>
     Object.fromEntries(this.controls().map(({ key, value }) => [key, value])),
   );
+  /** Un campo por cada opción que se escribe. */
+  protected readonly fields = computed(() =>
+    Object.fromEntries(this.controls().map(({ key, value }) => [key, new FormControl(String(value), { nonNullable: true })])),
+  );
+  /** Un ejemplo completo compila tal cual; lo esencial es solo la etiqueta. */
+  protected readonly views = [
+    { id: 'completo', label: 'Completo' },
+    { id: 'esencial', label: 'Esencial' },
+  ];
+  protected readonly view = signal('completo');
   protected readonly code = computed(() => {
-    const code = this.demo().code(this.state());
-    return this.state()[loadingControl.key] === true
-      ? code.replace(/^<[\w-]+/, '$& [appSkeleton]="loading"')
-      : code;
+    const { code, members, template } = this.demo();
+    // Lo que se escribe en un control no debe romper la plantilla
+    const state = Object.fromEntries(
+      Object.entries(this.state()).map(([key, value]) => [
+        key,
+        typeof value === 'string' ? value.replace(/[{}]/g, '').replace(/[&"<@]/g, (sign) => `&#${sign.charCodeAt(0)};`) : value,
+      ]),
+    );
+    const loading = state[loadingControl.key] === true;
+    const short = loading ? code(state).replace(/^<[\w-]+/, '$& [appSkeleton]="loading"') : code(state);
+    if (this.view() === 'esencial') return short;
+    const data = [members?.(state), loading && 'protected readonly loading = true;'].filter(Boolean).join('\n');
+    return fullExample(template ?? short, data);
   });
   protected readonly parts = computed(() => highlight(this.code()));
   protected readonly copied = signal('');
@@ -56,9 +80,9 @@ export class ComponentDemo {
   /** Solo lo que se adapta muestra los tamaños de pantalla. */
   protected readonly responsive = computed(() => isResponsive(findRule(this.componentId())));
   protected readonly devices = [
-    { id: 'desktop', label: 'Desktop', icon: 'pi-desktop', width: 1040 },
-    { id: 'tablet', label: 'Tablet', icon: 'pi-tablet', width: 768 },
-    { id: 'mobile', label: 'Mobile', icon: 'pi-mobile', width: 375 },
+    { id: 'desktop', label: 'Desktop', icon: 'pi pi-desktop', width: 1040 },
+    { id: 'tablet', label: 'Tablet', icon: 'pi pi-tablet', width: 768 },
+    { id: 'mobile', label: 'Mobile', icon: 'pi pi-mobile', width: 375 },
   ];
   protected readonly device = signal(innerWidth <= 700 ? 'mobile' : 'desktop');
   private readonly available = signal(1040);

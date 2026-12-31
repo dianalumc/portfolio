@@ -1,6 +1,7 @@
 import { Component, input } from '@angular/core';
 import { AppSpark } from '../app-spark/app-spark';
 import { RouterLink } from '@angular/router';
+import { t } from '../../i18n/i18n';
 
 export interface Crumb {
   label: string;
@@ -39,5 +40,5 @@ export interface Crumb {
 export class AppBreadcrumbs {
   readonly items = input.required<Crumb[]>();
   /** Nombre para lectores de pantalla. */
-  readonly label = input('Ruta de navegación');
+  readonly label = input(t.common.breadcrumbs);
 }

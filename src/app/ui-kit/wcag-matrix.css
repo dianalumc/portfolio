@@ -1,0 +1,29 @@
+:host {
+  display: block;
+}
+p,
+app-data-table,
+app-note {
+  margin: var(--space-small) 0 0;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-small);
+}
+h3 {
+  margin: var(--space-regular) 0 0;
+}
+.legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: var(--space-xsmall) var(--space-medium);
+  margin: var(--space-snug) 0 0;
+  padding: 0;
+  font-size: var(--size-note);
+  list-style: none;
+}
+.legend app-tag {
+  margin-right: var(--space-tiny);
+}

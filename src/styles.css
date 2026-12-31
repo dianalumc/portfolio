@@ -13,7 +13,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-ui);
-  font-size: 16px;
+  font-size: var(--size-small);
   font-weight: 400;
   line-height: 1.6;
   letter-spacing: 0.025em;
@@ -144,6 +144,19 @@ html:has(dialog[open]) {
 }
 [data-theme='dark']::view-transition-new(root) {
   z-index: 0;
+}
+/* Menú de accesibilidad: ver accessibility.ts */
+[data-a11y~='motion'] :is(*, *::before, *::after) {
+  animation: none !important;
+  transition: none !important;
+}
+[data-a11y~='links'] a:not(.solid-button, .outline-button, app-fab a) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+[data-a11y~='cursor'],
+[data-a11y~='cursor'] * {
+  cursor: url('/assets/cursor.svg') 4 3, auto !important;
 }
 @media (prefers-reduced-motion: reduce) {
   *,

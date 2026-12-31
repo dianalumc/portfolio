@@ -11,12 +11,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
     <script>
-      // Oscuro por defecto; si la persona eligió claro, se aplica antes de pintar la página
-      let tema = 'dark';
+      // El tema que eligió la persona o, si no eligió, el de su equipo. Va antes de pintar la página
+      let tema;
       try {
-        if (localStorage.getItem('tema') === 'light') tema = 'light';
+        tema = localStorage.getItem('tema');
       } catch {}
+      if (tema !== 'light' && tema !== 'dark')
+        tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       document.documentElement.dataset.theme = tema;
+      // El idioma: el de ?lang=, el que eligió antes o español. La vista previa del UI kit va en español
+      const direccion = new URL(location.href);
+      let idioma = direccion.searchParams.get('lang');
+      try {
+        if (idioma === 'es' || idioma === 'en') {
+          localStorage.setItem('idioma', idioma);
+          direccion.searchParams.delete('lang');
+          history.replaceState(null, '', direccion);
+        } else idioma = localStorage.getItem('idioma');
+      } catch {}
+      document.documentElement.lang = idioma === 'en' && !location.pathname.startsWith('/ui-kit/vista/') ? 'en' : 'es';
+      // Los ajustes del menú de accesibilidad
+      try {
+        document.documentElement.dataset.a11y = localStorage.getItem('accesibilidad') ?? '';
+      } catch {}
     </script>
   </head>
   <body>

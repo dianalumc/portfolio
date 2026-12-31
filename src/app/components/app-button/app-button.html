@@ -1,28 +1,33 @@
 @if (link !== null) {
-  <a [routerLink]="link" [class]="variant" [attr.aria-label]="ariaLabel">
-    <i [class]="icon" aria-hidden="true"></i>
-    @if (label) {
-      <span>{{ label }}</span>
-    }
-  </a>
+  <a [routerLink]="link" [class]="variant" [attr.aria-label]="ariaLabel"><ng-container [ngTemplateOutlet]="content" /></a>
+} @else if (href !== null) {
+  <a [href]="href" target="_blank" rel="noopener" [class]="variant" [attr.aria-label]="ariaLabel"><ng-container [ngTemplateOutlet]="content" /></a>
 } @else if (download !== null) {
-  <a [href]="download" download [class]="variant" [attr.aria-label]="ariaLabel">
-    <i [class]="icon" aria-hidden="true"></i>
-    @if (label) {
-      <span>{{ label }}</span>
-    }
-  </a>
+  <a [href]="download" download [class]="variant" [attr.aria-label]="ariaLabel"><ng-container [ngTemplateOutlet]="content" /></a>
 } @else {
   <button
     [type]="type"
     [class]="variant"
     [disabled]="disabled"
     [attr.aria-label]="ariaLabel"
-    (click)="pressed.emit()"
+    [attr.aria-disabled]="loading || null"
+    [attr.aria-busy]="loading || null"
+    [attr.aria-expanded]="expanded"
+    [attr.aria-haspopup]="opensPanel ? 'dialog' : null"
+    (click)="press($event)"
   >
-    <i [class]="icon" aria-hidden="true"></i>
-    @if (label) {
-      <span>{{ label }}</span>
-    }
+    <ng-container [ngTemplateOutlet]="content" />
   </button>
 }
+
+<ng-template #content>
+  @if (loading) {
+    <i class="pi pi-spinner pi-spin" aria-hidden="true"></i>
+  } @else if (icon) {
+    <i [class]="icon" aria-hidden="true"></i>
+  }
+  <ng-content />
+  @if (label) {
+    <span>{{ label }}</span>
+  }
+</ng-template>

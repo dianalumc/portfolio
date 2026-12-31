@@ -1,0 +1,733 @@
+[
+  {
+    "slug": "seace-4",
+    "title": "SEACE 4.0",
+    "headline": "SEACE 4.0: from checking documents by hand to a traceable digital flow",
+    "summary": "Prototype of the public procurement system.",
+    "tags": [
+      "UX/UI leadership",
+      "Prototyping",
+      "Research"
+    ],
+    "caseStudy": {
+      "intro": "I led the prioritized base prototype of SEACE 4.0, Peru's public procurement system, to validate it with users and public entities before development.",
+      "note": "For confidentiality, this case uses illustrations and does not show real screens. The project is on hold.",
+      "metrics": [
+        {
+          "label": "screens, by the whole team"
+        },
+        {
+          "label": "events with public entities"
+        },
+        {
+          "label": "entities represented at each event"
+        }
+      ],
+      "client": "OECE",
+      "year": "2025 – 2026",
+      "role": "Cross-product UX/UI Lead",
+      "team": "On Execution: 2 UX designers. Also, 4 to 5 analysts and 2 users.",
+      "tools": "Figma, an in-house design system and Angular",
+      "myWork": [
+        "Base prototype: structure and patterns",
+        "Complete Preparatory Actions module",
+        "Complete Selection module"
+      ],
+      "teamWork": [
+        "Execution module: 2 UX designers adapted it from the base prototype",
+        "Analysts and users shared their knowledge of the process"
+      ],
+      "problem": [
+        "Much of the selection process was done by hand: documents were checked one by one and official records were put together in Excel. Contract execution barely existed in digital form.",
+        "This took time, made errors easier and made it hard to track what had been reviewed and what had been flagged."
+      ],
+      "research": [
+        {
+          "title": "Primary users",
+          "text": "They explained their day-to-day flows to us."
+        },
+        {
+          "title": "Public entities",
+          "text": "They saw the prototype's progress at three events and commented on it as future users."
+        },
+        {
+          "title": "Finding",
+          "text": "Selection and Execution shared the same need: to submit, review and score requirements."
+        }
+      ],
+      "decisions": [
+        "These were the main decisions and why we made them."
+      ],
+      "comparison": [
+        {
+          "before": "Documents checked by hand",
+          "proposal": "Attach each document to its matching requirement",
+          "reason": "Know what was submitted and what is missing"
+        },
+        {
+          "before": "Scattered remarks",
+          "proposal": "Comment on or flag a specific requirement",
+          "reason": "Make clear what needs to be fixed"
+        },
+        {
+          "before": "Scores calculated by hand",
+          "proposal": "Calculate the total when there is a formula",
+          "reason": "Reduce errors"
+        },
+        {
+          "before": "Ranking put together manually",
+          "proposal": "Generate the list based on the score",
+          "reason": "Show the result clearly"
+        },
+        {
+          "before": "Official records in Excel",
+          "proposal": "Generate the record at the end, with the remarks",
+          "reason": "Avoid typing the information again"
+        }
+      ],
+      "highlight": {
+        "title": "What users made us change",
+        "text": "We had planned one file per requirement, but the regulation also allows submitting several together. Some people upload 15 requirements separately and others a single 15-page PDF. I designed two ways to review so that both count equally.",
+        "views": [
+          {
+            "title": "Linked view",
+            "text": "Each file opens from its requirement.",
+            "rows": [
+              {
+                "label": "Requirement 1",
+                "detail": "requirement-1.pdf"
+              },
+              {
+                "label": "Requirement 2",
+                "detail": "requirement-2.pdf"
+              },
+              {
+                "label": "Requirement 3",
+                "detail": "requirement-3.pdf"
+              }
+            ]
+          },
+          {
+            "title": "Free view",
+            "text": "A button shows every uploaded document, regardless of the requirement.",
+            "rows": [
+              {
+                "label": "requirements-1-to-3.pdf",
+                "detail": "3 requirements"
+              },
+              {
+                "label": "requirement-4.pdf",
+                "detail": "1 requirement"
+              }
+            ]
+          }
+        ],
+        "caption": "Concept illustration. These are not real SEACE screens.",
+        "after": "They also told us that uploads sometimes failed because of file size. We worked out with OTI how much space each user could have to store their documents."
+      },
+      "solution": [
+        "One pattern for two moments of the process: one party submits its requirements and the other reviews, comments on and scores them.",
+        "My base prototype defined the structure and patterns, so that the three modules felt like a single system.",
+        "The team also evaluated artificial intelligence proposals to support parts of the process. I don't go into detail for confidentiality."
+      ],
+      "steps": [
+        {
+          "title": "Submit",
+          "text": "Documents are attached."
+        },
+        {
+          "title": "Review",
+          "text": "Each requirement is commented on or flagged."
+        },
+        {
+          "title": "Score",
+          "text": "The system calculates scores and ranks results."
+        },
+        {
+          "title": "Record",
+          "text": "It is generated at the end, with the remarks."
+        }
+      ],
+      "result": [
+        "A shared pattern for submitting and scoring requirements in Selection and Execution.",
+        "Special document upload cases found before reaching production.",
+        "The evaluation was qualitative, because the project is on hold. When it resumes, I would measure review time per case file, scoring errors and how often a record has to be corrected."
+      ],
+      "learnings": [
+        {
+          "title": "First the base, then the modules",
+          "text": "I wouldn't start all the modules in parallel: every change in one affected the others, and we ended up with four versions of the prototypes. Today I would first close the shared components and patterns, and validate one complete flow."
+        },
+        {
+          "title": "Regulation is also a design requirement",
+          "text": "Checking from the start the different ways it allows avoids designing only for the ideal case."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "ui-kit-oece",
+    "title": "OECE UI kit",
+    "headline": "From a basic UI kit to",
+    "headlineEnd": "a shared system",
+    "summary": "Components and libraries for 26 products.",
+    "tags": [
+      "Design system",
+      "UX/UI leadership",
+      "Angular"
+    ],
+    "caseStudy": {
+      "intro": "I received a UI kit with 30 to 40 components and led its growth to 129, with guidelines and Angular libraries.",
+      "note": "For confidentiality, this case does not show real components or screens.",
+      "metrics": [
+        {
+          "before": "From 30–40 to",
+          "label": "components in the library"
+        },
+        {
+          "label": "components with usage specs"
+        },
+        {
+          "label": "UX rules"
+        },
+        {
+          "label": "standard patterns and screen flows"
+        },
+        {
+          "label": "versions released in six months"
+        },
+        {
+          "label": "automated tests, all passing"
+        }
+      ],
+      "metricsNote": "Figures for the SEACE library, as of December 31, 2026.",
+      "client": "OECE",
+      "year": "September 2025 to December 2026",
+      "role": "Cross-product UX/UI and Frontend Lead",
+      "team": "16 UX designers, plus development and QA",
+      "tools": "Figma, Angular, PrimeNG and Angular Material",
+      "facts": [
+        {
+          "label": "Scope",
+          "value": "26 digital products"
+        },
+        {
+          "label": "Library",
+          "value": "129 components in Angular"
+        },
+        {
+          "label": "Guidelines",
+          "value": "932 UX rules, 13 patterns and 12 screen flows"
+        },
+        {
+          "label": "Accessibility",
+          "value": "WCAG 2.2, levels A and AA, as a reference"
+        }
+      ],
+      "myWork": [
+        "Leading the design team",
+        "Leading the guidelines and the library",
+        "Creating most of the new components, based on the general base flow",
+        "Managing the UI kit and its rules",
+        "Wireframes"
+      ],
+      "teamWork": [
+        "UX design of each module",
+        "Other team members also contributed code, components and reviews"
+      ],
+      "problem": [
+        "There was already a UI kit, but it was basic. Components were missing, so each module drew the same thing in a different way. There was no shared structure either, and no one had looked for patterns."
+      ],
+      "decisions": [
+        "Besides adding components, we defined UX/UI guidelines so that every module worked with the same rules.",
+        {
+          "title": "A single source of rules",
+          "text": "The guidelines live in one place and the other projects inherit them."
+        },
+        {
+          "title": "Progress levels",
+          "text": "Each component says whether it is closed or still being defined, and what it is missing."
+        },
+        {
+          "title": "Tracking and versions",
+          "text": "Pending work is logged and every change is shared with the team."
+        }
+      ],
+      "guidelines": [
+        {
+          "title": "Atoms and molecules",
+          "text": "Base pieces and their combinations."
+        },
+        {
+          "title": "Patterns",
+          "text": "Solutions for recurring cases."
+        },
+        {
+          "title": "Flows",
+          "text": "Steps of each task."
+        },
+        {
+          "title": "Usage rules",
+          "text": "When and how to use each piece."
+        },
+        {
+          "title": "Data types",
+          "text": "How each piece of data is shown and entered."
+        },
+        {
+          "title": "UX writing",
+          "text": "How texts are written."
+        }
+      ],
+      "solution": [
+        "One path from the rule to the product."
+      ],
+      "steps": [
+        {
+          "title": "Guidelines",
+          "text": "The shared rules."
+        },
+        {
+          "title": "UI kit",
+          "text": "The designed components."
+        },
+        {
+          "title": "Angular libraries",
+          "text": "The components in code."
+        },
+        {
+          "title": "Products",
+          "text": "Each module's UX applies them."
+        }
+      ],
+      "handoff": [
+        {
+          "title": "Figma",
+          "text": "UI Kit as the single source of design"
+        },
+        {
+          "title": "Tokens",
+          "text": "Colors, typography and spacing shared with the code"
+        },
+        {
+          "title": "Specifications",
+          "text": "States, behavior and usage of each component"
+        },
+        {
+          "title": "Notes",
+          "text": "303 rules on data, events and behavior"
+        },
+        {
+          "title": "Assets",
+          "text": "About 1,300 icons available"
+        },
+        {
+          "title": "Documentation",
+          "text": "Interactive demos, code to copy and release notes for each version"
+        },
+        {
+          "title": "Code",
+          "text": "Angular library, 7 templates and 12 flows with demos"
+        }
+      ],
+      "samples": [
+        {
+          "title": "Button",
+          "text": "An action, with its six states."
+        },
+        {
+          "title": "Text field",
+          "text": "A field, with its error and sizes."
+        },
+        {
+          "title": "Toast",
+          "text": "A message, with its timing and limits."
+        }
+      ],
+      "demo": {
+        "title": "Want to see a UI kit from the inside?",
+        "text": "I can't show OECE's. This portfolio has its own: it follows the same method, on a smaller scale and from scratch.",
+        "label": "See this portfolio's UI kit"
+      },
+      "products": [
+        {
+          "title": "SEACE",
+          "text": "The product I joined OECE for."
+        },
+        {
+          "title": "Observatorio",
+          "badge": "Mostly my design"
+        },
+        {
+          "title": "Buscador Público",
+          "badge": "Mostly my design"
+        }
+      ],
+      "result": [
+        "The UI kit went from 30–40 to 129 components. We released 31 versions in six months, while it was being created. Each one explained what changed and how to update.",
+        "Situations that came up screen after screen now have a single way to be solved: 13 patterns and 12 flows with demos.",
+        "The system is still maturing: 72 components have usage specs and, of those, 10 are closed."
+      ],
+      "accessibility": [
+        "We used WCAG 2.2, levels A and AA, as a reference. Components include screen reader labels, visible focus and keyboard use."
+      ],
+      "learnings": [
+        {
+          "title": "Negotiating without losing the design",
+          "text": "Sometimes users didn't want to let go of their idea. I learned to talk with them until we found a solution that fit what they needed and also worked."
+        },
+        {
+          "title": "A design system needs governance",
+          "text": "Adding components is not enough: you need clear rules to use them, change them and grow the system in an orderly way."
+        }
+      ],
+      "handoffText": "My handoff didn't end in Figma: it went all the way to a component that already worked."
+    }
+  },
+  {
+    "slug": "peru-expert",
+    "title": "Perú Expert",
+    "summary": "Platform for exporting services from Peru.",
+    "tags": [
+      "UX/UI design",
+      "Responsive"
+    ],
+    "images": [
+      {
+        "alt": "Perú Expert screens on laptop and phone: sign-up for exporters, clients and freelancers, and login."
+      }
+    ],
+    "caseStudy": {
+      "role": "UX/UI and responsive design",
+      "myWork": [
+        "UX/UI design",
+        "Responsive adaptation"
+      ],
+      "client": "Marca Perú",
+      "solution": [
+        "A platform with login and sign-up for exporters, clients and freelancers, with a choice of sectors of interest and a mobile version."
+      ]
+    }
+  },
+  {
+    "slug": "planex",
+    "title": "PlanEx",
+    "headline": "PlanEx: exporting without relying on contacts abroad",
+    "summary": "Free advisory platform for exporters.",
+    "tags": [
+      "UX/UI design",
+      "Responsive"
+    ],
+    "images": [
+      {
+        "alt": "PlanEx screens on laptop and phone: home, market analysis, SWOT matrix, virtual class and company profile."
+      }
+    ],
+    "caseStudy": {
+      "intro": "I led the UX/UI design of PlanEx, a PROMPERÚ platform that helps Peruvian exporters build their export plan. It took about 200 views, for desktop and mobile, in around three months.",
+      "metrics": [
+        {
+          "label": "views for desktop and mobile"
+        },
+        {
+          "label": "exporters interviewed by phone"
+        },
+        {
+          "label": "months of work"
+        }
+      ],
+      "client": "PROMPERÚ, through Fosbury",
+      "role": "UX/UI Design Lead",
+      "team": "2 people",
+      "tools": "Figma",
+      "myWork": [
+        "Interviews",
+        "Flows",
+        "UX/UI design",
+        "Responsive adaptation"
+      ],
+      "teamLabel": "What my manager did",
+      "teamWork": [
+        "Approved the proposals",
+        "Contributed ideas"
+      ],
+      "problem": [
+        "Several exporters had already sold abroad, but they found it very hard to get information. Sometimes they got no reply, or had to sort it out through friends abroad.",
+        "PROMPERÚ wanted to make that process easier and encourage more people to export."
+      ],
+      "research": [
+        {
+          "title": "PROMPERÚ users",
+          "text": "They explained to me how the export process worked."
+        },
+        {
+          "title": "Exporters",
+          "text": "I received about 20 contacts and talked on the phone with around 10. They exported spirits, grains and other products. They also told me about their experience at events."
+        },
+        {
+          "title": "Finding",
+          "text": "The problem was not a lack of interest. They lacked clear information, gathered in one place."
+        }
+      ],
+      "needs": {
+        "need": "What they needed to know",
+        "proposal": "What we proposed",
+        "rows": [
+          {
+            "need": "Whether they could ship by air or by sea",
+            "proposal": "Guidance on the means of transport"
+          },
+          {
+            "need": "How much it would cost",
+            "proposal": "Cost calculation"
+          },
+          {
+            "need": "Who to ship their product with",
+            "proposal": "Companies they could use"
+          },
+          {
+            "need": "Which taxes applied to them",
+            "proposal": "Calculation based on their industry"
+          },
+          {
+            "need": "How to keep their accounts and see their progress",
+            "proposal": "Accounting and statistics module"
+          }
+        ]
+      },
+      "solution": [
+        "A platform that brings together the information and calculations needed to plan an export. It also includes market analysis, a SWOT matrix, virtual classes and a company profile.",
+        "I designed it for desktop and mobile, following PROMPERÚ's brand guidelines."
+      ],
+      "result": [
+        "About 200 final views, delivered on schedule.",
+        "A single platform for questions that used to depend on several sources and contacts.",
+        "The platform required a login, so it is shown here with images of the design."
+      ],
+      "learnings": [
+        {
+          "title": "Understanding the subject is part of design",
+          "text": "Exporting was new to me. I had to learn about transport, costs and taxes in a short time, before I could simplify them for others."
+        },
+        {
+          "title": "A big project demands order",
+          "text": "It was my first project of this size. It taught me to lead, prioritize and keep consistency on a short deadline."
+        },
+        {
+          "title": "What I would do differently today",
+          "text": "I would test with exporters halfway through the project and at the end, not just interview them at the start. I would also include accessibility from the beginning, which was not part of the brief back then."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "simulador-financiero",
+    "title": "Simulador Financiero",
+    "summary": "Cost simulator and financial assessment.",
+    "tags": [
+      "UX/UI design",
+      "Responsive"
+    ],
+    "images": [
+      {
+        "alt": "Financial simulator and assessment screens on laptop and phone: product selection, payment methods, financing and analysis."
+      }
+    ],
+    "caseStudy": {
+      "role": "UX/UI and responsive design",
+      "myWork": [
+        "UX/UI design",
+        "Responsive adaptation"
+      ],
+      "client": "PROMPERÚ",
+      "solution": [
+        "A simulator of payment methods, financing, guarantees and money transfers, and a financial assessment, with a mobile version."
+      ]
+    }
+  },
+  {
+    "slug": "claridad",
+    "title": "Claridad",
+    "headline": "Claridad: more people can read the same information",
+    "summary": "Accessibility options for an ONPE portal.",
+    "tags": [
+      "Accessibility",
+      "UX/UI design",
+      "React"
+    ],
+    "caseStudy": {
+      "intro": "I designed and coded in React the accessibility options of Claridad, an ONPE portal that was already well established. I also prepared its texts to be translated into Indigenous languages of Peru.",
+      "client": "ONPE",
+      "year": "2025",
+      "role": "UX/UI design and React development",
+      "team": "Solo work",
+      "tools": "React",
+      "myWork": [
+        "Design of the accessibility options",
+        "React development",
+        "Preparing the texts for translation"
+      ],
+      "problem": [
+        "The portal was already defined and its content was not supposed to change. The challenge was to let more people read and understand it, without redesigning it."
+      ],
+      "needs": {
+        "need": "Need",
+        "proposal": "What I did",
+        "rows": [
+          {
+            "need": "Reading with low vision",
+            "proposal": "An option to enlarge the text"
+          },
+          {
+            "need": "Telling content apart more easily",
+            "proposal": "High contrast mode"
+          },
+          {
+            "need": "Finding the pointer",
+            "proposal": "A more visible cursor"
+          },
+          {
+            "need": "Reading in another language",
+            "proposal": "Texts separated into JSON files, ready to translate [COMPLETAR: ¿a 4 lenguas originarias? Confirmar cuáles]"
+          }
+        ]
+      },
+      "solution": [
+        "A set of options that each person turns on as needed. Because the texts now live outside the code, a language can be added without rebuilding the screens."
+      ],
+      "feature": {
+        "title": "A portal ready for more languages",
+        "text": "The texts were written inside the code. I moved them all to JSON files, one per language, without changing the content. This way, the portal can be shown in Spanish or in an Indigenous language, and translators work only with the texts.",
+        "image": {
+          "alt": "A page block with a switch between Spanish and an Indigenous language. Next to it, the JSON file for each language, with the texts of the title, the paragraph and the button."
+        },
+        "caption": "Concept illustration. This is not a real Claridad screen."
+      },
+      "result": [
+        "The options were built into an existing portal, respecting its content and identity. No user testing was done."
+      ],
+      "learnings": [
+        "Accessibility can also be added to a finished product. Today I would test it with people who use screen readers and with speakers of each language."
+      ]
+    }
+  },
+  {
+    "slug": "agrosur",
+    "title": "AgroSur",
+    "summary": "Website for a Peruvian corn exporter.",
+    "tags": [
+      "UX/UI design",
+      "Web development",
+      "Responsive"
+    ],
+    "images": [
+      {
+        "alt": "Presentation of the Agro Sur Perú site: logo, palette, typefaces, home page, products page and mobile version."
+      }
+    ],
+    "caseStudy": {
+      "client": "Agro Sur Perú",
+      "role": "UX/UI design and web development",
+      "myWork": [
+        "UX/UI design",
+        "Web development",
+        "Responsive adaptation"
+      ],
+      "solution": [
+        "A site with Home, About us, Products and Contact sections, a contact form and a mobile version."
+      ]
+    }
+  },
+  {
+    "slug": "muxsalu",
+    "title": "MuxsaLu",
+    "summary": "Visual identity, mascot and packaging for a pastry shop.",
+    "tags": [
+      "Identity",
+      "Art direction",
+      "Editorial"
+    ],
+    "images": [
+      {
+        "alt": "Muxsa Lu identity: logo, color palette, patterns and versions of the brand mark."
+      },
+      {
+        "alt": "Muxsa Lu applications: stationery, typefaces, Miski the mascot, brandbook, packaging, social media, sign and product menu."
+      }
+    ],
+    "caseStudy": {
+      "client": "Muxsa Lu [COMPLETAR: ¿cliente o marca propia?]",
+      "year": "2025",
+      "role": "Identity, art direction and editorial design",
+      "myWork": [
+        "Identity and art direction",
+        "Illustration of Miski, the mascot",
+        "Packaging: cupcake box and chocolate box",
+        "Social media: profile picture, cover and post template"
+      ],
+      "solution": [
+        "An identity system with logo, palette, patterns, typefaces, mascot and brandbook, applied to stationery, packaging and social media."
+      ]
+    }
+  },
+  {
+    "slug": "plastimet",
+    "title": "Plastimet",
+    "headline": "Plastimet: from catalog to quote",
+    "summary": "Informative website with a product catalog and quote tool.",
+    "tags": [
+      "UX/UI design",
+      "Web development",
+      "Responsive",
+      "Quote tool"
+    ],
+    "images": [
+      {
+        "alt": "Presentation of the Plastimet site: logo, palette, typefaces, home, catalog by category, company page and quote tool on mobile."
+      }
+    ],
+    "caseStudy": {
+      "intro": "I designed and coded the Plastimet website, from the home page to the quote tool, so that customers can find a product and request a quote in the same place.",
+      "client": "Plastimet",
+      "role": "UX/UI design and web development",
+      "tools": "PHP, JavaScript and a database",
+      "myWork": [
+        "User interviews and testing",
+        "UX/UI design",
+        "Web development",
+        "Responsive adaptation",
+        "Database",
+        "Quote tool"
+      ],
+      "problem": [
+        "The company had many products, each with its own code. It needed to show them in an organized way and receive quote requests from the website."
+      ],
+      "research": [
+        "I did interviews and testing with users. [COMPLETAR: qué no entendieron o qué cambiaste después]"
+      ],
+      "decisions": [
+        {
+          "title": "Catalog with a database",
+          "text": "Each product has a photo, name and code."
+        },
+        {
+          "title": "Simple quote tool",
+          "text": "The customer picks their products and the request reaches the company by email."
+        },
+        {
+          "title": "Brand first",
+          "text": "I respected Plastimet's identity and used the photos we were given."
+        }
+      ],
+      "solution": [
+        "An informative platform with a product catalog by category, a quote tool and a mobile version."
+      ],
+      "result": [
+        "A complete, mobile-friendly website with a catalog and quote requests. [COMPLETAR: enlace, si sigue publicada]"
+      ],
+      "learnings": [
+        "Today I would handle that much information in a lighter way: a search with filters, loading in parts and optimized images."
+      ]
+    }
+  }
+]

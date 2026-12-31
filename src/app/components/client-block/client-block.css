@@ -103,9 +103,11 @@ a.summary:focus-visible {
 }
 .cover app-tag {
   position: absolute;
-  bottom: var(--space-snug);
+  /* Sobre el borde: así no tapa la portada */
+  bottom: 0;
   left: var(--space-small);
   margin: 0;
+  translate: 0 50%;
 }
 .summary-body {
   padding: var(--space-regular);
@@ -115,6 +117,7 @@ a.summary:focus-visible {
   font-size: var(--size-title);
 }
 .summary-body app-tag {
+  --tag-wrap: normal; /* si no entra en una línea, ocupa dos */
   margin-top: var(--space-small);
 }
 .draft {

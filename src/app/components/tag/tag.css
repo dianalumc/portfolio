@@ -5,11 +5,11 @@
   display: inline-block;
   padding: var(--space-xsmall) var(--space-snug);
   border: var(--border);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-tiny);
   color: var(--on-tag);
   font-size: var(--size-note);
   line-height: 1;
-  white-space: nowrap;
+  white-space: var(--tag-wrap, nowrap);
 }
 
 i {

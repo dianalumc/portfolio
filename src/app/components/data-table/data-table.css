@@ -48,14 +48,69 @@ a {
   overflow-wrap: normal;
   white-space: nowrap;
   font-family: monospace;
-  font-size: 14px;
+  font-size: var(--size-note);
 }
-.pill {
-  display: inline-block;
-  padding: 2px 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-pill);
-  background: var(--surface);
-  font-size: 14px;
+/* Varias etiquetas en una celda */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-tiny);
+}
+/* Filas con mucho texto: letra y espacios más chicos, para ver todas las columnas */
+.cards :is(th, td) {
+  padding: var(--space-snug);
+  font-size: var(--size-note);
+}
+.cards td:last-child {
+  min-width: 0;
+}
+.label {
+  display: none;
+}
+@media (max-width: 700px) {
+  .cards {
+    overflow: visible;
+    border: 0;
+    background: none;
+  }
+  .cards :is(table, tbody, tr, td) {
+    display: block;
+  }
+  .cards thead {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+  .cards tr {
+    padding: var(--space-small);
+    border: var(--border);
+    border-radius: var(--radius-medium) 0 var(--radius-medium) 0;
+    background: var(--surface);
+  }
+  .cards tr + tr {
+    margin-top: var(--space-small);
+  }
+  .cards td {
+    padding: 0;
+    font-size: inherit;
+  }
+  .cards td + td {
+    margin-top: var(--space-snug);
+  }
+  .cards td:first-child {
+    font-weight: var(--weight-middle);
+  }
+  .cards td:first-child .label {
+    display: none;
+  }
+  .cards .label {
+    display: block;
+    color: var(--text-soft);
+    font-size: var(--size-note);
+  }
+}
+.short {
   white-space: nowrap;
 }

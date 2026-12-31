@@ -1,0 +1,32 @@
+:host {
+  --icon-button: var(--touch);
+  position: relative;
+  display: block;
+}
+/* El nombre sale a la izquierda, sin mover el botón */
+span {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + var(--space-xsmall));
+  padding: var(--space-xsmall) var(--space-snug);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius-tiny);
+  background: var(--surface);
+  font-size: var(--size-note);
+  line-height: 1.2;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  translate: 0 -50%;
+  visibility: hidden;
+  white-space: nowrap;
+}
+/* Une el nombre con el botón: el puntero puede pasar de uno al otro */
+span::after {
+  position: absolute;
+  inset: 0 calc(-1 * var(--space-xsmall)) 0 100%;
+  content: '';
+}
+:host(:not(.dismissed)) :is(app-button:is(:hover, :has(:focus-visible)) + span, span:hover) {
+  opacity: 1;
+  visibility: visible;
+}

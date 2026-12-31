@@ -19,7 +19,7 @@
     ],
     "a11y": [
       "Si solo muestra un ícono, ariaLabel es obligatorio.",
-      "Mide 48 px de alto; la versión de ícono, 40 px.",
+      "Mide 48 px de alto; la de solo ícono, 44 px.",
       "Si lleva a otra página es un enlace; si ejecuta una acción, un botón."
     ],
     "api": [
@@ -37,7 +37,7 @@
       },
       {
         "name": "variant",
-        "type": "solid-button | outline-button | nav-button | zoom-button",
+        "type": "solid-button | outline-button | icon-button",
         "default": "solid-button",
         "text": "Aspecto."
       },
@@ -46,6 +46,12 @@
         "type": "boolean",
         "default": "false",
         "text": "Impide usarlo."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "text": "La acción sigue en curso: muestra que carga y no deja repetirla."
       },
       {
         "name": "ariaLabel",
@@ -70,6 +76,24 @@
         "type": "evento",
         "default": "",
         "text": "Avisa que se presionó."
+      },
+      {
+        "name": "href",
+        "type": "string | null",
+        "default": "null",
+        "text": "Enlace a otro sitio; se abre en otra pestaña."
+      },
+      {
+        "name": "expanded",
+        "type": "boolean | null",
+        "default": "null",
+        "text": "Si muestra u oculta algo, dice si está abierto."
+      },
+      {
+        "name": "opensPanel",
+        "type": "boolean",
+        "default": "false",
+        "text": "Avisa que abre un panel."
       }
     ],
     "tokens": [
@@ -82,10 +106,157 @@
       "--text-brand"
     ],
     "usedIn": [
-      "Inicio",
-      "Casos de estudio",
-      "Contacto",
-      "Portafolios en PDF"
+      "Todo el sitio"
+    ],
+    "handoff": {
+      "states": [
+        {
+          "id": "normal",
+          "name": "Normal",
+          "text": "Fondo lavanda y texto tinta."
+        },
+        {
+          "id": "hover",
+          "name": "Hover",
+          "text": "El fondo se aclara."
+        },
+        {
+          "id": "focus",
+          "name": "Foco",
+          "text": "Línea de 3 px, separada 3 px. Solo aparece con el teclado."
+        },
+        {
+          "id": "disabled",
+          "name": "Deshabilitado",
+          "text": "Borde punteado y sin sombra. No recibe el foco."
+        },
+        {
+          "id": "loading",
+          "name": "Carga",
+          "text": "El ícono gira y el texto dice qué pasa. Conserva el foco."
+        },
+        {
+          "name": "Error",
+          "text": "No tiene. El error se explica junto al campo o en un Toast."
+        }
+      ],
+      "sizes": [
+        {
+          "name": "Alto mínimo",
+          "desktop": "48 px",
+          "mobile": "Igual"
+        },
+        {
+          "name": "Solo ícono",
+          "desktop": "44 × 44 px",
+          "mobile": "Igual"
+        },
+        {
+          "name": "Espacio interior",
+          "desktop": "8 px arriba y abajo, 24 px a los lados",
+          "mobile": "Igual"
+        },
+        {
+          "name": "Entre ícono y texto",
+          "desktop": "12 px",
+          "mobile": "Igual"
+        },
+        {
+          "name": "Texto",
+          "desktop": "16 px, peso 500",
+          "mobile": "Igual"
+        },
+        {
+          "name": "Ancho",
+          "desktop": "El de su texto",
+          "mobile": "El de su texto; si no entra, pasa a otra línea"
+        }
+      ],
+      "notes": [
+        {
+          "title": "Textos largos",
+          "text": "El texto pasa a otra línea y el botón crece en alto. No se corta ni lleva puntos suspensivos."
+        },
+        {
+          "title": "Sin datos",
+          "text": "Sin icon no deja un hueco. Sin label, ariaLabel es obligatorio."
+        },
+        {
+          "title": "Errores",
+          "text": "Si la acción falla, quita loading para que se pueda intentar otra vez."
+        }
+      ],
+      "limits": [
+        "Con link, href o download es un enlace: disabled y loading no le aplican.",
+        "No tiene una versión de ancho completo.",
+        "El texto de carga lo pone la página: loading no lo cambia solo."
+      ]
+    }
+  },
+  {
+    "id": "fab",
+    "name": "Floating button",
+    "selector": "app-fab",
+    "atomic": "Átomo",
+    "summary": "Deja una acción siempre a mano, encima de la página.",
+    "when": [
+      "Para una ayuda que sirve en cualquier página, como escribir por WhatsApp."
+    ],
+    "do": [
+      "Usar dos como máximo.",
+      "Ponerlo en la esquina inferior derecha."
+    ],
+    "dont": [
+      "Usarlo para la acción principal de una página: para eso está Button.",
+      "Tapar con él un botón o un campo."
+    ],
+    "a11y": [
+      "Su nombre se ve al pasar el puntero o con el foco, y lo lee el lector de pantalla.",
+      "El nombre se oculta con Esc.",
+      "Si abre otra pestaña, lo avisa.",
+      "Mide 48 px."
+    ],
+    "api": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "obligatorio",
+        "text": "Nombre del botón."
+      },
+      {
+        "name": "icon",
+        "type": "string",
+        "default": "''",
+        "text": "Clase de PrimeIcons. Un ícono propio va como contenido."
+      },
+      {
+        "name": "href",
+        "type": "string",
+        "default": "''",
+        "text": "Enlace; se abre en otra pestaña."
+      },
+      {
+        "name": "opensPanel",
+        "type": "boolean",
+        "default": "false",
+        "text": "Avisa que abre un panel."
+      },
+      {
+        "name": "pressed",
+        "type": "evento",
+        "default": "",
+        "text": "Avisa que se presionó."
+      }
+    ],
+    "tokens": [
+      "--touch",
+      "--surface",
+      "--glass-line",
+      "--radius-tiny",
+      "--size-note"
+    ],
+    "usedIn": [
+      "Todo el sitio"
     ]
   },
   {
@@ -139,7 +310,7 @@
       "--on-tag",
       "--tag-fill",
       "--haze-lilac",
-      "--radius-pill"
+      "--radius-tiny"
     ],
     "usedIn": [
       "Inicio",
@@ -148,90 +319,6 @@
       "Casos de estudio",
       "UI kit"
     ]
-  },
-  {
-    "id": "stamp",
-    "name": "Stamp",
-    "selector": "app-stamp",
-    "atomic": "Átomo",
-    "summary": "Un guiño con humor, como un sello puesto a mano.",
-    "when": [
-      "Para cerrar una página con un toque personal, junto a la invitación a escribir."
-    ],
-    "do": [
-      "Usarlo una sola vez por página.",
-      "Ponerlo donde no tape texto."
-    ],
-    "dont": [
-      "Repetirlo sobre cada tarjeta: pierde la gracia y ensucia.",
-      "Usarlo como si fuera una certificación o la aprobación de un cliente.",
-      "Poner en él un dato que no esté escrito en otra parte.",
-      "Recortarlo, cambiarle los colores o ponerlo a menos de 176 px."
-    ],
-    "a11y": [
-      "Es decorativo: los lectores de pantalla lo omiten.",
-      "Se mueve apenas, y queda quieto si la persona pide menos movimiento.",
-      "En modo oscuro va sobre un círculo lila, porque su línea es oscura."
-    ],
-    "api": [
-      {
-        "name": "size",
-        "type": "medium | large",
-        "default": "medium",
-        "text": "176 px o 260 px. Más chico, el texto no se lee."
-      }
-    ],
-    "tokens": [
-      "--brand",
-      "--shadow-soft"
-    ],
-    "usedIn": [
-      "Inicio"
-    ],
-    "brand": true
-  },
-  {
-    "id": "avatar",
-    "name": "Avatar",
-    "selector": "app-avatar",
-    "atomic": "Átomo",
-    "summary": "Imagen redonda con un texto corto.",
-    "when": [
-      "Para presentar a una persona o a la mascota."
-    ],
-    "do": [
-      "Usar una imagen con la cara al centro."
-    ],
-    "dont": [
-      "Ponerle texto importante solo a la imagen."
-    ],
-    "a11y": [
-      "La imagen es de adorno: lo que importa está en el texto."
-    ],
-    "api": [
-      {
-        "name": "src",
-        "type": "string",
-        "default": "obligatorio",
-        "text": "Imagen."
-      },
-      {
-        "name": "caption",
-        "type": "string",
-        "default": "obligatorio",
-        "text": "Texto de abajo."
-      }
-    ],
-    "tokens": [
-      "--brand",
-      "--detail",
-      "--haze-lilac"
-    ],
-    "usedIn": [
-      "Inicio"
-    ],
-    "skeleton": "[appSkeleton]=\"loading\"",
-    "brand": true
   },
   {
     "id": "checkbox",
@@ -419,6 +506,53 @@
     ]
   },
   {
+    "id": "note",
+    "name": "Note",
+    "selector": "app-note",
+    "atomic": "Átomo",
+    "summary": "Aclara algo sin interrumpir la lectura.",
+    "when": [
+      "Al pie de una ilustración, para decir que no es una pantalla real.",
+      "Al final de una sección, para aclarar su alcance."
+    ],
+    "do": [
+      "Escribir una o dos frases.",
+      "Ponerla junto a lo que aclara."
+    ],
+    "dont": [
+      "Usarla para un error: para eso está el mensaje del campo o el toast.",
+      "Poner ahí algo que la persona necesita para avanzar."
+    ],
+    "a11y": [
+      "Es texto normal: se lee en orden y no interrumpe.",
+      "El ícono es de adorno y se oculta al lector de pantalla."
+    ],
+    "api": [
+      {
+        "name": "text",
+        "type": "string",
+        "default": "obligatorio",
+        "text": "La aclaración."
+      },
+      {
+        "name": "icon",
+        "type": "string",
+        "default": "sin ícono",
+        "text": "Clase de PrimeIcons."
+      }
+    ],
+    "tokens": [
+      "--surface-muted",
+      "--text-soft",
+      "--size-note",
+      "--radius-tiny"
+    ],
+    "usedIn": [
+      "Casos de estudio",
+      "UI kit"
+    ]
+  },
+  {
     "id": "badge",
     "name": "Badge",
     "selector": "app-badge",
@@ -460,43 +594,6 @@
     "usedIn": [
       "Filter chips"
     ]
-  },
-  {
-    "id": "spark",
-    "name": "Spark",
-    "selector": "app-spark",
-    "atomic": "Átomo",
-    "summary": "La estrellita de la marca. Brilla un poco al pasar el puntero.",
-    "when": [
-      "Junto al nombre Diana Lu.",
-      "Al inicio de un subtítulo o como enlace al inicio."
-    ],
-    "do": [
-      "Usarla chica, una vez por título o por nombre.",
-      "Usarla en lila. En los subtítulos del modo oscuro va en lima.",
-      "Si lleva a otra página, darle un nombre para lectores de pantalla."
-    ],
-    "dont": [
-      "Cambiar su forma o ponerle borde.",
-      "Llenar una pantalla de estrellitas.",
-      "Ponerla junto a otro ícono en el mismo título."
-    ],
-    "a11y": [
-      "Es de adorno: un lector de pantalla no la lee.",
-      "Con menos movimiento activado, no brilla."
-    ],
-    "api": [],
-    "tokens": [
-      "--icon",
-      "--heading-mark"
-    ],
-    "usedIn": [
-      "Header",
-      "Footer",
-      "Heading",
-      "Breadcrumbs"
-    ],
-    "brand": true
   },
   {
     "id": "heading",
@@ -611,7 +708,7 @@
       {
         "name": "error",
         "type": "string",
-        "default": "obligatorio",
+        "default": "sin error",
         "text": "Mensaje si el dato no es válido."
       },
       {
@@ -622,7 +719,7 @@
       },
       {
         "name": "type",
-        "type": "text | email",
+        "type": "text | email | search",
         "default": "text",
         "text": "Tipo de dato."
       },
@@ -648,8 +745,93 @@
       "--text"
     ],
     "usedIn": [
-      "Contacto"
-    ]
+      "Contacto",
+      "UI kit"
+    ],
+    "handoff": {
+      "states": [
+        {
+          "id": "normal",
+          "name": "Normal",
+          "text": "Borde gris con contraste de 3:1 o más."
+        },
+        {
+          "id": "hover",
+          "name": "Hover",
+          "text": "El borde pasa a lila."
+        },
+        {
+          "id": "focus",
+          "name": "Foco",
+          "text": "Línea de 3 px, separada 3 px."
+        },
+        {
+          "id": "disabled",
+          "name": "Deshabilitado",
+          "text": "Borde punteado. Se activa desde el FormControl."
+        },
+        {
+          "id": "error",
+          "name": "Error",
+          "text": "Borde rojo de 2 px y un texto que dice cómo corregirlo."
+        },
+        {
+          "name": "Carga",
+          "text": "No tiene. Mientras se envía, la carga la muestra Button."
+        }
+      ],
+      "sizes": [
+        {
+          "name": "Alto del campo",
+          "desktop": "52 px",
+          "mobile": "Igual"
+        },
+        {
+          "name": "Texto largo",
+          "desktop": "6 líneas; se puede estirar",
+          "mobile": "Igual"
+        },
+        {
+          "name": "Espacio interior",
+          "desktop": "12 px arriba y abajo, 16 px a los lados",
+          "mobile": "Igual"
+        },
+        {
+          "name": "Entre etiqueta y campo",
+          "desktop": "8 px",
+          "mobile": "Igual"
+        },
+        {
+          "name": "Lugar del error",
+          "desktop": "24 px, siempre reservado",
+          "mobile": "Igual"
+        },
+        {
+          "name": "Ancho",
+          "desktop": "El del lugar donde se pone",
+          "mobile": "Todo el ancho"
+        }
+      ],
+      "notes": [
+        {
+          "title": "Textos largos",
+          "text": "La etiqueta y el error pasan a otra línea. Lo que se escribe se desplaza dentro del campo."
+        },
+        {
+          "title": "Sin datos",
+          "text": "Empieza vacío, sin texto de ejemplo adentro. Si es obligatorio, lo marca el asterisco."
+        },
+        {
+          "title": "Errores",
+          "text": "Se muestra al salir del campo o al enviar, nunca mientras se escribe por primera vez."
+        }
+      ],
+      "limits": [
+        "Muestra un solo mensaje de error, aunque fallen varias reglas.",
+        "No tiene texto de ayuda debajo ni contador de caracteres.",
+        "Solo acepta los tipos text, email y search."
+      ]
+    }
   },
   {
     "id": "select",
@@ -938,13 +1120,13 @@
     "name": "Toast",
     "selector": "app-toast",
     "atomic": "Molécula",
-    "summary": "Avisa si una acción salió bien o falló, y se va solo.",
+    "summary": "Avisa si una acción salió bien, y se va solo, o si falló, y se queda hasta cerrarlo.",
     "when": [
       "Después de una acción que la persona acaba de hacer, como enviar un formulario."
     ],
     "do": [
       "Decir qué pasó en el título y qué sigue en la frase.",
-      "Dar más tiempo si hay más que leer o un enlace.",
+      "Dejar el error a la vista hasta que la persona lo cierre.",
       "Ofrecer otra forma de lograrlo cuando algo falla."
     ],
     "dont": [
@@ -956,7 +1138,8 @@
       "El éxito se anuncia sin interrumpir (role=\"status\"); el error, de inmediato (role=\"alert\").",
       "La línea se detiene con el puntero o el foco encima, para leer con calma.",
       "Con menos movimiento no hay línea ni “plop”: solo aparece y se va.",
-      "El tipo se reconoce por el ícono y el texto, no solo por el color."
+      "El tipo se reconoce por el ícono y el texto, no solo por el color.",
+      "Sale al lado o encima de los botones flotantes, sin taparlos, y se cierra con Esc."
     ],
     "api": [
       {
@@ -986,7 +1169,7 @@
       {
         "name": "duration",
         "type": "number",
-        "default": "4500",
+        "default": "4500; 0 si es error",
         "text": "Milisegundos a la vista. Con 0 se queda hasta cerrarlo."
       }
     ],
@@ -994,14 +1177,92 @@
       "--danger",
       "--glow-danger",
       "--brand",
-      "--surface",
+      "--toast-surface",
       "--toast",
       "--toast-mix",
       "--toast-glow"
     ],
     "usedIn": [
       "Contacto"
-    ]
+    ],
+    "handoff": {
+      "states": [
+        {
+          "id": "normal",
+          "name": "Normal: éxito",
+          "text": "Fondo lila en claro y tinta en oscuro."
+        },
+        {
+          "id": "hover",
+          "name": "Hover",
+          "text": "La X se marca y la línea de tiempo se detiene."
+        },
+        {
+          "id": "focus",
+          "name": "Foco",
+          "text": "Va a la X o al enlace, y también detiene el tiempo."
+        },
+        {
+          "id": "error",
+          "name": "Error",
+          "text": "Borde e ícono rojos. Se anuncia de inmediato."
+        },
+        {
+          "name": "Deshabilitado",
+          "text": "No tiene: un aviso solo se lee o se cierra."
+        },
+        {
+          "name": "Carga",
+          "text": "No tiene: sale cuando la acción ya terminó."
+        }
+      ],
+      "sizes": [
+        {
+          "name": "Ancho",
+          "desktop": "380 px como máximo",
+          "mobile": "El de la pantalla, menos 16 px a cada lado"
+        },
+        {
+          "name": "Distancia al borde",
+          "desktop": "24 px",
+          "mobile": "16 px"
+        },
+        {
+          "name": "Espacio interior",
+          "desktop": "16 px",
+          "mobile": "Igual"
+        },
+        {
+          "name": "Botón de cerrar",
+          "desktop": "32 × 32 px",
+          "mobile": "Igual"
+        },
+        {
+          "name": "Tiempo a la vista",
+          "desktop": "4,5 segundos si salió bien; un error se queda",
+          "mobile": "Igual"
+        }
+      ],
+      "notes": [
+        {
+          "title": "Textos largos",
+          "text": "Crece en alto y no corta el texto. Si pasa de dos frases, conviene dejarlo hasta que se cierre."
+        },
+        {
+          "title": "Sin datos",
+          "text": "Necesita type, title y message. Sin link, no deja un hueco."
+        },
+        {
+          "title": "Errores",
+          "text": "Dice qué falló y ofrece otra forma de lograrlo. Lo que la persona escribió no se borra."
+        }
+      ],
+      "limits": [
+        "Hay un solo aviso a la vez: el nuevo reemplaza al anterior.",
+        "app-toaster va una sola vez, en el componente raíz.",
+        "No guarda un historial de avisos."
+      ]
+    }
   },
   {
     "id": "stats",
@@ -1469,7 +1730,8 @@
     "do": [
       "Poner primero la columna que identifica la fila.",
       "Usar títulos de columna de una a tres palabras.",
-      "Usar etiquetas para lo que se compara de un vistazo, como el nivel."
+      "Usar etiquetas para lo que se compara de un vistazo, como el nivel.",
+      "Usar tarjetas en celular si las filas llevan mucho texto."
     ],
     "dont": [
       "Usarla para ordenar el diseño de una página.",
@@ -1491,13 +1753,19 @@
         "name": "columns",
         "type": "TableColumn[]",
         "default": "obligatorio",
-        "text": "Clave, título y tipo: text, code o pill."
+        "text": "Clave, título y tipo: text, code, pill o short."
       },
       {
         "name": "rows",
         "type": "TableRow[]",
         "default": "obligatorio",
-        "text": "Datos. Una celda puede llevar un enlace o una etiqueta."
+        "text": "Datos. Una celda puede llevar un enlace, una etiqueta o varias."
+      },
+      {
+        "name": "cards",
+        "type": "boolean",
+        "default": "false",
+        "text": "En celular, cada fila pasa a ser una tarjeta."
       }
     ],
     "tokens": [
@@ -1511,6 +1779,7 @@
       "--surface-soft"
     ],
     "usedIn": [
+      "Casos de estudio",
       "UI kit"
     ],
     "skeleton": "[appSkeleton]=\"loading\""
@@ -1774,7 +2043,7 @@
         "name": "compact",
         "type": "boolean",
         "default": "false",
-        "text": "Versión chica, para Client block."
+        "text": "Versión chica, con fondo lila y sin línea, para Client block."
       }
     ],
     "tokens": [
@@ -1783,10 +2052,63 @@
       "--radius-large",
       "--surface",
       "--text",
-      "--text-brand"
+      "--text-brand",
+      "--card-soft"
     ],
     "usedIn": [
       "Proyectos"
+    ],
+    "skeleton": "[appSkeleton]=\"loading\""
+  },
+  {
+    "id": "client-block",
+    "name": "Client block",
+    "selector": "app-client-block",
+    "atomic": "Organismo",
+    "summary": "Agrupa los proyectos hechos en una misma entidad.",
+    "when": [
+      "Completo: cuando hay dos o más proyectos de la misma entidad.",
+      "Resumen: para presentar la entidad en una tarjeta que lleva a su bloque."
+    ],
+    "do": [
+      "Ordenar los proyectos por importancia.",
+      "Mostrar en el resumen un solo dato, y que sea real."
+    ],
+    "dont": [
+      "Repetir en el bloque lo que ya dicen las tarjetas.",
+      "Poner un bloque dentro de otro."
+    ],
+    "a11y": [
+      "El título del bloque le da nombre al artículo."
+    ],
+    "api": [
+      {
+        "name": "client",
+        "type": "Client",
+        "default": "obligatorio",
+        "text": "Entidad, cifras, proyectos y pendientes."
+      },
+      {
+        "name": "compact",
+        "type": "boolean",
+        "default": "false",
+        "text": "Muestra solo el resumen."
+      }
+    ],
+    "tokens": [
+      "--detail",
+      "--glass",
+      "--glass-line",
+      "--shadow-soft",
+      "--haze-lilac",
+      "--icon",
+      "--line-control",
+      "--radius-large",
+      "--text-soft"
+    ],
+    "usedIn": [
+      "Inicio (resumen)",
+      "Proyectos (completo)"
     ],
     "skeleton": "[appSkeleton]=\"loading\""
   },
@@ -1840,12 +2162,61 @@
       "--icon",
       "--size-note",
       "--text-soft",
-      "--drawing"
+      "--dots"
     ],
     "usedIn": [
       "Casos de estudio"
     ],
     "skeleton": "[appSkeleton]=\"loading\""
+  },
+  {
+    "id": "layer-stack",
+    "name": "Layer stack",
+    "selector": "app-layer-stack",
+    "atomic": "Organismo",
+    "summary": "Muestra capas apiladas y explica una a la vez.",
+    "when": [
+      "Para partes que se apoyan una en otra, como una entrega a desarrollo."
+    ],
+    "do": [
+      "Ordenar las capas de arriba hacia abajo.",
+      "Resaltar una sola."
+    ],
+    "dont": [
+      "Usarlo para pasos en orden: para eso está Stepper.",
+      "Escribir más de dos frases por capa."
+    ],
+    "a11y": [
+      "Se recorre con las flechas, Inicio y Fin.",
+      "En celular todos los textos están a la vista, sin tocar nada.",
+      "Con menos movimiento, la capa cambia sin animarse."
+    ],
+    "api": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "obligatorio",
+        "text": "Nombre del conjunto."
+      },
+      {
+        "name": "layers",
+        "type": "{ title, text, accent? }[]",
+        "default": "obligatorio",
+        "text": "Las capas, de arriba hacia abajo."
+      }
+    ],
+    "tokens": [
+      "--layer",
+      "--layer-side",
+      "--drawing",
+      "--lime",
+      "--brand",
+      "--card",
+      "--text-brand"
+    ],
+    "usedIn": [
+      "Casos de estudio"
+    ]
   },
   {
     "id": "gallery",
@@ -1976,6 +2347,7 @@
     ],
     "a11y": [
       "Cada botón tiene nombre y se usa con teclado.",
+      "Al pasar de página se anuncia el número.",
       "Las páginas son imágenes: un lector de pantalla no lee su texto. Por eso hace falta la descarga."
     ],
     "api": [
@@ -1999,58 +2371,6 @@
     ],
     "usedIn": [
       "Portafolios"
-    ],
-    "skeleton": "[appSkeleton]=\"loading\""
-  },
-  {
-    "id": "client-block",
-    "name": "Client block",
-    "selector": "app-client-block",
-    "atomic": "Organismo",
-    "summary": "Agrupa los proyectos hechos en una misma entidad.",
-    "when": [
-      "Completo: cuando hay dos o más proyectos de la misma entidad.",
-      "Resumen: para presentar la entidad en una tarjeta que lleva a su bloque."
-    ],
-    "do": [
-      "Ordenar los proyectos por importancia.",
-      "Mostrar en el resumen un solo dato, y que sea real."
-    ],
-    "dont": [
-      "Repetir en el bloque lo que ya dicen las tarjetas.",
-      "Poner un bloque dentro de otro."
-    ],
-    "a11y": [
-      "El título del bloque le da nombre al artículo."
-    ],
-    "api": [
-      {
-        "name": "client",
-        "type": "Client",
-        "default": "obligatorio",
-        "text": "Entidad, cifras, proyectos y pendientes."
-      },
-      {
-        "name": "compact",
-        "type": "boolean",
-        "default": "false",
-        "text": "Muestra solo el resumen."
-      }
-    ],
-    "tokens": [
-      "--detail",
-      "--glass",
-      "--glass-line",
-      "--shadow-soft",
-      "--haze-lilac",
-      "--icon",
-      "--line-control",
-      "--radius-large",
-      "--text-soft"
-    ],
-    "usedIn": [
-      "Inicio (resumen)",
-      "Proyectos (completo)"
     ],
     "skeleton": "[appSkeleton]=\"loading\""
   },
@@ -2148,6 +2468,36 @@
     ],
     "usedIn": [
       "Header, en tablet y mobile"
+    ]
+  },
+  {
+    "id": "accessibility-menu",
+    "name": "Accessibility menu",
+    "selector": "app-accessibility-menu",
+    "atomic": "Organismo",
+    "summary": "Deja que cada persona adapte el sitio a lo que necesita.",
+    "when": [
+      "Una sola vez, disponible en todo el sitio."
+    ],
+    "do": [
+      "Aplicar cada cambio al instante y recordarlo.",
+      "Respetar lo que el equipo ya pide."
+    ],
+    "dont": [
+      "Usarlo para reemplazar una base accesible: es una ayuda extra.",
+      "Agregar ajustes que no se hayan probado."
+    ],
+    "a11y": [
+      "El panel mantiene el foco dentro, se cierra con Esc y lo devuelve al botón.",
+      "Si el equipo pide menos movimiento o más contraste, el ajuste aparece activado y no se apaga."
+    ],
+    "api": [],
+    "tokens": [
+      "--text-soft",
+      "--size-note"
+    ],
+    "usedIn": [
+      "Todo el sitio"
     ]
   },
   {
@@ -2419,5 +2769,126 @@
     "usedIn": [
       "Casos de estudio"
     ]
+  },
+  {
+    "id": "stamp",
+    "name": "Stamp",
+    "selector": "app-stamp",
+    "atomic": "Átomo",
+    "summary": "Un guiño con humor, como un sello puesto a mano.",
+    "when": [
+      "Para cerrar una página con un toque personal, junto a la invitación a escribir."
+    ],
+    "do": [
+      "Usarlo una sola vez por página.",
+      "Ponerlo donde no tape texto."
+    ],
+    "dont": [
+      "Repetirlo sobre cada tarjeta: pierde la gracia y ensucia.",
+      "Usarlo como si fuera una certificación o la aprobación de un cliente.",
+      "Poner en él un dato que no esté escrito en otra parte.",
+      "Recortarlo, cambiarle los colores o ponerlo a menos de 176 px."
+    ],
+    "a11y": [
+      "Es decorativo: los lectores de pantalla lo omiten.",
+      "Se mueve apenas, y queda quieto si la persona pide menos movimiento.",
+      "En modo oscuro va sobre un círculo lila, porque su línea es oscura."
+    ],
+    "api": [
+      {
+        "name": "size",
+        "type": "medium | large",
+        "default": "medium",
+        "text": "176 px o 260 px. Más chico, el texto no se lee."
+      }
+    ],
+    "tokens": [
+      "--brand",
+      "--shadow-soft"
+    ],
+    "usedIn": [
+      "Inicio"
+    ],
+    "brand": true
+  },
+  {
+    "id": "avatar",
+    "name": "Avatar",
+    "selector": "app-avatar",
+    "atomic": "Átomo",
+    "summary": "Imagen redonda con un texto corto.",
+    "when": [
+      "Para presentar a una persona o a la mascota."
+    ],
+    "do": [
+      "Usar una imagen con la cara al centro."
+    ],
+    "dont": [
+      "Ponerle texto importante solo a la imagen."
+    ],
+    "a11y": [
+      "La imagen es de adorno: lo que importa está en el texto."
+    ],
+    "api": [
+      {
+        "name": "src",
+        "type": "string",
+        "default": "obligatorio",
+        "text": "Imagen."
+      },
+      {
+        "name": "caption",
+        "type": "string",
+        "default": "obligatorio",
+        "text": "Texto de abajo."
+      }
+    ],
+    "tokens": [
+      "--brand",
+      "--detail",
+      "--haze-lilac"
+    ],
+    "usedIn": [
+      "Inicio"
+    ],
+    "skeleton": "[appSkeleton]=\"loading\"",
+    "brand": true
+  },
+  {
+    "id": "spark",
+    "name": "Spark",
+    "selector": "app-spark",
+    "atomic": "Átomo",
+    "summary": "La estrellita de la marca. Brilla un poco al pasar el puntero.",
+    "when": [
+      "Junto al nombre Diana Lu.",
+      "Al inicio de un subtítulo o como enlace al inicio."
+    ],
+    "do": [
+      "Usarla chica, una vez por título o por nombre.",
+      "Usarla en lila. En los subtítulos del modo oscuro va en lima.",
+      "Si lleva a otra página, darle un nombre para lectores de pantalla."
+    ],
+    "dont": [
+      "Cambiar su forma o ponerle borde.",
+      "Llenar una pantalla de estrellitas.",
+      "Ponerla junto a otro ícono en el mismo título."
+    ],
+    "a11y": [
+      "Es de adorno: un lector de pantalla no la lee.",
+      "Con menos movimiento activado, no brilla."
+    ],
+    "api": [],
+    "tokens": [
+      "--icon",
+      "--heading-mark"
+    ],
+    "usedIn": [
+      "Header",
+      "Footer",
+      "Heading",
+      "Breadcrumbs"
+    ],
+    "brand": true
   }
 ]

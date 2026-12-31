@@ -8,6 +8,16 @@
 </section>
 
 <section>
+  <h2 app-heading>Llévalo a tu proyecto</h2>
+  <ol>
+    <li>Copia la carpeta del componente y las de las piezas que usa.</li>
+    <li>Copia lo que comparten todas: variables, tipografías, íconos y textos.</li>
+    <li>Pega el ejemplo completo y cambia los datos por los tuyos.</li>
+  </ol>
+  <app-note text="Esta es una versión resumida. En un proyecto real, esta parte es más detallada: incluye rutas, enlaces y demos con plantillas de ejemplo para copiar." />
+</section>
+
+<section>
   <h2 app-heading>Cuándo usarlo</h2>
   <ul>
     @for (item of rule().when; track item) {
@@ -30,6 +40,34 @@
   <section>
     <h2 app-heading>Propiedades</h2>
     <app-data-table label="Propiedades" [columns]="apiColumns" [rows]="rule().api" />
+  </section>
+}
+
+@if (rule().handoff; as handoff) {
+  <section>
+    <h2 app-heading>Estados</h2>
+    <app-state-samples [componentId]="rule().id" [states]="handoff.states" />
+  </section>
+  <section>
+    <h2 app-heading>Medidas</h2>
+    <app-data-table label="Medidas" [columns]="sizeColumns" [rows]="handoff.sizes" />
+  </section>
+  <section>
+    <h2 app-heading>Notas para desarrollo</h2>
+    <ul class="grid">
+      @for (note of handoff.notes; track note.title) {
+        <li><app-card [heading]="note.title" [text]="note.text" /></li>
+      }
+    </ul>
+  </section>
+  <section>
+    <h2 app-heading>Versión y límites conocidos</h2>
+    <p>Último cambio: {{ versions()[0] }}. Está en el UI kit desde la {{ versions().at(-1) }}.</p>
+    <ul>
+      @for (limit of handoff.limits; track limit) {
+        <li>{{ limit }}</li>
+      }
+    </ul>
   </section>
 }
 

@@ -12,11 +12,13 @@ import { AppStamp } from '../../components/app-stamp/app-stamp';
 import { AppTabs } from '../../components/app-tabs/app-tabs';
 import { ClientBlock } from '../../components/client-block/client-block';
 import { AppCard } from '../../components/app-card/app-card';
+import { lessMotion } from '../../accessibility';
 import { clients } from '../../data/clients';
 import { idleScene, modes } from '../../data/modes';
 import { showDrafts } from '../../data/drafts';
 import { profile } from '../../data/profile';
-import { categories, projects, projectsIn } from '../../data/projects';
+import { categories, projectCount, projects, projectsIn } from '../../data/projects';
+import { fill, t } from '../../i18n/i18n';
 
 @Component({
   imports: [AppAvatar, AppBanner, AppButton, AppDivider, AppGrid, AppHero, AppContainer, AppSection, AppStamp, AppTabs, ClientBlock, AppCard, NaniScene],
@@ -25,15 +27,22 @@ import { categories, projects, projectsIn } from '../../data/projects';
   templateUrl: './home-page.html',
 })
 export class HomePage {
+  protected readonly t = t;
   protected readonly profile = profile;
   protected readonly showDrafts = showDrafts;
   protected readonly clients = clients;
-  protected readonly total = projects.length;
-  // La cantidad se cuenta de data/projects.ts: nunca se escribe a mano
-  protected readonly categories = categories.map((category) => {
-    const count = projectsIn(category.slug).length;
-    return { ...category, badge: `${count} ${count === 1 ? 'proyecto' : 'proyectos'}` };
-  });
+  protected readonly seeAll = fill(t.home.seeAll, { count: projects.length });
+  protected readonly categories = [
+    ...categories.map((category) => ({
+      ...category,
+      link: `/proyectos/${category.slug}`,
+      badge: projectCount(projectsIn(category.slug).length),
+    })),
+    // Lo gráfico todavía no tiene casos publicados: lleva a su portafolio en PDF
+    ...(projectsIn('diseno-grafico').length
+      ? []
+      : [{ slug: 'diseno-grafico', icon: 'pi pi-palette', ...t.categories['diseno-grafico'], link: '/portafolios/diseno-grafico', badge: t.home.graphicBadge }]),
+  ];
 
   protected readonly modes = modes;
   /** Vacío al entrar: NaniLu aparece recostada. */
@@ -48,7 +57,7 @@ export class HomePage {
     afterNextRender(() => {
       // Los otros dibujos se piden al inicio, para que el cambio sea inmediato
       modes.forEach(({ illustration }) => (new Image().src = illustration));
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) this.tour(0);
+      if (!lessMotion()) this.tour(0);
     });
   }
 
@@ -67,7 +76,6 @@ export class HomePage {
   }
 
   protected goTo(section: HTMLElement) {
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    section.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+    section.scrollIntoView({ behavior: lessMotion() ? 'auto' : 'smooth' });
   }
 }

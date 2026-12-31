@@ -1,15 +1,18 @@
 import { Component, computed, input } from '@angular/core';
+import { AppNote } from '../../components/app-note/app-note';
+import { AppCard } from '../../components/app-card/app-card';
 import { AppHeading } from '../../components/app-heading/app-heading';
 import { DoDont } from '../../components/do-dont/do-dont';
 import { RouterLink } from '@angular/router';
 import { DataTable, TableColumn } from '../../components/data-table/data-table';
 import { LevelTag } from '../level-tag';
+import { StateSamples } from '../state-samples';
 import { ComponentDemo } from '../component-demo';
-import { componentRules, findRule } from '../rules';
+import { componentRules, findRule, versionsOf } from '../rules';
 
 /** Ficha de un componente: todo el texto sale de rules/components.json. */
 @Component({
-  imports: [AppHeading, DoDont, RouterLink, ComponentDemo, DataTable, LevelTag],
+  imports: [AppNote, AppCard, AppHeading, StateSamples, DoDont, RouterLink, ComponentDemo, DataTable, LevelTag],
   selector: 'app-component-page',
   templateUrl: './component-page.html',
   styleUrls: ['./page.css', './component-page.css'],
@@ -22,6 +25,12 @@ export class ComponentPage {
     { key: 'type', label: 'Tipo', kind: 'code' },
     { key: 'default', label: 'Por defecto' },
     { key: 'text', label: 'Para qué sirve' },
+  ];
+  protected readonly versions = computed(() => versionsOf(this.rule().id));
+  protected readonly sizeColumns: TableColumn[] = [
+    { key: 'name', label: 'Medida' },
+    { key: 'desktop', label: 'Computadora' },
+    { key: 'mobile', label: 'Celular' },
   ];
   protected readonly factColumns: TableColumn[] = [
     { key: 'name', label: 'Dato' },

@@ -1,9 +1,9 @@
 <app-container>
-  <app-tab-panel heading="Mis portafolios" label="Elegir portafolio" panelId="portafolio" [tabs]="tabs" [(value)]="active">
-    <app-pdf-viewer [src]="files['web']" label="web" [hidden]="active() !== 'web'" />
+  <app-tab-panel [heading]="t.portfolios.title" [label]="t.portfolios.choose" panelId="portafolio" [tabs]="tabs" [(value)]="active">
+    <app-pdf-viewer [src]="files['web']" [label]="t.portfolios.webName" [hidden]="active() !== 'web'" />
     @if (graphicMounted()) {
-      <app-pdf-viewer [src]="files['graphic']" label="de diseño gráfico" [hidden]="active() !== 'graphic'" />
+      <app-pdf-viewer [src]="files['graphic']" [label]="t.portfolios.graphicName" [hidden]="active() !== 'graphic'" />
     }
   </app-tab-panel>
-  <app-button label="Descargar este PDF" icon="pi pi-download" [download]="files[active()]" />
+  <app-button [label]="t.portfolios.download" icon="pi pi-download" [download]="files[active()]" />
 </app-container>

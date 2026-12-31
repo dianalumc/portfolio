@@ -1,10 +1,10 @@
 {
   "criteria": [
-    { "title": "Se puede leer", "text": "Los textos tienen contraste AA en modo claro y oscuro. La página se adapta desde 360 px sin moverse de lado." },
+    { "title": "Se puede leer", "text": "Los textos tienen contraste AA en modo claro y oscuro. La página se adapta desde 320 px sin moverse de lado." },
     { "title": "Se usa sin mouse", "text": "Todo se alcanza con el teclado, el foco siempre se ve y hay un botón para saltar al contenido." },
     { "title": "Se entiende", "text": "Cada página tiene un solo título principal, y los errores dicen cómo corregirlos." },
     { "title": "Se puede escuchar", "text": "Los botones de solo ícono tienen nombre, y las imágenes con información, una descripción." },
-    { "title": "Respeta tus ajustes", "text": "Si tu equipo pide menos movimiento o más contraste, el sitio lo aplica." },
+    { "title": "Respeta tus ajustes", "text": "Si tu equipo pide menos movimiento o más contraste, el sitio lo aplica. El menú de accesibilidad permite ajustar más." },
     { "title": "No depende del color", "text": "Un error se reconoce por su texto, no solo por el rojo." }
   ],
   "keyboard": [
@@ -14,6 +14,7 @@
     { "key": "Espacio", "action": "Activa un botón o marca una casilla." },
     { "key": "← → en pestañas", "action": "Cambia de pestaña." },
     { "key": "Esc", "action": "Cierra una imagen ampliada o el menú lateral." },
+    { "key": "↑ ↓ en capas", "action": "Cambia de capa." },
     { "key": "← →", "action": "Mueve una tabla que no entra en la pantalla." }
   ],
   "review": [

@@ -1,8 +1,12 @@
 import { Component, computed, effect, input, linkedSignal, signal } from '@angular/core';
+import { AppNote } from '../components/app-note/app-note';
 import { FormControl, Validators } from '@angular/forms';
 import { AppSidebar } from '../components/app-sidebar/app-sidebar';
 import { AppAvatar } from '../components/app-avatar/app-avatar';
 import { AppCard } from '../components/app-card/app-card';
+import { AccessibilityMenu } from '../components/accessibility-menu/accessibility-menu';
+import { AppFab } from '../components/app-fab/app-fab';
+import { LayerStack } from '../components/layer-stack/layer-stack';
 import { AppBadge } from '../components/app-badge/app-badge';
 import { AppSpark } from '../components/app-spark/app-spark';
 import { AppBreadcrumbs } from '../components/app-breadcrumbs/app-breadcrumbs';
@@ -49,7 +53,7 @@ import { DemoState } from './demos';
 
 /** El componente real de una demo, con el estado que eligen los controles. */
 @Component({
-  imports: [AppBadge, AppSpark, AppBreadcrumbs, AppHeading, DoDont, AppSidebar, AppDivider, AppDrawer, AppFooter, AppHeader, AppNavItem, AppSideNav, AppAvatar, AppCard, AppGallery, AppGrid, AppHero, AppToast, AppContainer, AppSection, NaniScene, ProjectSummary, AppBanner, AppButton, AppStamp, AppTabs, Checkbox, ClientBlock, DataTable, FilterChips, TextField, Stats, PageHeader, PdfViewer, ProjectCard, Tag, RadioGroup, Select, Skeleton, Stepper, TabPanel],
+  imports: [AppNote, AccessibilityMenu, AppFab, LayerStack, AppBadge, AppSpark, AppBreadcrumbs, AppHeading, DoDont, AppSidebar, AppDivider, AppDrawer, AppFooter, AppHeader, AppNavItem, AppSideNav, AppAvatar, AppCard, AppGallery, AppGrid, AppHero, AppToast, AppContainer, AppSection, NaniScene, ProjectSummary, AppBanner, AppButton, AppStamp, AppTabs, Checkbox, ClientBlock, DataTable, FilterChips, TextField, Stats, PageHeader, PdfViewer, ProjectCard, Tag, RadioGroup, Select, Skeleton, Stepper, TabPanel],
   selector: 'app-demo-stage',
   templateUrl: './demo-stage.html',
   styleUrl: './demo-stage.css',
@@ -148,6 +152,11 @@ export class DemoStage {
   ];
   protected readonly idleScene = idleScene;
   protected readonly crumbs = [{ label: 'Inicio', link: '/' }, { label: 'Proyectos', link: '/proyectos' }, { label: 'Nombre del proyecto' }];
+  protected readonly layers = computed(() => [
+    { title: 'Diseño', text: 'Cómo se ve la pieza.' },
+    { title: 'Reglas', text: 'Cuándo usarla y cuándo no.' },
+    { title: 'Código', text: 'La pieza lista para usar.', accent: this.state()['accent'] === true },
+  ]);
   protected readonly six = [1, 2, 3, 4, 5, 6];
   protected readonly facts = [
     { label: 'Cliente', value: 'Nombre del cliente' },
@@ -155,7 +164,7 @@ export class DemoStage {
     { label: 'Rol', value: 'Mi rol' },
   ];
   protected readonly images = computed(() =>
-    ['planex', 'peru-expert'].flatMap((slug) => findProject(slug)?.images.slice(0, 1) ?? []),
+    ['planex', 'plastimet'].flatMap((slug) => findProject(slug)?.images.slice(0, 1) ?? []),
   );
   protected readonly client = computed<Client>(() => ({
     slug: 'demo',
@@ -167,7 +176,7 @@ export class DemoStage {
     kind: 'Tipo de trabajo',
     highlight: '2 proyectos',
     metrics: this.state()['metrics'] === true ? this.metrics : undefined,
-    projectSlugs: this.state()['empty'] === true ? [] : ['peru-expert', 'planex'],
+    projectSlugs: this.state()['empty'] === true ? [] : ['planex', 'claridad'],
   }));
 
   constructor() {

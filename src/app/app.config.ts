@@ -8,6 +8,7 @@ import {
   withInMemoryScrolling,
 } from '@angular/router';
 import { categories, findProject } from './data/projects';
+import { fill, t } from './i18n/i18n';
 import { PageTitleStrategy } from './page-title-strategy';
 import { HomePage } from './pages/home-page/home-page';
 
@@ -19,34 +20,32 @@ const routes: Routes = [
   {
     path: '',
     component: HomePage,
-    title: 'Diseño UX/UI y Front-end',
-    data: {
-      description: 'Portafolio de Diana Lu: diseño UX/UI, desarrollo front-end y diseño gráfico.',
-    },
+    title: t.seo.homeTitle,
+    data: { description: t.seo.homeText },
   },
   {
     path: 'proyectos',
     loadComponent: loadProjects,
-    title: 'Proyectos',
-    data: { description: 'Proyectos de Diana Lu en UX/UI, frontend y diseño gráfico.' },
+    title: t.seo.projectsTitle,
+    data: { description: t.seo.projectsText },
   },
-  // Una URL propia por filtro: /proyectos/ux-ui, /proyectos/frontend, /proyectos/diseno-grafico
+  // Una URL propia por filtro: /proyectos/ux-ui, /proyectos/frontend
   ...categories.map(({ slug, label, description }) => ({
     path: `proyectos/${slug}`,
     loadComponent: loadProjects,
-    title: `Proyectos de ${label}`,
-    data: { category: slug, description: `Proyectos de ${label} de Diana Lu. ${description}` },
+    title: fill(t.seo.categoryTitle, { category: label }),
+    data: { category: slug, description: fill(t.seo.categoryText, { category: label, text: description }) },
   })),
   {
     path: 'proyectos/:slug',
     canMatch: [(_route: unknown, segments: { path: string }[]) => !!findProject(segments[1]?.path)],
     loadComponent: () =>
       import('./pages/project-detail/project-detail').then((m) => m.ProjectDetail),
-    title: (route) => projectOf(route)?.title ?? 'Proyecto',
+    title: (route) => projectOf(route)?.title ?? '',
     resolve: {
       description: (route: ActivatedRouteSnapshot) => {
         const project = projectOf(route);
-        return `${project?.title}: ${project?.summary} Caso de estudio de Diana Lu.`;
+        return fill(t.seo.caseText, { title: project?.title ?? '', summary: project?.summary ?? '' });
       },
     },
   },
@@ -54,8 +53,15 @@ const routes: Routes = [
     path: 'portafolios',
     loadComponent: () =>
       import('./pages/portfolios-page/portfolios-page').then((m) => m.PortfoliosPage),
-    title: 'Portafolios en PDF',
-    data: { description: 'Portafolios de Diana Lu en PDF: diseño web y diseño gráfico.' },
+    title: t.seo.portfoliosTitle,
+    data: { description: t.seo.portfoliosText },
+  },
+  {
+    path: 'portafolios/diseno-grafico',
+    loadComponent: () =>
+      import('./pages/portfolios-page/portfolios-page').then((m) => m.PortfoliosPage),
+    title: t.seo.portfoliosTitle,
+    data: { description: t.seo.portfoliosText, portfolio: 'graphic' },
   },
   {
     path: 'ui-kit',
@@ -64,9 +70,11 @@ const routes: Routes = [
   {
     path: 'contacto',
     loadComponent: () => import('./pages/contact-page/contact-page').then((m) => m.ContactPage),
-    title: 'Contacto',
-    data: { description: 'Escríbele a Diana Lu para hablar de tu proyecto de diseño o frontend.' },
+    title: t.seo.contactTitle,
+    data: { description: t.seo.contactText },
   },
+  // Sin proyectos publicados: lo gráfico se ve en su portafolio
+  { path: 'proyectos/diseno-grafico', redirectTo: 'portafolios/diseno-grafico' },
   { path: '**', redirectTo: '' },
 ];
 

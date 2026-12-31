@@ -1,9 +1,6 @@
 <div class="panel">
 <a class="brand" [routerLink]="headingLink()"><strong>{{ heading() }}</strong>@if (badge()) {<app-tag variant="glow" [label]="badge()" />}</a>
-<button type="button" class="sections" [attr.aria-expanded]="open()" aria-controls="side-nav" (click)="open.set(!open())">
-  <i class="pi" [class.pi-bars]="!open()" [class.pi-times]="open()" aria-hidden="true"></i>
-  Ver secciones
-</button>
+<app-button class="sections" variant="outline-button" [label]="open() ? 'Ocultar secciones' : 'Ver secciones'" [icon]="open() ? 'pi pi-times' : 'pi pi-bars'" [expanded]="open()" (pressed)="open.set(!open())" />
 <nav id="side-nav" [attr.aria-label]="heading()" [class.open]="open()" (click)="open.set(false)">
   @for (item of items(); track item.link) {
     <app-nav-item

@@ -31,8 +31,8 @@
   <div class="roles">
     @for (role of roles; track role.token) {
       <div class="role">
-        <span data-theme="light" [style.background]="'var(' + role.token + ')'"></span>
-        <span data-theme="dark" [style.background]="'var(' + role.token + ')'"></span>
+        <span class="theme"><span data-theme="light" [style.background]="'var(' + role.token + ')'"></span>Claro</span>
+        <span class="theme"><span data-theme="dark" [style.background]="'var(' + role.token + ')'"></span>Oscuro</span>
         <div>
           <strong>{{ role.name }}</strong>
           <code>{{ role.token }}</code>
@@ -40,7 +40,6 @@
       </div>
     }
   </div>
-  <p>A la izquierda, el valor del tema claro. A la derecha, el del tema oscuro.</p>
 </section>
 
 <section>

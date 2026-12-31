@@ -21,12 +21,14 @@ button:focus-visible {
 a.active {
   --icon: var(--on-brand);
   background: var(--brand);
+  /* El lila solo no resalta lo suficiente sobre blanco */
+  box-shadow: inset 3px 0 var(--detail);
   color: var(--on-brand);
   font-weight: var(--weight-middle);
 }
 .small {
   padding-block: 5px;
-  font-size: 15px;
+  font-size: calc(var(--size-note) + 1px);
 }
 .private {
   display: flex;

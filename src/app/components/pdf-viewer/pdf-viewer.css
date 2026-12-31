@@ -43,6 +43,7 @@
   font-size: var(--size-small);
   text-align: center;
 }
+/* Los controles van sobre el marco oscuro, que no cambia con el tema */
 .book-controls {
   display: flex;
   align-items: center;
@@ -62,28 +63,20 @@
   right: 0;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  color: var(--brand);
-  font-size: 14px;
+  gap: var(--space-xsmall);
+  color: var(--lavender);
+  font-size: var(--size-note);
   font-weight: var(--weight-middle);
-}
-.zoom-status button {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-  text-decoration: underline;
 }
 .progress-track {
   width: 80px;
-  height: 1px;
-  background: var(--surface-glass);
+  height: 3px;
+  background: var(--ink-39);
 }
 .progress-track span {
   display: block;
-  height: 1px;
-  background: var(--surface);
+  height: 100%;
+  background: var(--lavender);
   transition: width 0.35s ease;
 }
 

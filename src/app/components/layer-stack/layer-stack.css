@@ -1,0 +1,101 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+p {
+  margin: 0;
+}
+.stack {
+  display: grid;
+  align-items: center;
+  gap: var(--space-regular);
+}
+@container (min-width: 620px) {
+  .stack {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  }
+}
+.layers {
+  display: grid;
+  padding-block: var(--space-medium);
+}
+button {
+  position: relative;
+  min-height: var(--touch);
+  padding: 0 var(--space-xsmall) 0 232px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+}
+/* Cada placa es más alta que su fila: por eso se ven una encima de otra */
+svg {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 216px;
+  overflow: visible;
+  pointer-events: none;
+  translate: 0 -50%;
+  transition: translate 0.25s ease;
+}
+path {
+  stroke: var(--drawing);
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+  transition: fill 0.25s ease;
+}
+.top {
+  fill: var(--layer);
+}
+.side {
+  fill: var(--layer-side);
+}
+.accent .top {
+  fill: var(--lime);
+}
+[aria-selected='true'] {
+  color: var(--text-brand);
+  font-weight: var(--weight-bold);
+}
+[aria-selected='true'] svg {
+  translate: 0 calc(-50% - 12px);
+}
+[aria-selected='true']:not(.accent) .top {
+  fill: var(--brand);
+}
+.text {
+  padding: var(--space-regular);
+  border-radius: var(--radius-medium) 0 var(--radius-medium) 0;
+  background: var(--card);
+}
+strong {
+  display: block;
+  margin-bottom: var(--space-tiny);
+  color: var(--text-brand);
+  font-family: var(--font-display);
+  font-size: var(--size-title);
+  font-weight: var(--weight-regular);
+  line-height: 1.2;
+}
+/* Celular: lista */
+ol {
+  display: grid;
+  gap: var(--space-xsmall);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+li {
+  padding: var(--space-small);
+  border-left: 4px solid var(--line);
+  border-radius: var(--radius-tiny);
+  background: var(--card);
+}
+li.accent {
+  border-color: var(--lime);
+}
+li strong {
+  font-size: var(--size-subtitle);
+}

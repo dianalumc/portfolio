@@ -3,7 +3,7 @@ import { Component, ElementRef, inject, input, model } from '@angular/core';
 export interface TabItem {
   id: string;
   label: string;
-  icon: string;
+  icon?: string;
 }
 
 /**
@@ -24,7 +24,7 @@ export interface TabItem {
           [tabIndex]="tab.id === value() || (!value() && $first) ? 0 : -1"
           (click)="value.set(tab.id)"
         >
-          <i [class]="tab.icon" aria-hidden="true"></i>{{ tab.label }}
+          @if (tab.icon) {<i [class]="tab.icon" aria-hidden="true"></i>}{{ tab.label }}
         </button>
       }
     </div>

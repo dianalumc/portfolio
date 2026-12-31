@@ -16,10 +16,10 @@ import { dataTypes } from '../rules';
     .list {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
-      gap: 16px;
+      gap: var(--space-small);
     }
     article p {
-      margin: 8px 0 0;
+      margin: var(--space-xsmall) 0 0;
     }
   `,
   template: `

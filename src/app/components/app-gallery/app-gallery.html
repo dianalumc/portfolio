@@ -9,23 +9,21 @@
         [attr.width]="image.width"
         [attr.height]="image.height"
       />
-      <span class="enlarge-hint"><i class="pi pi-search-plus" aria-hidden="true"></i>Ampliar</span>
+      <app-tag [attr.lang]="language" class="enlarge-hint" variant="solid" icon="pi pi-search-plus" [label]="t.gallery.enlarge" />
     </button>
   }
 </div>
 @if (caption()) {
-  <figcaption>{{ caption() }}</figcaption>
+  <figcaption><app-note [text]="caption()" /></figcaption>
 }
 </figure>
 
-<dialog #dialog aria-label="Imagen ampliada" (close)="enlarged.set(null)">
+<dialog #dialog [attr.aria-label]="t.gallery.enlarged" (close)="enlarged.set(null)">
   <div class="dialog-bar">
-    <button type="button" (click)="dialog.close()">
-      <i class="pi pi-times" aria-hidden="true"></i>Cerrar
-    </button>
+    <app-button [attr.lang]="language" variant="outline-button" icon="pi pi-times" [label]="t.gallery.close" (pressed)="dialog.close()" />
   </div>
   @if (enlarged(); as image) {
-    <div class="dialog-scroll" tabindex="0" role="region" aria-label="Imagen, desplázate para recorrerla">
+    <div class="dialog-scroll" tabindex="0" role="region" [attr.aria-label]="t.gallery.scroll">
       <img
         [src]="image.src"
         [alt]="image.alt"

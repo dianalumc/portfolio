@@ -4,7 +4,7 @@
 label {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-snug);
   min-height: 44px;
   cursor: pointer;
 }
@@ -18,7 +18,7 @@ p {
 }
 p {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--size-note);
 }
 input {
   position: relative;

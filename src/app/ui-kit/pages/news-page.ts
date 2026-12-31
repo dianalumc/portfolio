@@ -1,21 +1,22 @@
 import { Component } from '@angular/core';
+import { Tag } from '../../components/tag/tag';
 import { AppHeading } from '../../components/app-heading/app-heading';
 import { RouterLink } from '@angular/router';
 import { changelog, findRule } from '../rules';
 
 @Component({
-  imports: [AppHeading, RouterLink],
+  imports: [AppHeading, Tag, RouterLink],
   selector: 'app-news-page',
   styleUrl: './page.css',
   styles: `
     .versions {
-      margin-top: 48px;
+      margin-top: var(--space-wide);
       padding: 0;
       list-style: none;
     }
     .versions > li {
       position: relative;
-      padding: 0 0 40px 32px;
+      padding: 0 0 40px var(--space-medium);
       border-left: 2px solid var(--line);
     }
     .versions > li::before {
@@ -41,19 +42,13 @@ import { changelog, findRule } from '../rules';
     }
     .versions ul {
       display: grid;
-      gap: 8px;
-      margin-top: 12px;
+      gap: var(--space-xsmall);
+      margin-top: var(--space-snug);
       padding: 0;
       list-style: none;
     }
     .type {
-      display: inline-block;
-      margin-right: 8px;
-      padding: 0 12px;
-      border-radius: var(--radius-pill);
-      background: var(--brand);
-      color: var(--on-brand);
-      font-size: 14px;
+      margin-right: var(--space-xsmall);
     }
   `,
   template: `
@@ -69,7 +64,7 @@ import { changelog, findRule } from '../rules';
             <ul>
               @for (item of area.items; track item.text) {
                 <li>
-                  <span class="type">{{ item.type }}</span>{{ item.text }}
+                  <app-tag class="type" variant="brand" [label]="item.type" />{{ item.text }}
                   @for (rule of item.components; track rule.id) {
                     <a class="link" [routerLink]="['/ui-kit/componentes', rule.id]">{{ rule.name }}</a>{{ $last ? '.' : ', ' }}
                   }

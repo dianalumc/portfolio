@@ -6,8 +6,8 @@ div {
   width: fit-content;
   max-width: 100%;
   flex-wrap: wrap;
-  gap: 4px;
-  padding: 4px;
+  gap: var(--space-tiny);
+  padding: var(--space-tiny);
   border: 1px solid var(--glass-line);
   border-radius: var(--radius-pill);
   background: var(--glass);
@@ -17,7 +17,7 @@ button {
   align-items: center;
   gap: var(--space-xsmall);
   min-height: 44px;
-  padding: 8px 18px;
+  padding: var(--space-xsmall) 18px;
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
   background: none;

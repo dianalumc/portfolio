@@ -7,6 +7,15 @@ import patternsJson from './rules/patterns.json';
 import writingJson from './rules/writing.json';
 
 /** Tipos de los JSON de ./rules, la única fuente de los lineamientos. */
+/** Lo que necesita quien la programa. Solo la tienen las fichas ya completas. */
+export interface Handoff {
+  /** Sin id, el estado no existe en la pieza y el texto explica por qué. */
+  states: { id?: string; name: string; text: string }[];
+  sizes: { name: string; desktop: string; mobile: string }[];
+  notes: { title: string; text: string }[];
+  limits: string[];
+}
+
 export interface ComponentRule {
   id: string;
   name: string;
@@ -20,6 +29,7 @@ export interface ComponentRule {
   api: { name: string; type: string; default: string; text: string }[];
   tokens: string[];
   usedIn: string[];
+  handoff?: Handoff;
   /** Pieza propia de la marca: en el menú va dentro de Branding. */
   brand?: boolean;
   /** Cómo se activa su estado de carga; si falta, la pieza no lo necesita. */
@@ -72,6 +82,10 @@ export const counts = {
 
 /** Los organismos y los layouts cambian de forma según el equipo; el resto solo ocupa el ancho que le dan. */
 export const isResponsive = (rule?: ComponentRule) => rule?.atomic === 'Organismo' || rule?.atomic === 'Layout';
+
+/** Versiones en las que cambió una pieza, de la más nueva a la más antigua. */
+export const versionsOf = (id: string) =>
+  changelog.filter(({ areas }) => areas.some(({ items }) => items.some(({ components }) => components?.includes(id)))).map(({ version }) => version);
 
 export function findRule(id: string | null | undefined) {
   return componentRules.find((rule) => rule.id === id);

@@ -43,6 +43,7 @@
   --error-bright: var(--red-65); /* error sobre fondo oscuro */
 
   /* Forma */
+  --radius-tiny: 8px;
   --radius-small: 16px;
   --radius-regular: 24px;
   --radius-medium: 32px;
@@ -117,7 +118,7 @@
   --tag-fill: var(--lavender-88); /* etiqueta llena */
   --on-tag-fill: var(--lavender-37);
   /* Contador: igual en los dos temas */
-  --badge: var(--lavender-88);
+  --badge: var(--lavender-96);
   --on-badge: var(--lavender-37);
 
   /* Código, siempre sobre bloque oscuro */
@@ -126,11 +127,13 @@
   --code-string: var(--green-97);
   --code-text: var(--ink-77);
 
-  /* Toast de éxito: lila con toques de lima en claro; lima en oscuro */
+  /* Toast: fondo lila en claro y tinta en oscuro. El borde dice si salió bien o falló */
   --toast-surface: var(--lavender-93);
   --toast: var(--lavender-49);
+  --toast-spark: var(--lavender);
+  /* El lima solo sale en la explosión */
   --toast-mix: var(--lime);
-  --toast-glow: 0 0 18px color-mix(in srgb, var(--lime) 45%, transparent);
+  --toast-glow: 0 0 18px color-mix(in srgb, var(--lavender-49) 22%, transparent);
 
   /* Correcto e incorrecto: ícono dentro de un círculo */
   --good: var(--lime);
@@ -150,6 +153,7 @@
   --line-on-strong: var(--lavender);
 
   --danger: var(--error);
+  --glow-danger: 0 0 18px color-mix(in srgb, var(--error) 22%, transparent);
 
   --shadow-rgb: 0 0 0;
   --haze-lilac: color-mix(in srgb, var(--lavender) 42%, transparent);
@@ -170,6 +174,10 @@
   --glass: color-mix(in srgb, var(--white) 72%, transparent);
   --glass-line: var(--lavender);
   --card: var(--lavender-97); /* tarjeta sin línea */
+  --card-soft: var(--lavender-93); /* tarjeta sin línea, dentro de otra */
+  --dots: var(--lavender-80); /* línea de puntos */
+  --layer: var(--lavender-97); /* capas apiladas */
+  --layer-side: var(--lavender-88);
   --skeleton: var(--lavender-88); /* carga: lila clarito */
   --skeleton-shine: var(--lavender-93);
 }
@@ -206,6 +214,7 @@
   --on-tag-fill: var(--on-brand);
   --toast-surface: var(--ink-11);
   --toast: var(--lime);
+  --toast-spark: var(--lime);
   --toast-mix: var(--lavender);
   --toast-glow: var(--glow-lime);
   --bad: var(--danger);
@@ -243,6 +252,10 @@
   --glass: color-mix(in srgb, var(--lavender-18) 62%, transparent);
   --glass-line: color-mix(in srgb, var(--lavender) 32%, transparent);
   --card: var(--glass);
+  --card-soft: var(--lavender-18);
+  --dots: var(--lavender-49);
+  --layer: var(--ink-26);
+  --layer-side: var(--ink-19);
   --skeleton: color-mix(in srgb, var(--lavender) 52%, transparent);
   --skeleton-shine: color-mix(in srgb, var(--lavender) 78%, transparent);
 }
@@ -257,11 +270,28 @@
   --focus-on-strong: var(--lavender);
 }
 
-/* Si la persona pide más contraste en su equipo, las líneas suaves se marcan más */
+/* Más contraste, si lo pide el equipo o la persona: líneas marcadas y sin fondos suaves */
 @media (prefers-contrast: more) {
   :root,
   [data-theme] {
     --line: var(--line-control);
+    --glass-line: var(--line-control);
     --text-soft: var(--text);
+    --haze-lilac: transparent;
   }
+}
+[data-a11y~='contrast'],
+[data-a11y~='contrast'] [data-theme] {
+  --line: var(--line-control);
+  --glass-line: var(--line-control);
+  --text-soft: var(--text);
+  --haze-lilac: transparent;
+}
+
+/* Texto más grande: solo los tamaños de lectura */
+[data-a11y~='text'] {
+  --size-note: 17px;
+  --size-small: 20px;
+  --size-lead: 22px;
+  --size-subtitle: 24px;
 }

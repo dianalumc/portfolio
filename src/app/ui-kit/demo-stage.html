@@ -2,11 +2,12 @@
   @switch (componentId()) {
     @case ('button') {
       <app-button
-        [label]="state()['variant'] === 'zoom-button' ? '' : text('label')"
-        [ariaLabel]="state()['variant'] === 'zoom-button' ? text('label') : null"
+        [label]="state()['variant'] === 'icon-button' ? '' : text('label')"
+        [ariaLabel]="state()['variant'] === 'icon-button' ? text('label') : null"
         icon="pi pi-arrow-right"
         [variant]="$any(state()['variant'])"
         [disabled]="state()['disabled'] === true"
+        [loading]="state()['busy'] === true"
       />
     }
     @case ('container') {
@@ -78,7 +79,7 @@
       <app-tag
         [label]="text('label')"
         [variant]="$any(state()['variant'])"
-        [icon]="state()['icon'] === true ? 'pi pi-sparkles' : ''"
+        [icon]="state()['icon'] === true ? 'pi pi-desktop' : ''"
       />
     }
     @case ('stamp') {
@@ -211,10 +212,10 @@
       />
     }
     @case ('data-table') {
-      <app-data-table class="full" label="Colores" [columns]="columns" [rows]="rows()" />
+      <app-data-table class="full" label="Colores" [columns]="columns" [rows]="rows()" [cards]="state()['cards'] === true" />
     }
     @case ('project-card') {
-      <app-project-card [project]="project()" />
+      <app-project-card [project]="project()" [compact]="state()['compact'] === true" />
     }
     @case ('client-block') {
       <app-client-block
@@ -222,6 +223,9 @@
         [client]="client()"
         [compact]="state()['compact'] === true"
       />
+    }
+    @case ('note') {
+      <app-note class="full" [text]="text('text')" [icon]="state()['icon'] === true ? 'pi pi-info-circle' : ''" />
     }
     @case ('divider') {
       <app-divider class="full" />
@@ -243,6 +247,15 @@
     }
     @case ('badge') {
       <app-badge [value]="+text('value')" [label]="text('value') + ' proyectos'" />
+    }
+    @case ('fab') {
+      <app-fab [label]="text('label')" icon="pi pi-whatsapp" [href]="state()['link'] === true ? 'https://wa.me/51000000000' : ''" />
+    }
+    @case ('accessibility-menu') {
+      <app-accessibility-menu />
+    }
+    @case ('layer-stack') {
+      <app-layer-stack class="full" label="Capas de ejemplo" [layers]="layers()" />
     }
     @case ('breadcrumbs') {
       <app-breadcrumbs label="Ruta de ejemplo" [items]="crumbs" />

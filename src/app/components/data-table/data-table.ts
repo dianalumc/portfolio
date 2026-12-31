@@ -5,12 +5,12 @@ import { Tag, TagVariant } from '../tag/tag';
 export interface TableColumn {
   key: string;
   label: string;
-  /** code: letra de código. pill: etiqueta con borde. */
-  kind?: 'text' | 'code' | 'pill';
+  /** code: letra de código. pill: etiqueta con borde. short: en una sola línea. */
+  kind?: 'text' | 'code' | 'pill' | 'short';
 }
 
-/** Una celda es un texto, un texto con enlace interno o una etiqueta. */
-export type TableCell = string | { text: string; link?: string; tag?: { variant: TagVariant; icon: string } };
+/** Una celda es un texto, un texto con enlace interno, una etiqueta o varias. */
+export type TableCell = string | string[] | { text: string; link?: string; tag?: { variant: TagVariant; icon: string } };
 export type TableRow = Record<string, TableCell>;
 
 /** Tabla de lectura. La fila bajo el puntero se resalta para no perder la línea. */
@@ -26,8 +26,12 @@ export class DataTable {
   readonly columns = input.required<TableColumn[]>();
   readonly rows = input.required<TableRow[]>();
 
-  protected cell(row: TableRow, key: string): Exclude<TableCell, string> {
+  /** En celular, cada fila pasa a ser una tarjeta. */
+  readonly cards = input(false);
+
+  protected cell(row: TableRow, key: string): Exclude<TableCell, string | string[]> & { tags?: string[] } {
     const value = row[key] ?? '';
+    if (Array.isArray(value)) return { text: '', tags: value };
     return typeof value === 'string' ? { text: value } : value;
   }
 }

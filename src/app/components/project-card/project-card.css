@@ -88,8 +88,10 @@
   }
 }
 
-/* Versión chica */
+/* Versión chica: fondo lila sin línea, porque ya va dentro de un bloque con borde */
 .compact {
+  border: 0;
+  background: var(--card-soft);
   border-radius: var(--radius-medium) 0 var(--radius-medium) 0;
 }
 .compact img {
@@ -117,9 +119,9 @@
     flex-direction: row;
   }
   .compact img {
-    width: 104px;
+    width: 40%;
+    align-self: center;
     margin: var(--space-xsmall) 0 var(--space-xsmall) var(--space-xsmall);
     flex: none;
-    aspect-ratio: auto;
   }
 }

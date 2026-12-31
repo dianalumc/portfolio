@@ -1,0 +1,24 @@
+<div class="filters">
+  <app-select fieldId="matriz-nivel" label="Nivel" [options]="levels" [(value)]="level" />
+  <app-select fieldId="matriz-responsable" label="Responsable" [options]="areaOptions" [(value)]="area" />
+  <app-select fieldId="matriz-estado" label="Estado" [options]="statusOptions" [(value)]="status" />
+  @if (filtered()) {
+    <app-button variant="outline-button" icon="pi pi-times" label="Quitar filtros" (pressed)="clear()" />
+  }
+</div>
+<p role="status">{{ summary() }}</p>
+@if (rows().length) {
+  <app-data-table label="Matriz WCAG 2.2" [columns]="columns" [rows]="rows()" [cards]="true" />
+}
+<h3 app-heading size="small">Leyenda</h3>
+<ul class="legend">
+  @for (item of statusLegend; track item.name) {
+    <li><app-tag [label]="item.name" [variant]="item.variant" [icon]="item.icon" /> {{ item.text }}</li>
+  }
+  @for (item of areaLegend; track item.name) {
+    <li><app-tag [label]="item.name" variant="soft" /> {{ item.text }}</li>
+  }
+  <li><app-tag label="A" /> Nivel básico de la norma.</li>
+  <li><app-tag label="AA" /> Nivel intermedio: es la meta de este sitio.</li>
+</ul>
+<app-note [text]="note" />

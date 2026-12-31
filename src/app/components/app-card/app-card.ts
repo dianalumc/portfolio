@@ -1,3 +1,4 @@
+import { language, t } from '../../i18n/i18n';
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -41,7 +42,7 @@ import { Tag } from '../tag/tag';
               <i [class]="icon()" aria-hidden="true"></i>
             }
             @if (state() === 'pending') {
-              <app-tag [label]="badge() || 'En preparación'" icon="pi pi-clock" />
+              <app-tag [attr.lang]="badge() ? null : language" [label]="badge() || t.common.pending" icon="pi pi-clock" />
             } @else if (badge()) {
               <app-tag [label]="badge()" variant="glow" />
             }
@@ -63,6 +64,8 @@ import { Tag } from '../tag/tag';
   styleUrl: './app-card.css',
 })
 export class AppCard {
+  protected readonly language = language;
+  protected readonly t = t;
   readonly heading = input.required<string>();
   readonly text = input('');
   /** Texto chico sobre el título. */

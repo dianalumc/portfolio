@@ -4,8 +4,8 @@
 }
 .lead {
   max-width: 720px;
-  margin: 12px 0 0;
-  font-size: 20px;
+  margin: var(--space-snug) 0 0;
+  font-size: var(--size-subtitle);
 }
 section {
   margin-top: 56px;
@@ -28,7 +28,7 @@ p {
   list-style: none;
 }
 .panel {
-  padding: 24px;
+  padding: var(--space-regular);
   border: var(--border);
   border-radius: 0 var(--radius-medium) 0 var(--radius-medium);
 }
@@ -36,12 +36,15 @@ p {
   margin-top: 0;
 }
 .panel ul {
-  margin: 12px 0 0;
+  margin: var(--space-snug) 0 0;
   padding-left: 20px;
 }
 
+app-note {
+  margin-top: var(--space-small);
+}
 code {
-  font-size: 14px;
+  font-size: var(--size-note);
 }
 .link {
   font-weight: var(--weight-middle);

@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Tag } from '../../components/tag/tag';
 import { AppHeading } from '../../components/app-heading/app-heading';
 import { RouterLink } from '@angular/router';
 import { AppCard } from '../../components/app-card/app-card';
@@ -6,25 +7,16 @@ import { Stepper } from '../../components/stepper/stepper';
 import { findRule, patterns } from '../rules';
 
 @Component({
-  imports: [AppHeading, RouterLink, AppCard, Stepper],
+  imports: [AppHeading, Tag, RouterLink, AppCard, Stepper],
   selector: 'app-patterns-page',
   styleUrl: './page.css',
   styles: `
-    .code {
-      display: inline-block;
-      padding: 2px 12px;
-      border-radius: var(--radius-pill);
-      background: var(--strong);
-      color: var(--on-strong-accent);
-      font-size: 14px;
-      font-weight: var(--weight-middle);
-    }
     section {
-      padding-top: 32px;
+      padding-top: var(--space-medium);
       border-top: var(--border);
     }
     section > p:first-child {
-      margin: 0 0 12px;
+      margin: 0 0 var(--space-snug);
     }
     h3 {
       margin-top: 28px;
@@ -33,7 +25,7 @@ import { findRule, patterns } from '../rules';
       margin: 0;
     }
     .uses a {
-      margin-right: 16px;
+      margin-right: var(--space-small);
     }
   `,
   template: `
@@ -44,7 +36,7 @@ import { findRule, patterns } from '../rules';
     </p>
     @for (pattern of patterns; track pattern.code) {
       <section>
-        <p><span class="code">{{ pattern.code }}</span> {{ pattern.kind }}</p>
+        <p><app-tag variant="brand" [label]="pattern.code" /> {{ pattern.kind }}</p>
         <h2 app-heading>{{ pattern.name }}</h2>
         <p>{{ pattern.when }}</p>
         <h3 app-heading size="small">Cómo funciona</h3>

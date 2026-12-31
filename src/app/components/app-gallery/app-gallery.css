@@ -34,7 +34,6 @@
   object-position: top;
 }
 .enlarge-hint {
-  --icon: var(--on-strong-accent);
   position: absolute;
   top: var(--space-small);
   right: var(--space-small);
@@ -44,18 +43,6 @@
 }
 .gallery button:hover .enlarge-hint {
   transform: translateY(-2px);
-}
-.enlarge-hint,
-.dialog-bar button {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-xsmall);
-  padding: 10px 18px;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: var(--strong);
-  color: var(--on-strong);
-  font-weight: var(--weight-middle);
 }
 dialog {
   width: 100vw;
@@ -75,12 +62,9 @@ dialog[open] {
   justify-content: flex-end;
   padding: var(--space-xsmall) var(--space-small);
 }
-.dialog-bar button {
-  background: var(--surface);
-  color: var(--text);
-  cursor: pointer;
+.dialog-bar {
+  --focus: var(--focus-on-strong);
 }
-.dialog-bar button:focus-visible,
 .dialog-scroll:focus-visible {
   outline-color: var(--focus-on-strong);
 }
@@ -113,8 +97,5 @@ figure {
   outline-offset: -4px;
 }
 figcaption {
-  padding: var(--space-snug) var(--space-small);
-  background: var(--surface-muted);
-  color: var(--text-soft);
-  font-size: var(--size-note);
+  --note-radius: 0;
 }

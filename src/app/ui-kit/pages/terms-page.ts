@@ -1,4 +1,7 @@
 import { Component, computed, signal } from '@angular/core';
+import { Tag } from '../../components/tag/tag';
+import { FormControl } from '@angular/forms';
+import { TextField } from '../../components/text-field/text-field';
 import { AppHeading } from '../../components/app-heading/app-heading';
 import { DataTable } from '../../components/data-table/data-table';
 import terms from '../rules/terms.json';
@@ -11,7 +14,7 @@ const plain = (text: string) =>
     .toLowerCase();
 
 @Component({
-  imports: [AppHeading, DataTable],
+  imports: [AppHeading, Tag, TextField, DataTable],
   selector: 'app-terms-page',
   styleUrls: ['./page.css', './terms-page.css'],
   template: `
@@ -21,11 +24,7 @@ const plain = (text: string) =>
     </p>
 
     <div class="search">
-      <label for="buscar-termino">Buscar un término</label>
-      <div>
-        <i class="pi pi-search" aria-hidden="true"></i>
-        <input #box id="buscar-termino" type="search" autocomplete="off" [value]="query()" (input)="query.set(box.value)" />
-      </div>
+      <app-text-field fieldId="buscar-termino" type="search" label="Buscar un término" [required]="false" [control]="search" (input)="query.set(search.value)" />
       <p role="status">{{ summary() }}</p>
     </div>
 
@@ -38,13 +37,13 @@ const plain = (text: string) =>
               <div>
                 <h3 app-heading size="small">{{ pair.a }}</h3>
                 <p>{{ pair.aText }}</p>
-                <p class="sample">{{ pair.aExample }}</p>
+                <app-tag class="sample" variant="soft" [label]="pair.aExample" />
               </div>
-              <span class="vs">no es</span>
+              <app-tag class="vs" variant="brand" label="no es" />
               <div>
                 <h3 app-heading size="small">{{ pair.b }}</h3>
                 <p>{{ pair.bText }}</p>
-                <p class="sample">{{ pair.bExample }}</p>
+                <app-tag class="sample" variant="soft" [label]="pair.bExample" />
               </div>
             </li>
           }
@@ -60,6 +59,7 @@ const plain = (text: string) =>
   `,
 })
 export class TermsPage {
+  protected readonly search = new FormControl('', { nonNullable: true });
   protected readonly query = signal('');
   protected readonly columns = [
     { key: 'use', label: 'Usa', kind: 'pill' as const },

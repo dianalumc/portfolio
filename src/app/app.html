@@ -1,5 +1,5 @@
 @if (!embedded) {
-  <button type="button" class="skip-link" (click)="content.focus()">Saltar al contenido</button>
+  <button type="button" class="skip-link" (click)="content.focus()">{{ t.common.skip }}</button>
   <app-header />
 }
 <main
@@ -15,6 +15,10 @@
 </main>
 @if (!embedded) {
   <app-footer />
+  <aside class="floating" [attr.aria-label]="t.common.quickHelp">
+    <app-accessibility-menu />
+    <app-fab label="WhatsApp" icon="pi pi-whatsapp" [href]="whatsapp" />
+  </aside>
   <app-toaster />
   @if (isPrivate) {
     <app-view-switch />

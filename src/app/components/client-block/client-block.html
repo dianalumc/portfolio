@@ -39,7 +39,7 @@
       <p class="soft headline">{{ client().headline }}</p>
       <p>{{ client().text }}</p>
       @if (client().role) {
-        <p><strong>Mi rol:</strong> {{ client().role }}</p>
+        <p><strong [attr.lang]="language">{{ t.common.myRole }}</strong> {{ client().role }}</p>
       }
       @if (client().metrics; as metrics) {
         <app-stats [metrics]="metrics" variant="inline" />

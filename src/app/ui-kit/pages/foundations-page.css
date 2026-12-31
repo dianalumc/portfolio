@@ -34,14 +34,19 @@
   display: flex;
   align-items: center;
 }
-.role > span {
+.theme {
   flex: none;
-  width: 44px;
+  width: 52px;
+  font-size: var(--size-note);
+  text-align: center;
+}
+.theme > span {
+  display: block;
   height: 56px;
   border: var(--border-control);
   border-radius: var(--radius-small) 0 0 0;
 }
-.role > span + span {
+.theme + .theme > span {
   border-left: 0;
   border-radius: 0 0 var(--radius-small) 0;
 }
@@ -66,7 +71,7 @@
 }
 .spaces {
   display: grid;
-  gap: 12px;
+  gap: var(--space-snug);
   padding: 0;
   list-style: none;
 }

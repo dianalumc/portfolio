@@ -6,7 +6,7 @@
     [formControl]="control()"
     [required]="required()"
     [attr.aria-invalid]="invalid"
-    [attr.aria-describedby]="fieldId() + '-error'"
+    [attr.aria-describedby]="error() ? fieldId() + '-error' : null"
   ></textarea>
 } @else {
   <input
@@ -16,11 +16,13 @@
     [attr.autocomplete]="autocomplete()"
     [required]="required()"
     [attr.aria-invalid]="invalid"
-    [attr.aria-describedby]="fieldId() + '-error'"
+    [attr.aria-describedby]="error() ? fieldId() + '-error' : null"
   />
 }
-<p [id]="fieldId() + '-error'">
-  @if (invalid) {
-    {{ error() }}
-  }
-</p>
+@if (error()) {
+  <p [id]="fieldId() + '-error'">
+    @if (invalid) {
+      {{ error() }}
+    }
+  </p>
+}

@@ -46,6 +46,6 @@ i {
   transform: translateY(-50%);
 }
 p {
-  margin: 4px 0 0;
-  font-size: 14px;
+  margin: var(--space-tiny) 0 0;
+  font-size: var(--size-note);
 }

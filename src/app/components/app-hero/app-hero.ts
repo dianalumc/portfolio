@@ -48,7 +48,7 @@ import { SkeletonImage } from '../skeleton/skeleton';
             class="more"
             [ariaLabel]="nextLabel()"
             icon="pi pi-chevron-down"
-            variant="zoom-button"
+            variant="icon-button"
             (pressed)="next.emit()"
           />
         }

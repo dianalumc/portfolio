@@ -8,7 +8,7 @@
         <p>{{ view.text }}</p>
         <ul>
           @for (row of view.rows; track row.label) {
-            <li><span>{{ row.label }}</span> <em>{{ row.detail }}</em></li>
+            <li><span>{{ row.label }}</span> <app-tag variant="soft" [label]="row.detail" /></li>
           }
         </ul>
       </div>

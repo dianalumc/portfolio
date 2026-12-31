@@ -17,7 +17,7 @@ import { AppToast } from './app-toast';
                 [heading]="toast.title"
                 [message]="toast.message"
                 [link]="toast.link"
-                [duration]="toast.duration ?? 4500"
+                [duration]="toast.duration ?? (toast.type === 'error' ? 0 : 4500)"
                 (closed)="service.close()"
               />
             }
@@ -29,15 +29,17 @@ import { AppToast } from './app-toast';
   styles: `
     :host {
       position: fixed;
-      right: var(--space-regular);
-      bottom: var(--space-regular);
+      /* Al lado de los botones flotantes, para no taparlos */
+      right: calc(var(--touch) + 2 * var(--space-small));
+      bottom: var(--space-small);
       z-index: 30;
       width: min(380px, calc(100vw - var(--space-medium)));
     }
     @media (max-width: 700px) {
       :host {
+        /* Sin lugar al lado: encima de los dos botones */
         right: var(--space-small);
-        bottom: var(--space-small);
+        bottom: calc(2 * var(--touch) + var(--space-xsmall) + 2 * var(--space-small));
       }
     }
   `,

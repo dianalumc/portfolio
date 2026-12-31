@@ -1,8 +1,8 @@
 <app-page-header
-  heading="Proyectos"
-  text="Sistemas de diseño, productos digitales, front-end y piezas gráficas creadas con lógica y corazón."
+  [heading]="t.projects.title"
+  [text]="t.projects.text"
 >
-  <app-filter-chips label="Filtrar proyectos por categoría" [items]="filters" />
+  <app-filter-chips [label]="t.projects.filters" [items]="filters" />
 </app-page-header>
 
 <app-container>
@@ -15,7 +15,7 @@
       </div>
     </app-section>
   } @else {
-    <app-section heading="Por entidad">
+    <app-section [heading]="t.projects.byClient">
       <div app-grid [columns]="1">
         @for (client of clients; track client.slug) {
           <app-client-block [client]="client" />
@@ -25,7 +25,7 @@
 
     <app-divider />
 
-    <app-section heading="Otros proyectos">
+    <app-section [heading]="t.projects.others">
       <div app-grid>
         @for (project of others; track project.slug) {
           <app-project-card [project]="project" />
@@ -37,10 +37,10 @@
 
 <app-banner
   [wide]="true"
-  heading="Hablemos de tu proyecto"
+  [heading]="t.home.contactTitle"
   headingId="titulo-contacto"
-  text="¿Tienes una idea o un producto que necesita diseño y código?"
+  [text]="t.projects.contactText"
 >
   <app-stamp media size="large" />
-  <app-button label="Escríbeme" icon="pi pi-send" link="/contacto" />
+  <app-button [label]="t.common.write" icon="pi pi-send" link="/contacto" />
 </app-banner>

@@ -8,7 +8,7 @@ export interface ToastMessage {
   message: string;
   /** Otra forma de resolverlo, si algo falló. */
   link?: { label: string; href: string };
-  /** Milisegundos a la vista. Con 0 se queda hasta que la persona lo cierra. */
+  /** Milisegundos a la vista. Con 0 se queda hasta que la persona lo cierra: así van los errores. */
   duration?: number;
 }
 

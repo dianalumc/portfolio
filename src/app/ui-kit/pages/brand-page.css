@@ -29,7 +29,7 @@
 .logos small {
   position: absolute;
   bottom: 12px;
-  font-size: 14px;
+  font-size: var(--size-note);
 }
 .star {
   font-size: var(--size-large);
@@ -70,28 +70,28 @@
   font-family: var(--font-display);
 }
 .nani > h3 {
-  margin-top: 32px;
+  margin-top: var(--space-medium);
 }
 .card {
   display: grid;
   grid-template-columns: 1fr minmax(0, 320px);
   align-items: end;
   gap: var(--space-medium);
-  padding: 32px 48px 0;
+  padding: var(--space-medium) var(--space-wide) 0;
   border-radius: var(--radius-xlarge) 0 var(--radius-xlarge) 0;
   background: var(--brand);
   color: var(--on-brand);
 }
 .card > div {
   align-self: center;
-  padding-bottom: 32px;
+  padding-bottom: var(--space-medium);
 }
 .card h2 {
   color: inherit;
   font-size: clamp(30px, 4vw, 48px);
 }
 .kind {
-  margin: 0 0 4px;
+  margin: 0 0 var(--space-tiny);
 }
 .card img {
   display: block;
@@ -103,7 +103,7 @@
     grid-template-columns: 1fr;
   }
   .card {
-    padding: 28px 24px 0;
+    padding: 28px var(--space-regular) 0;
   }
   .card img {
     max-width: 260px;

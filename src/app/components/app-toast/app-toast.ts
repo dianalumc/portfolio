@@ -1,5 +1,8 @@
 import { Component, computed, DestroyRef, effect, inject, input, output, signal } from '@angular/core';
+import { lessMotion } from '../../accessibility';
+import { AppButton } from '../app-button/app-button';
 import { ToastMessage, ToastType } from '../../toast';
+import { language, t } from '../../i18n/i18n';
 
 const shapes = {
   star: 'M0-10C1-2 2-1 10 0 2 1 1 2 0 10-1 2-2 1-10 0-2-1-1-2 0-10Z',
@@ -21,6 +24,7 @@ const burst: [keyof typeof shapes, number, number, number, boolean?][] = [
 
 /** Aviso corto que se va solo. La línea muestra cuánto falta y se detiene con el puntero o el foco. */
 @Component({
+  imports: [AppButton],
   selector: 'app-toast',
   template: `
     <div class="card">
@@ -37,9 +41,7 @@ const burst: [keyof typeof shapes, number, number, number, boolean?][] = [
             }
           </p>
         </div>
-        <button type="button" aria-label="Cerrar aviso" (click)="closed.emit()">
-          <i class="pi pi-times" aria-hidden="true"></i>
-        </button>
+        <app-button [attr.lang]="language" class="close" variant="icon-button" icon="pi pi-times" [ariaLabel]="t.common.closeToast" (pressed)="closed.emit()" />
       </div>
       @if (duration()) {
         <div class="time" aria-hidden="true"><span></span></div>
@@ -65,7 +67,6 @@ const burst: [keyof typeof shapes, number, number, number, boolean?][] = [
   `,
   styleUrl: './app-toast.css',
   host: {
-    '[attr.data-theme]': "type() === 'error' ? 'dark' : null",
     '[class.error]': "type() === 'error'",
     '[class.paused]': 'paused()',
     '[class.pop]': 'popping()',
@@ -74,9 +75,12 @@ const burst: [keyof typeof shapes, number, number, number, boolean?][] = [
     '(pointerleave)': 'hovered.set(false)',
     '(focusin)': 'focused.set(true)',
     '(focusout)': 'focused.set(false)',
+    '(document:keydown.escape)': 'closed.emit()',
   },
 })
 export class AppToast {
+  protected readonly language = language;
+  protected readonly t = t;
   readonly type = input.required<ToastType>();
   readonly heading = input.required<string>();
   readonly message = input.required<string>();
@@ -121,7 +125,7 @@ export class AppToast {
 
   private pop() {
     // Con menos movimiento no hay "plop": solo se va
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return this.closed.emit();
+    if (lessMotion()) return this.closed.emit();
     this.popping.set(true);
     this.popTimer = window.setTimeout(() => this.closed.emit(), 650);
   }

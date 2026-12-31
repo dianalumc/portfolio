@@ -11,9 +11,10 @@ import { FilterChips } from '../../components/filter-chips/filter-chips';
 import { PageHeader } from '../../components/page-header/page-header';
 import { ProjectCard } from '../../components/project-card/project-card';
 import { clients } from '../../data/clients';
-import { categories, CategorySlug, projects, projectsIn } from '../../data/projects';
+import { categories, CategorySlug, projectCount, projects, projectsIn } from '../../data/projects';
+import { fill, t } from '../../i18n/i18n';
 
-const countOf = (value: number) => ({ value, label: `${value} ${value === 1 ? 'proyecto' : 'proyectos'}` });
+const countOf = (value: number) => ({ value, label: projectCount(value) });
 
 @Component({
   imports: [AppBanner, AppStamp, AppButton, AppDivider, AppGrid, AppContainer, AppSection, ClientBlock, FilterChips, PageHeader, ProjectCard],
@@ -21,11 +22,12 @@ const countOf = (value: number) => ({ value, label: `${value} ${value === 1 ? 'p
   templateUrl: './projects-page.html',
 })
 export class ProjectsPage {
+  protected readonly t = t;
   /** Llega desde la ruta (app.config.ts); sin categoría se muestran todos. */
   readonly category = input<CategorySlug>();
 
   protected readonly filters = [
-    { label: 'Todos', link: '/proyectos', count: countOf(projects.length) },
+    { label: t.projects.all, link: '/proyectos', count: countOf(projects.length) },
     ...categories.map(({ slug, label, icon }) => ({
       label,
       icon,
@@ -44,6 +46,6 @@ export class ProjectsPage {
   });
   protected readonly heading = computed(() => {
     const label = categories.find(({ slug }) => slug === this.category())?.label;
-    return `${countOf(this.visible().length).label}${label ? ` de ${label}` : ''}`;
+    return fill(t.projects.inCategory, { projects: projectCount(this.visible().length), category: label ?? '' });
   });
 }

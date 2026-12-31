@@ -1,4 +1,4 @@
-<div class="layout">
+<div class="layout" lang="es">
   <app-side-nav heading="UI kit" headingLink="/ui-kit" [badge]="'v' + version" [items]="menu" />
-  <div class="content"><router-outlet /></div>
+  <div class="content" tabindex="-1" data-page-start>@if (notice) {<app-tag variant="soft" icon="pi pi-globe" lang="en" [label]="notice" />}<router-outlet /></div>
 </div>

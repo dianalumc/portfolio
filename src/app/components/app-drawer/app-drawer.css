@@ -28,22 +28,6 @@ dialog::backdrop {
   gap: var(--space-medium);
   padding: 18px var(--space-small) var(--space-medium) var(--space-medium);
 }
-button {
-  display: grid;
-  width: 44px;
-  height: 44px;
-  padding: 0;
+.close {
   align-self: flex-end;
-  place-items: center;
-  border: var(--border-control);
-  border-radius: 50%;
-  background: var(--surface);
-  color: var(--text);
-  cursor: pointer;
-}
-button:hover {
-  background: var(--surface-soft);
-}
-i {
-  font-size: 20px;
 }

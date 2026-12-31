@@ -5,6 +5,7 @@ import { IsActiveMatchOptions, RouterLink, RouterLinkActive } from '@angular/rou
 import { ThemeService } from '../../theme';
 import { AppButton } from '../app-button/app-button';
 import { AppDrawer } from '../app-drawer/app-drawer';
+import { language, switchLanguage, t } from '../../i18n/i18n';
 
 const match: IsActiveMatchOptions = {
   paths: 'subset',
@@ -19,16 +20,21 @@ const match: IsActiveMatchOptions = {
   selector: 'app-header',
   templateUrl: './app-header.html',
   styleUrl: './app-header.css',
+  host: { '[attr.lang]': 'language' },
 })
 export class AppHeader {
+  protected readonly language = language;
+  protected readonly t = t;
+  protected readonly switchLanguage = switchLanguage;
+  protected readonly otherLanguage = language === 'es' ? 'en' : 'es';
   /** Nombre del menú para lectores de pantalla. */
-  readonly label = input('Principal');
+  readonly label = input(t.header.menuLabel);
 
   /** Inicio no está: se llega con el logo. */
   protected readonly links = [
-    { label: 'Proyectos', link: '/proyectos', match },
+    { label: t.header.projects, link: '/proyectos', match },
     { label: 'UI kit', link: '/ui-kit', match },
-    { label: 'Contacto', link: '/contacto', match },
+    { label: t.header.contact, link: '/contacto', match },
   ];
   protected readonly themes = inject(ThemeService);
   /** El brillo solo aparece después de presionar, no al cargar la página. */

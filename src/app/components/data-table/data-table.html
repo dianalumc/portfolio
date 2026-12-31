@@ -1,22 +1,34 @@
-<div class="scroll" tabindex="0" role="region" [attr.aria-label]="label()">
-  <table>
-    <thead>
-      <tr>
+<div class="scroll" [class.cards]="cards()" tabindex="0" role="region" [attr.aria-label]="label()">
+  <!-- Los roles se repiten porque, en tarjetas, el cambio de display se los quita -->
+  <table role="table">
+    <thead role="rowgroup">
+      <tr role="row">
         @for (column of columns(); track column.key) {
-          <th scope="col">{{ column.label }}</th>
+          <th scope="col" role="columnheader">{{ column.label }}</th>
         }
       </tr>
     </thead>
-    <tbody>
+    <tbody role="rowgroup">
       @for (row of rows(); track $index) {
-        <tr>
+        <tr role="row">
           @for (column of columns(); track column.key) {
             @let value = cell(row, column.key);
-            <td>
+            <td role="cell">
+              @if (cards()) {
+                <span class="label" aria-hidden="true">{{ column.label }}</span>
+              }
               @if (value.link) {
                 <a [routerLink]="value.link">{{ value.text }}</a>
+              } @else if (value.tags) {
+                <span class="tags">
+                  @for (tag of value.tags; track tag) {
+                    <app-tag variant="soft" [label]="tag" />
+                  }
+                </span>
               } @else if (value.tag) {
                 <app-tag [label]="value.text" [variant]="value.tag.variant" [icon]="value.tag.icon" />
+              } @else if (column.kind === 'pill') {
+                <app-tag [label]="value.text" />
               } @else {
                 <span [class]="column.kind ?? 'text'">{{ value.text || '-' }}</span>
               }

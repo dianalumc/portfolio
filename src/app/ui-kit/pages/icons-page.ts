@@ -1,4 +1,5 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { ToastService } from '../../toast';
 import { AppHeading } from '../../components/app-heading/app-heading';
 import iconGroups from '../rules/icons.json';
 
@@ -10,7 +11,7 @@ import iconGroups from '../rules/icons.json';
     .icons {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 12px;
+      gap: var(--space-snug);
       padding: 0;
       list-style: none;
     }
@@ -18,10 +19,10 @@ import iconGroups from '../rules/icons.json';
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 4px;
+      gap: var(--space-tiny);
       width: 100%;
       height: 100%;
-      padding: 16px;
+      padding: var(--space-small);
       border: var(--border);
       border-radius: var(--radius-medium) 0 var(--radius-medium) 0;
       background: var(--surface);
@@ -34,26 +35,12 @@ import iconGroups from '../rules/icons.json';
       background: var(--surface-soft);
     }
     .icons i {
-      margin-bottom: 8px;
+      margin-bottom: var(--space-xsmall);
       font-size: 24px;
     }
     .icons code {
       font-size: 13px;
       overflow-wrap: anywhere;
-    }
-    .toast {
-      position: fixed;
-      z-index: 5;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-    }
-    .toast:not(:empty) {
-      padding: 12px 24px;
-      border: 1px solid var(--line-on-strong);
-      border-radius: var(--radius-pill);
-      background: var(--strong);
-      color: var(--on-strong);
     }
   `,
   template: `
@@ -88,23 +75,19 @@ import iconGroups from '../rules/icons.json';
         <li>Un aviso nunca depende solo del ícono o del color: también lo dice el texto.</li>
       </ul>
     </section>
-    <p class="toast" role="status">{{ message() }}</p>
   `,
 })
 export class IconsPage {
   protected readonly groups = iconGroups;
-  protected readonly message = signal('');
-  private timer?: ReturnType<typeof setTimeout>;
+  private readonly toast = inject(ToastService);
 
   protected async copy(name: string) {
     const value = `pi pi-${name}`;
     try {
       await navigator.clipboard.writeText(value);
-      this.message.set(`Copiado: ${value}`);
+      this.toast.show({ type: 'success', title: 'Clase copiada', message: value });
     } catch {
-      this.message.set(`No se pudo copiar. La clase es ${value}`);
+      this.toast.show({ type: 'error', title: 'No se pudo copiar', message: `La clase es ${value}` });
     }
-    clearTimeout(this.timer);
-    this.timer = setTimeout(() => this.message.set(''), 3000);
   }
 }

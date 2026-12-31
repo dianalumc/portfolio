@@ -4,52 +4,54 @@
       role="img"
       #leftCanvas
       [style.transform]="'scale(' + zoom() + ')'"
-      [attr.aria-label]="'Página izquierda del portafolio' + (label ? ' ' + label : '')"
+      [attr.aria-hidden]="!pageIndex() || null"
+      [attr.aria-label]="pageLabel(pageIndex())"
     ></canvas>
   </div>
-  <div class="pdf-page pdf-page-right">
+  <div class="pdf-page pdf-page-right" [class.is-blank]="!!pageCount() && pageIndex() + 1 > pageCount()">
     <canvas
       role="img"
       #rightCanvas
       [style.transform]="'scale(' + zoom() + ')'"
-      [attr.aria-label]="'Página derecha del portafolio' + (label ? ' ' + label : '')"
+      [attr.aria-hidden]="pageIndex() + 1 > pageCount() || null"
+      [attr.aria-label]="pageLabel(pageIndex() + 1)"
     ></canvas>
   </div>
   @if (error()) {
     <div class="pdf-loading pdf-error" role="alert">
-      No se pudo abrir el PDF<span>{{ errorMessage() }}</span>
+      {{ t.portfolios.failed }}<span>{{ errorMessage() }}</span>
     </div>
   } @else if (!pageCount()) {
-    <div class="pdf-loading skeleton-box" role="status"><span class="sr-only">Abriendo portafolio…</span></div>
+    <div class="pdf-loading skeleton-box" role="status"><span class="sr-only">{{ t.portfolios.opening }}</span></div>
   }
 </div>
+<p class="sr-only" role="status">{{ position() }}</p>
 <div class="book-controls">
-  <div class="zoom-controls" role="group" aria-label="Controles de zoom">
-    <app-button icon="pi pi-minus" ariaLabel="Alejar" variant="zoom-button" [disabled]="zoom() === 1" (pressed)="zoomOut()" />
-    <app-button icon="pi pi-refresh" ariaLabel="Restablecer zoom" variant="zoom-button" [disabled]="zoom() === 1" (pressed)="resetZoom()" />
-    <app-button icon="pi pi-plus" ariaLabel="Acercar" variant="zoom-button" [disabled]="zoom() === 1.5" (pressed)="zoomIn()" />
+  <div class="zoom-controls" role="group" [attr.aria-label]="t.portfolios.zoom">
+    <app-button icon="pi pi-minus" [ariaLabel]="t.portfolios.zoomOut" variant="icon-button" [disabled]="zoom() === 1" (pressed)="zoomOut()" />
+    <app-button icon="pi pi-refresh" [ariaLabel]="t.portfolios.zoomReset" variant="icon-button" [disabled]="zoom() === 1" (pressed)="resetZoom()" />
+    <app-button icon="pi pi-plus" [ariaLabel]="t.portfolios.zoomIn" variant="icon-button" [disabled]="zoom() === 1.5" (pressed)="zoomIn()" />
   </div>
   @if (zoomIsActive) {
     <span class="zoom-status"
-      >Zoom {{ zoom() * 100 | number: '1.0-0' }}% activo
-      <button type="button" (click)="resetZoom()">Restablecer</button></span
+      >{{ fill(t.portfolios.zoomActive, { percent: (zoom() * 100).toFixed(0) }) }}</span
     >
   }
   <app-button
     icon="pi pi-arrow-left"
-    ariaLabel="Páginas anteriores"
-    variant="nav-button"
+    [ariaLabel]="t.portfolios.previous"
+    variant="icon-button"
     [disabled]="pageIndex() === 0 || isTurning()"
     (pressed)="previousSpread()"
   />
   <div class="progress-track">
-    <span [style.width.%]="pageCount() ? ((pageIndex() + 2) / pageCount()) * 100 : 0"></span>
+    <span [style.width.%]="pageCount() ? (lastPage() / pageCount()) * 100 : 0"></span>
   </div>
   <app-button
     icon="pi pi-arrow-right"
-    ariaLabel="Páginas siguientes"
-    variant="nav-button"
-    [disabled]="!pageCount() || pageIndex() + 2 >= pageCount() || isTurning()"
+    [ariaLabel]="t.portfolios.next"
+    variant="icon-button"
+    [disabled]="!pageCount() || pageIndex() + 1 >= pageCount() || isTurning()"
     (pressed)="nextSpread()"
   />
 </div>

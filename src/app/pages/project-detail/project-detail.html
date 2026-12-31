@@ -11,28 +11,28 @@
 />
 
 <app-container>
-  <app-sidebar label="Ficha del proyecto">
+  <app-sidebar [label]="t.case.sheet">
     @if (study().metrics; as metrics) {
       <app-stats [metrics]="metrics" [note]="study().metricsNote ?? ''" />
     }
-    <app-story heading="Problema" [items]="study().problem" />
-    <app-story heading="Investigación" [items]="study().research" />
-    <app-story heading="Decisiones" [items]="study().decisions" />
+    <app-story [heading]="t.case.problem" [items]="study().problem" />
+    <app-story [heading]="t.case.research" [items]="study().research" />
+    <app-story [heading]="t.case.decisions" [items]="study().decisions" />
     @if (study().needs; as needs) {
-      <app-section heading="Decisiones">
-        <app-data-table label="Decisiones de diseño: necesidad y propuesta" [columns]="needColumns()" [rows]="needs.rows" />
+      <app-section [heading]="t.case.decisions">
+        <app-data-table [label]="t.case.needsTable" [columns]="needColumns()" [rows]="needs.rows" />
       </app-section>
     }
     @if (study().comparison; as rows) {
-      <app-section heading="Antes y después">
-        <app-data-table label="Decisiones de diseño: antes, propuesta y motivo" [columns]="comparison" [rows]="rows" />
+      <app-section [heading]="t.case.beforeAfter">
+        <app-data-table [label]="t.case.beforeAfterTable" [columns]="comparison" [rows]="rows" />
       </app-section>
     }
     @if (study().highlight; as highlight) {
       <app-highlight-block [data]="highlight" />
     }
     @if (study().guidelines; as guidelines) {
-      <app-section heading="Los lineamientos UX/UI">
+      <app-section [heading]="t.case.guidelines">
         <ul app-grid>
           @for (item of guidelines; track item.title) {
             <li><app-card [heading]="item.title" [text]="item.text" /></li>
@@ -40,23 +40,37 @@
         </ul>
       </app-section>
     }
-    <app-story heading="Solución" [items]="study().solution">
+    <app-story [heading]="t.case.solution" [items]="study().solution">
       @if (study().steps; as steps) {
         <app-stepper [steps]="steps" />
       }
     </app-story>
+    @if (handoff(); as layers) {
+      <app-section [heading]="t.case.handoff" [text]="study().handoffText ?? ''">
+        <app-layer-stack [label]="t.case.handoffLayers" [layers]="layers" />
+      </app-section>
+    }
+    @if (study().samples; as samples) {
+      <app-section [heading]="t.case.samples" [text]="t.case.samplesText">
+        <ul app-grid>
+          @for (sample of samples; track sample.title) {
+            <li><app-card [heading]="sample.title" [text]="sample.text" [link]="sample.link" [arrow]="true" /></li>
+          }
+        </ul>
+      </app-section>
+    }
     @if (study().feature; as feature) {
       <app-story [heading]="feature.title" [items]="[feature.text]">
         <app-gallery [images]="[feature.image]" [caption]="feature.caption" />
       </app-story>
     }
     @if (project().images.length) {
-      <app-section heading="Galería">
+      <app-section [heading]="t.case.gallery">
         <app-gallery [images]="project().images" />
       </app-section>
     }
     @if (study().products; as products) {
-      <app-section heading="Productos que salieron del UI kit">
+      <app-section [heading]="t.case.products">
         <ul app-grid>
           @for (product of products; track product.title) {
             <li>
@@ -71,9 +85,9 @@
         </ul>
       </app-section>
     }
-    <app-story heading="Accesibilidad" [items]="study().accessibility ?? []" />
-    <app-story heading="Resultado" [items]="study().result" />
-    <app-story heading="Aprendizajes" [items]="study().learnings" />
+    <app-story [heading]="t.case.accessibility" [items]="study().accessibility ?? []" />
+    <app-story [heading]="t.case.result" [items]="study().result" />
+    <app-story [heading]="t.case.learnings" [items]="study().learnings" />
     @if (study().demo; as demo) {
       <app-banner [heading]="demo.title" headingId="titulo-demo" [text]="demo.text">
         <app-button [label]="demo.label" icon="pi pi-th-large" [link]="demo.link" />
@@ -81,9 +95,9 @@
     }
 
     <ng-container ngProjectAs="[aside]">
-      <app-project-summary [facts]="facts()" [mine]="study().myWork" [team]="study().teamWork" [teamLabel]="study().teamLabel ?? 'Qué hizo el equipo'" />
-      <nav aria-label="Siguiente proyecto">
-        <app-card kicker="Siguiente proyecto" [arrow]="true" [heading]="next().title" [link]="'/proyectos/' + next().slug" />
+      <app-project-summary [facts]="facts()" [mine]="study().myWork" [team]="study().teamWork" [teamLabel]="study().teamLabel ?? t.case.teamWork" />
+      <nav [attr.aria-label]="t.case.nextProject">
+        <app-card [kicker]="t.case.nextProject" [arrow]="true" [heading]="next().title" [link]="'/proyectos/' + next().slug" />
       </nav>
     </ng-container>
   </app-sidebar>

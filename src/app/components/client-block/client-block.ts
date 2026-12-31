@@ -8,6 +8,7 @@ import { Stats } from '../stats/stats';
 import { ProjectCard } from '../project-card/project-card';
 import { Tag } from '../tag/tag';
 import { SkeletonImage } from '../skeleton/skeleton';
+import { language, t } from '../../i18n/i18n';
 
 /** Una entidad con sus proyectos dentro, o su resumen en una tarjeta (compact). */
 @Component({
@@ -17,6 +18,8 @@ import { SkeletonImage } from '../skeleton/skeleton';
   styleUrl: './client-block.css',
 })
 export class ClientBlock {
+  protected readonly language = language;
+  protected readonly t = t;
   readonly client = input.required<Client>();
   readonly compact = input(false);
   protected readonly projects = computed(() =>

@@ -35,7 +35,7 @@
 }
 .narrow {
   width: min(100%, 480px);
-  padding: 24px;
+  padding: var(--space-regular);
   background: var(--bg);
 }
 .strong {

@@ -6,6 +6,7 @@ import { TextField } from '../../components/text-field/text-field';
 import { PageHeader } from '../../components/page-header/page-header';
 import { profile } from '../../data/profile';
 import { ToastService } from '../../toast';
+import { t } from '../../i18n/i18n';
 
 @Component({
   imports: [ReactiveFormsModule, AppButton, AppContainer, TextField, PageHeader],
@@ -13,6 +14,7 @@ import { ToastService } from '../../toast';
   templateUrl: './contact-page.html',
 })
 export class ContactPage {
+  protected readonly t = t;
   private readonly toast = inject(ToastService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
@@ -49,18 +51,16 @@ export class ContactPage {
       this.form.reset();
       this.toast.show({
         type: 'success',
-        title: '¡Mensaje enviado!',
-        message: 'Gracias por escribirme. Te responderé pronto.',
+        title: t.contact.sent,
+        message: t.contact.sentText,
       });
     } catch (error) {
       console.error(error);
       this.toast.show({
         type: 'error',
-        title: 'No se pudo enviar el mensaje',
-        message: 'Tu texto sigue aquí: inténtalo de nuevo o escríbeme a',
+        title: t.contact.failed,
+        message: t.contact.failedText,
         link: { label: profile.email, href: 'mailto:' + profile.email },
-        // Más tiempo: hay más que leer y un enlace que usar
-        duration: 9000,
       });
     } finally {
       this.sending.set(false);

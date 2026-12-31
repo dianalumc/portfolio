@@ -6,3 +6,12 @@
 .next {
   margin-top: var(--space-medium);
 }
+ol {
+  margin: var(--space-small) 0 0;
+}
+ol > li + li {
+  margin-top: var(--space-small);
+}
+code {
+  overflow-wrap: anywhere;
+}

@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { AppHeading } from '../../components/app-heading/app-heading';
 import { AppGrid } from '../../components/app-grid/app-grid';
 import { DataTable, TableRow } from '../../components/data-table/data-table';
@@ -6,12 +7,12 @@ import { Level, LevelTag, levels } from '../level-tag';
 import { componentRules, isResponsive } from '../rules';
 
 @Component({
-  imports: [AppHeading, AppGrid, DataTable, LevelTag],
+  imports: [RouterLink, AppHeading, AppGrid, DataTable, LevelTag],
   selector: 'app-components-page',
   styleUrl: './page.css',
   template: `
     <h1 app-heading size="title">Componentes</h1>
-    <p class="lead">{{ rows.length }} piezas, de la más simple a la más completa. Entra a una para ver su playground, sus reglas y su código.</p>
+    <p class="lead">{{ rows.length }} piezas, de la más simple a la más completa. Entra a una para ver su playground, sus reglas y su código. Las piezas propias de la marca están en <a class="link" routerLink="/ui-kit/marca">Branding</a>.</p>
     <section>
       <h2 app-heading>Cómo leer los niveles</h2>
       <ul app-grid [columns]="4">
@@ -45,7 +46,7 @@ export class ComponentsPage {
   ];
   protected readonly rows: TableRow[] = this.groups.flatMap(({ level }) =>
     componentRules
-      .filter(({ atomic }) => atomic === level)
+      .filter(({ atomic, brand }) => atomic === level && !brand)
       .map((rule): TableRow => ({
         name: { text: rule.name, link: `/ui-kit/componentes/${rule.id}` },
         summary: rule.summary,

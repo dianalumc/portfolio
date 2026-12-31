@@ -1,15 +1,11 @@
 <div class="demo">
   @if (responsive()) {
-    <div class="devices" role="group" aria-label="Tamaño de la vista">
-      @for (item of devices; track item.id) {
-        <button type="button" [attr.aria-pressed]="device() === item.id" (click)="device.set(item.id)">
-          <i [class]="'pi ' + item.icon" aria-hidden="true"></i>{{ item.label }}
-        </button>
-      }
+    <div class="devices">
+      <app-tabs label="Tamaño de la vista" panelId="vista" [tabs]="devices" [(value)]="device" />
       <span>{{ width() }} px{{ scale() < 1 ? ', reducido para que entre' : '' }}</span>
     </div>
   }
-  <div class="viewport" #viewport>
+  <div class="viewport" #viewport id="vista" [attr.role]="responsive() ? 'tabpanel' : null" [attr.aria-labelledby]="responsive() ? 'vista-' + device() : null">
     <div class="frame" [style.width.px]="width() * scale()" [style.height.px]="height() * scale()">
       @for (id of [componentId()]; track id) {
         <iframe
@@ -37,10 +33,7 @@
           (valueChange)="set(control.key, $event)"
         />
       } @else if (isText(control.value)) {
-        <label>
-          <span>{{ control.label }}</span>
-          <input #field type="text" maxlength="40" [value]="state()[control.key]" (input)="set(control.key, field.value)" />
-        </label>
+        <app-text-field [fieldId]="'control-' + control.key" [label]="control.label" [required]="false" [control]="fields()[control.key]" (input)="set(control.key, fields()[control.key].value)" />
       } @else {
         <app-checkbox
           [fieldId]="'control-' + control.key"
@@ -54,12 +47,12 @@
   }
 
   <div class="code">
-    <pre tabindex="0" role="region" aria-label="Código del playground"><code>@for (part of parts(); track $index) {<span [class]="part.kind">{{ part.text }}</span>}</code></pre>
-    <div class="copy">
+    <pre id="codigo" role="tabpanel" tabindex="0" [attr.aria-labelledby]="'codigo-' + view()"><code>@for (part of parts(); track $index) {<span [class]="part.kind">{{ part.text }}</span>}</code></pre>
+    <!-- Siempre sobre bloque oscuro -->
+    <div class="copy" data-theme="dark">
+      <app-tabs label="Qué código ver" panelId="codigo" [tabs]="views" [(value)]="view" />
       <p role="status">{{ copied() }}</p>
-      <button type="button" aria-label="Copiar código" title="Copiar código" (click)="copy()">
-        <i class="pi pi-copy" aria-hidden="true"></i>
-      </button>
+      <app-button variant="icon-button" icon="pi pi-copy" ariaLabel="Copiar código" (pressed)="copy()" />
     </div>
   </div>
 </div>

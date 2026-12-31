@@ -37,6 +37,7 @@
     { "name": "clock", "use": "Pendiente" },
     { "name": "sun", "use": "Modo claro" },
     { "name": "moon", "use": "Modo oscuro" },
+    { "name": "whatsapp", "use": "Escribir por WhatsApp" },
     { "name": "spinner", "use": "Cargando" }
   ] },
   { "title": "Contenido", "icons": [
@@ -50,12 +51,12 @@
     { "name": "image", "use": "Imagen" }
   ] },
   { "title": "Marca y especialidades", "icons": [
-    { "name": "sparkles", "use": "La estrellita de la marca y UX/UI" },
+    { "name": "sparkles", "use": "La estrellita: solo para la marca" },
     { "name": "code", "use": "Frontend" },
     { "name": "palette", "use": "Diseño gráfico" },
     { "name": "heart-fill", "use": "Cariño de la marca" },
     { "name": "th-large", "use": "UI kit" },
-    { "name": "desktop", "use": "Diseño para pantallas" }
+    { "name": "desktop", "use": "Diseño UX/UI" }
   ] },
   { "title": "Niveles de componente", "icons": [
     { "name": "objects-column", "use": "Layout" },

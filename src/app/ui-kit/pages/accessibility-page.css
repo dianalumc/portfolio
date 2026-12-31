@@ -8,7 +8,7 @@
 }
 .controls,
 .results {
-  padding: 24px;
+  padding: var(--space-regular);
 }
 .controls {
   display: grid;
@@ -33,15 +33,54 @@
   line-height: 1.1;
 }
 .results ul {
-  margin: 12px 0 0;
+  margin: var(--space-snug) 0 0;
   padding: 0;
   list-style: none;
+}
+.coverage {
+  margin-top: var(--space-small);
+  padding: var(--space-regular);
+  border-radius: var(--radius-large) 0 var(--radius-large) 0;
+  background: var(--card-soft);
+}
+.coverage p {
+  margin: 0;
+}
+.coverage strong {
+  margin-right: var(--space-xsmall);
+  color: var(--figure);
+  font-family: var(--font-display);
+  font-size: var(--size-large);
+  line-height: 1;
+}
+.bar {
+  height: 10px;
+  margin-block: var(--space-small);
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--detail);
+}
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--detail);
+}
+.details {
+  margin-top: var(--space-small);
+  border-top: var(--border);
 }
 details {
   border-bottom: var(--border);
 }
+details[open] {
+  padding-bottom: var(--space-regular);
+}
+details h3 {
+  margin-top: var(--space-small);
+}
 summary {
-  padding: 14px 4px;
+  padding: 14px var(--space-tiny);
   cursor: pointer;
   font-weight: var(--weight-middle);
 }
@@ -49,7 +88,7 @@ summary:hover {
   background: var(--surface-soft);
 }
 details ul {
-  margin: 0 0 var(--space-small);
+  margin: var(--space-xsmall) 0 0;
 }
 @media (max-width: 1000px) {
   .checker {

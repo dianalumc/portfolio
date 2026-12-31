@@ -17,7 +17,7 @@
       </div>
       <h3>{{ project().title }}</h3>
       <p class="card-summary">{{ project().summary }}</p>
-      <p class="card-role"><strong>Mi rol:</strong> {{ project().caseStudy.role }}</p>
+      <p class="card-role"><strong [attr.lang]="language">{{ t.common.myRole }}</strong> {{ project().caseStudy.role }}</p>
     }
   </div>
 </a>
