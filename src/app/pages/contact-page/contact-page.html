@@ -1,31 +1,45 @@
-<main class="contact-page">
-  <header class="detail-header">
-    <app-button class="back-link" label="Volver al portafolio" icon="pi pi-arrow-left" routerLink="/" />
-  </header>
-  <section class="contact-content">
-    <p class="overline">Contacto</p>
-    <h1>Hablemos de tu proyecto</h1>
-    <p class="contact-lead">
-      ¿Tienes una idea o un producto que necesita diseño y frontend? Cuéntame un poco más.
-    </p>
-    <form (ngSubmit)="submit()">
-      <label for="name">Nombre</label
-      ><input id="name" name="name" placeholder="Tu nombre" required /><label for="email"
-        >Email</label
-      ><input id="email" name="email" type="email" placeholder="tu@email.com" required /><label
-        for="message"
-        >Mensaje</label
-      ><textarea
-        id="message"
-        name="message"
-        placeholder="Cuéntame sobre tu proyecto..."
-        rows="6"
-        required
-      ></textarea
-      ><app-button type="submit" icon="pi pi-send" label="Enviar mensaje"></app-button>
-      @if (sent) {
-        <p class="form-success">Gracias. Te responderé pronto.</p>
-      }
-    </form>
-  </section>
-</main>
+<app-page-header heading="Hablemos de tu proyecto" text="¿Tienes una idea o un producto que necesita diseño y frontend? Cuéntame un poco más.">
+  <p>
+    También puedes escribirme a <a [href]="'mailto:' + profile.email">{{ profile.email }}</a> o llamarme al
+    <a [href]="profile.phoneHref">{{ profile.phone }}</a>.
+  </p>
+</app-page-header>
+
+<app-container width="text">
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <p>Los campos con <span aria-hidden="true">*</span><span class="sr-only">asterisco</span> son obligatorios.</p>
+
+    <app-text-field
+      fieldId="nombre"
+      label="Nombre"
+      autocomplete="name"
+      error="Escribe tu nombre."
+      [control]="form.controls.nombre"
+    />
+    <app-text-field
+      fieldId="email"
+      label="Correo"
+      type="email"
+      autocomplete="email"
+      error="Usa el formato nombre&#64;correo.com."
+      [control]="form.controls.email"
+    />
+    <app-text-field
+      fieldId="mensaje"
+      label="Mensaje"
+      error="Escribe un mensaje."
+      [multiline]="true"
+      [control]="form.controls.mensaje"
+    />
+
+    <!-- Trampa para bots: las personas no la ven -->
+    <input class="sr-only" formControlName="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+    <app-button
+      type="submit"
+      icon="pi pi-send"
+      [label]="sending() ? 'Enviando…' : 'Enviar mensaje'"
+      [disabled]="sending()"
+    />
+  </form>
+</app-container>

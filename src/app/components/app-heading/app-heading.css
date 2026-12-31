@@ -1,0 +1,33 @@
+:host {
+  color: inherit;
+  font-family: var(--font-display);
+  font-weight: var(--weight-regular);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+:host(.title) {
+  font-size: var(--size-heading);
+}
+.mark {
+  background: linear-gradient(transparent 66%, var(--mark) 66% 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.accent {
+  color: var(--name);
+}
+:host(.subtitle) {
+  font-size: var(--size-subheading);
+}
+app-spark {
+  --icon: var(--heading-mark);
+  font-size: 0.75em;
+  margin-right: 0.35em;
+}
+:host(.small) {
+  font-family: var(--font-ui);
+  font-size: var(--size-lead);
+  color: var(--heading-small);
+  font-weight: var(--weight-bold);
+  line-height: 1.4;
+}

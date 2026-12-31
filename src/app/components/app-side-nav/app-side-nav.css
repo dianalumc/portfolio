@@ -1,0 +1,62 @@
+/* El fondo llega de arriba a abajo; las opciones acompañan al bajar */
+:host {
+  display: block;
+  background: radial-gradient(120% 420px at 100% 0%, color-mix(in srgb, var(--lavender) 34%, transparent), transparent), var(--card);
+  color: var(--text);
+}
+.panel {
+  position: sticky;
+  top: var(--header);
+  max-height: calc(100dvh - var(--header));
+  padding: var(--space-regular) var(--space-small);
+  overflow-y: auto;
+  scrollbar-color: var(--line-control) transparent;
+  scrollbar-width: thin;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 12px 12px;
+  border-radius: var(--radius-small);
+  color: var(--text);
+  font-size: 18px;
+}
+.brand:hover strong {
+  text-decoration: underline;
+}
+.sections {
+  display: none;
+}
+nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (max-width: 1000px) {
+  .panel {
+    position: static;
+    max-height: none;
+    padding: var(--space-small);
+  }
+  .sections {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 var(--space-small);
+    border: 1px solid var(--line-control);
+    border-radius: var(--radius-pill);
+    background: none;
+    color: var(--text);
+    cursor: pointer;
+  }
+  nav {
+    display: none;
+    padding-top: var(--space-small);
+  }
+  nav.open {
+    display: block;
+  }
+}

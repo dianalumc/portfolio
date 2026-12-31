@@ -1,0 +1,66 @@
+[
+  { "title": "Acciones", "icons": [
+    { "name": "search", "use": "Buscar" },
+    { "name": "filter", "use": "Filtrar" },
+    { "name": "plus", "use": "Agregar o acercar" },
+    { "name": "minus", "use": "Quitar o alejar" },
+    { "name": "pencil", "use": "Editar" },
+    { "name": "trash", "use": "Eliminar" },
+    { "name": "save", "use": "Guardar" },
+    { "name": "copy", "use": "Copiar" },
+    { "name": "send", "use": "Enviar" },
+    { "name": "download", "use": "Descargar" },
+    { "name": "upload", "use": "Subir un archivo" },
+    { "name": "print", "use": "Imprimir" },
+    { "name": "refresh", "use": "Restablecer" },
+    { "name": "search-plus", "use": "Ampliar una imagen" },
+    { "name": "eye", "use": "Mostrar" },
+    { "name": "eye-slash", "use": "Ocultar" }
+  ] },
+  { "title": "Navegación", "icons": [
+    { "name": "home", "use": "Inicio" },
+    { "name": "bars", "use": "Abrir el menú" },
+    { "name": "times", "use": "Cerrar" },
+    { "name": "arrow-left", "use": "Volver" },
+    { "name": "arrow-right", "use": "Avanzar" },
+    { "name": "chevron-down", "use": "Desplegar" },
+    { "name": "chevron-right", "use": "Entrar a un nivel" },
+    { "name": "external-link", "use": "Abrir otro sitio" }
+  ] },
+  { "title": "Estados y avisos", "icons": [
+    { "name": "check-circle", "use": "Salió bien" },
+    { "name": "times-circle", "use": "Error" },
+    { "name": "exclamation-triangle", "use": "Advertencia" },
+    { "name": "info-circle", "use": "Información" },
+    { "name": "question-circle", "use": "Ayuda" },
+    { "name": "lock", "use": "Privado o confidencial" },
+    { "name": "clock", "use": "Pendiente" },
+    { "name": "sun", "use": "Modo claro" },
+    { "name": "moon", "use": "Modo oscuro" },
+    { "name": "spinner", "use": "Cargando" }
+  ] },
+  { "title": "Contenido", "icons": [
+    { "name": "user", "use": "Persona" },
+    { "name": "users", "use": "Equipo" },
+    { "name": "envelope", "use": "Correo" },
+    { "name": "phone", "use": "Teléfono" },
+    { "name": "calendar", "use": "Fecha" },
+    { "name": "file", "use": "Documento" },
+    { "name": "file-pdf", "use": "Archivo PDF" },
+    { "name": "image", "use": "Imagen" }
+  ] },
+  { "title": "Marca y especialidades", "icons": [
+    { "name": "sparkles", "use": "La estrellita de la marca y UX/UI" },
+    { "name": "code", "use": "Frontend" },
+    { "name": "palette", "use": "Diseño gráfico" },
+    { "name": "heart-fill", "use": "Cariño de la marca" },
+    { "name": "th-large", "use": "UI kit" },
+    { "name": "desktop", "use": "Diseño para pantallas" }
+  ] },
+  { "title": "Niveles de componente", "icons": [
+    { "name": "objects-column", "use": "Layout" },
+    { "name": "circle-fill", "use": "Átomo" },
+    { "name": "share-alt", "use": "Molécula" },
+    { "name": "box", "use": "Organismo" }
+  ] }
+]

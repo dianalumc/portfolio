@@ -1,0 +1,36 @@
+<app-hero
+  heading="El UI kit de este"
+  end="portafolio"
+  [tag]="'Versión ' + version"
+  tagIcon="pi pi-sparkles"
+  text="Sigue el método con el que trabajo un sistema de diseño, a menor escala y hecho desde cero. Lo que ves son los componentes reales de este sitio."
+  [full]="true"
+>
+  <app-button actions label="Ver componentes" icon="pi pi-arrow-right" link="/ui-kit/componentes" />
+  <app-kit-bento media />
+
+  <ng-container ngProjectAs="[after]">
+    <app-section heading="Qué incluye">
+      <ul app-grid [columns]="4">
+        @for (item of sections; track item.link) {
+          <li>
+            <app-card
+              [heading]="item.title"
+              [text]="item.text"
+              [icon]="item.icon"
+              [badge]="item.count"
+              [link]="item.link"
+            />
+          </li>
+        }
+      </ul>
+    </app-section>
+    <app-section heading="En qué está programado" icon="pi pi-code" text="El sitio y este UI kit comparten el mismo código.">
+      <ul app-grid [columns]="4">
+        @for (item of stack; track item.title) {
+          <li><app-card [mark]="item.mark ?? ''" [logo]="item.logo ?? ''" [kicker]="item.badge" [heading]="item.title" [text]="item.text" /></li>
+        }
+      </ul>
+    </app-section>
+  </ng-container>
+</app-hero>

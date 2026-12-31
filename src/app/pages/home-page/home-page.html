@@ -1,62 +1,90 @@
-<main class="portfolio-shell">
-  <header class="topbar">
-    <a class="wordmark" routerLink="/" aria-label="Diana Lu, inicio"
-      ><img class="brand-logo" src="/assets/corazon.png" alt="Diana Lu" /><span>Diana Lu</span></a
-    >
-    <app-button label="Escríbeme" icon="pi pi-arrow-up-right" routerLink="/contacto" />
-  </header>
-  <section class="hello-banner" aria-label="Presentación">
-    <div class="hello-copy">
-      <h3>Diseño UX/UI &<br />Front-end</h3>
-      <p>Me encantan mis dos profesiones y<br />me hacen muy feliz!<br />PUNTO! No importa nada más!</p>
-    </div>
-    <div class="hello-image">
-      <img src="/assets/Web-Portada.png" alt="Ilustración de Diana Lu" />
-    </div>
-  </section>
-  <section class="book-stage" aria-label="Portafolio PDF de Diana Lu">
-    <div class="section-heading">
-      <h2>Mis portafolios</h2>
-      <div class="tab-raise">
-        <span class="tab-raise__corner tab-raise__corner--left"></span>
-        <div class="portfolio-tabs" role="tablist" aria-label="Mis portafolios">
-          <button type="button" role="tab"
-              [class.active]="activePortfolio() === 'web'"
-              [attr.aria-selected]="activePortfolio() === 'web'"
-              (click)="selectPortfolio('web')">
-              <i class="pi pi-desktop"></i>
-              <span>Web</span>
-          </button>
-          <button type="button" role="tab"
-              [class.active]="activePortfolio() === 'graphic'"
-              [attr.aria-selected]="activePortfolio() === 'graphic'"
-              (click)="selectPortfolio('graphic')">
-              <i class="pi pi-palette"></i>
-              <span>Diseño gráfico</span>
-          </button>
-        </div>
-        <span class="tab-raise__corner tab-raise__corner--right"></span>
-      </div>
-    </div>
-    <app-pdf-viewer src="assets/Portafolio-Web.pdf" [hidden]="activePortfolio() !== 'web'" />
-    @if (graphicMounted()) {
-      <app-pdf-viewer
-        src="assets/Portafolio-Dise%C3%B1oGrafico.pdf"
-        label="de diseño gráfico"
-        [hidden]="activePortfolio() !== 'graphic'"
-      />
-    }
-  </section>
-  <app-divider />
-  <section class="projects-section" id="proyectos">
-    <div class="section-heading">
-      <h2>Una muestra de lo que <em>podemos construir.</em></h2>
-    </div>
-    <div class="project-grid">
-      @for (project of projects; track project.slug) {
-        <app-project-card [project]="project" />
+<app-hero
+  heading="Hola, soy"
+  [end]="profile.name"
+  text="Diseño UX/UI, front-end e ilustración."
+  tag="Lo mejor de dos mundos"
+  tagIcon="pi pi-sparkles"
+  [full]="true"
+  nextLabel="Ir a la siguiente sección"
+  (next)="goTo(next.element)"
+>
+  <app-tabs
+    label="Elige una faceta"
+    panelId="modo"
+    [tabs]="modes"
+    [(value)]="modeId"
+    (pointerenter)="stopTour()"
+    (click)="stopTour()"
+    (focusin)="stopTour()"
+  />
+  <p class="caption" id="modo" role="tabpanel" tabindex="0" [attr.aria-labelledby]="modeId() ? 'modo-' + modeId() : null"
+    [attr.aria-label]="modeId() ? null : 'Faceta elegida'">
+    {{ scene().caption }}
+  </p>
+
+  <ng-container ngProjectAs="[actions]">
+    <app-button label="Ver proyectos" icon="pi pi-arrow-right" link="/proyectos" />
+    @if (profile.cvUrl) {
+      <app-button label="Descargar CV" icon="pi pi-download" variant="outline-button" [download]="profile.cvUrl" />
+    } @else {
+      <app-button label="Descargar CV" icon="pi pi-download" variant="outline-button" [disabled]="true" />
+      @if (showDrafts) {
+        <p class="note">[COMPLETAR: archivo PDF del CV]</p>
       }
-    </div>
-  </section>
-  <app-footer />
-</main>
+    }
+  </ng-container>
+
+  <app-nani-scene media [scene]="scene()" />
+</app-hero>
+
+<app-container>
+  <app-section #next class="next" heading="Explora por especialidad" headingId="titulo-categorias" [reveal]="true">
+    <ul app-grid>
+      @for (category of categories; track category.slug) {
+        <li>
+          <app-card
+            size="medium"
+            [heading]="category.label"
+            [text]="category.description"
+            [icon]="category.icon"
+            [badge]="category.badge"
+            [link]="'/proyectos/' + category.slug"
+          />
+        </li>
+      }
+    </ul>
+  </app-section>
+
+  <app-banner id="sobre-mi" heading="Sobre mí" headingId="titulo-sobre-mi" [text]="profile.about">
+    <app-avatar media src="/assets/nanilu.webp" caption="Diseñadora e ingeniera" />
+    <app-button label="Ver portafolios en PDF" icon="pi pi-file-pdf" variant="outline-button" link="/portafolios" />
+    <app-button label="Explorar mi UI kit" icon="pi pi-th-large" variant="outline-button" link="/ui-kit" />
+  </app-banner>
+
+  <app-section heading="Proyectos destacados" headingId="titulo-proyectos" [reveal]="true">
+    <app-button
+      action
+      [label]="'Ver todos (' + total + ')'"
+      icon="pi pi-arrow-right"
+      variant="outline-button"
+      link="/proyectos"
+    />
+    <ul app-grid>
+      @for (client of clients; track client.slug) {
+        <li><app-client-block [client]="client" [compact]="true" /></li>
+      }
+    </ul>
+  </app-section>
+
+  <app-divider />
+</app-container>
+
+<app-banner
+  [wide]="true"
+  heading="Hablemos de tu proyecto"
+  headingId="titulo-contacto"
+  text="¿Tienes una idea o un producto que necesita diseño y código? Cuéntame un poco más."
+>
+  <app-stamp media size="large" />
+  <app-button label="Escríbeme" icon="pi pi-send" link="/contacto" />
+</app-banner>

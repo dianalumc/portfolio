@@ -1,0 +1,173 @@
+/* Dos filas de tarjetas. NaniLu asoma detrás de la segunda. Todo se mide en cqi: crece con el dibujo */
+:host {
+  container-type: inline-size;
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 470px;
+  margin-inline: auto;
+}
+.row {
+  display: flex;
+  gap: 3.2cqi;
+}
+.big {
+  margin-bottom: 3.2cqi;
+  padding-top: 9cqi;
+}
+.tile {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  height: 21.4cqi;
+  flex: 21.4;
+  overflow: hidden;
+  place-items: center;
+  border: 1px solid var(--glass-line);
+  border-radius: 3.4cqi;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--white) 7%, transparent), transparent 55%), var(--glass);
+  color: var(--text);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+.big .tile {
+  height: 29cqi;
+  flex: 0 0 29cqi;
+}
+a.tile:hover,
+a.tile:focus-visible {
+  border-color: var(--brand);
+  box-shadow: var(--shadow-soft);
+  transform: translateY(-4px);
+}
+.tile small {
+  position: absolute;
+  bottom: 2.2cqi;
+  font-size: clamp(10px, 3.2cqi, 15px);
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+/* "Aa" entre guías, sobre el lila de la marca */
+.type {
+  border-color: var(--brand);
+  background: var(--brand);
+  box-shadow: var(--shadow-soft);
+  color: var(--ink);
+}
+.type::before,
+.type::after {
+  position: absolute;
+  border: 1px dashed color-mix(in srgb, var(--ink) 45%, transparent);
+  content: '';
+}
+.type::before {
+  border-width: 1px 0;
+  inset: 5.2cqi 3cqi 8.6cqi;
+}
+.type::after {
+  border-width: 0 1px;
+  inset: 3.2cqi 5.4cqi 6.8cqi;
+}
+.aa {
+  margin-top: -3.6cqi;
+  font-family: var(--font-display);
+  font-size: 11.5cqi;
+  line-height: 1;
+}
+.plane {
+  width: 82%;
+  margin-top: -4cqi;
+}
+.trail {
+  fill: none;
+  stroke: var(--icon);
+  stroke-dasharray: 3 3;
+  stroke-width: 1.4;
+}
+.wing {
+  fill: var(--icon);
+}
+.color::before {
+  width: 62%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--brand);
+  content: '';
+}
+.buttons {
+  flex-grow: 26;
+}
+.samples {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 2cqi;
+  margin-top: -4.4cqi;
+}
+.samples b {
+  width: 9cqi;
+  height: 4.2cqi;
+  border-radius: var(--radius-pill);
+  background: radial-gradient(circle at 2.1cqi 50%, var(--brand) 1.5cqi, transparent 1.6cqi), var(--glass-line);
+}
+.samples .on {
+  background: radial-gradient(circle at 6.9cqi 50%, var(--brand) 1.5cqi, transparent 1.6cqi), var(--glass-line);
+}
+.samples .line {
+  border: 1.5px solid var(--brand);
+  background: none;
+}
+.samples .fill {
+  background: var(--brand);
+}
+.check {
+  border-color: var(--brand);
+  box-shadow: var(--shadow-soft);
+}
+.check svg {
+  width: 62%;
+  fill: none;
+  stroke: var(--icon);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 5;
+}
+/* Regla arriba y abajo */
+.marks {
+  position: absolute;
+  border: solid transparent;
+  border-width: 0 1.6cqi;
+  background:
+    repeating-linear-gradient(90deg, var(--brand) 0 1.5px, transparent 1.5px 25%) 0 0 / 100% 14% no-repeat padding-box,
+    repeating-linear-gradient(90deg, var(--glass-line) 0 1px, transparent 1px 8.33%) 0 0 / 100% 8% no-repeat padding-box,
+    repeating-linear-gradient(90deg, var(--brand) 0 1.5px, transparent 1.5px 25%) 0 100% / 100% 14% no-repeat padding-box,
+    repeating-linear-gradient(90deg, var(--glass-line) 0 1px, transparent 1px 8.33%) 0 100% / 100% 8% no-repeat padding-box;
+  inset: 0;
+}
+.num {
+  font-size: 6.4cqi;
+  font-weight: var(--weight-middle);
+  letter-spacing: 0;
+}
+/* El cuerpo queda detrás de las tarjetas de vidrio y la mano, delante */
+.mascot {
+  position: absolute;
+  z-index: 0;
+  right: 0;
+  bottom: 12.6cqi;
+  width: 44cqi;
+  max-width: none;
+  height: auto;
+  mask-image: linear-gradient(#000 90%, transparent);
+  pointer-events: none;
+}
+.hand {
+  z-index: 3;
+  clip-path: inset(78% 36% 13% 50%);
+  mask-image: none;
+}
+.check,
+.ruler {
+  backdrop-filter: blur(7px);
+}

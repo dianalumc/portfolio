@@ -10,11 +10,11 @@
   overflow: hidden;
 }
 .dot-divider span {
-  width: 10px;
-  height: 10px;
-  flex: 0 0 10px;
+  width: var(--dot);
+  height: var(--dot);
+  flex: none;
   border-radius: 50%;
-  background: var(--gray-dark);
+  background: var(--line-strong);
   animation: dot-pulse 1.8s ease-in-out infinite;
   animation-delay: calc(var(--dot-index) * 70ms);
 }

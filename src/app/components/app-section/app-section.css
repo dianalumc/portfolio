@@ -1,0 +1,34 @@
+:host {
+  display: block;
+  scroll-margin-top: var(--space-medium);
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-small);
+}
+h2 i {
+  margin-right: var(--space-xsmall);
+  font-size: 0.8em;
+}
+p {
+  margin: var(--space-xsmall) 0 0;
+}
+.head:not(.sr-only) ~ .body {
+  margin-top: var(--section-gap, var(--space-regular));
+}
+/* Se mueve el contenido y no la sección, para que el scroll llegue exacto */
+@supports (animation-timeline: view()) {
+  .reveal > * {
+    animation: subir linear both;
+    animation-range: entry 0% entry 60%;
+    animation-timeline: view();
+  }
+}
+@keyframes subir {
+  from {
+    transform: translateY(72px);
+  }
+}

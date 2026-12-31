@@ -1,0 +1,8 @@
+.kind {
+  display: block;
+  margin-bottom: var(--space-xsmall);
+}
+
+.next {
+  margin-top: var(--space-medium);
+}

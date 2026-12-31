@@ -1,0 +1,53 @@
+<!-- Dos dibujos de línea que cambian con la faceta -->
+<svg class="doodles" viewBox="0 0 400 400" aria-hidden="true">
+  @switch (scene().id) {
+    @case ('idle') {
+      <g class="piece" transform="translate(318 14)">
+        <rect x="0" y="6" width="20" height="58" rx="5" transform="rotate(-24 10 58)" />
+        <rect x="8" y="4" width="20" height="58" rx="5" />
+        <rect class="tint" x="16" y="6" width="20" height="58" rx="5" transform="rotate(24 26 58)" />
+        <rect class="tone" x="8" y="4" width="20" height="16" rx="5" /><circle class="dot" cx="18" cy="54" r="2.4" />
+      </g>
+      <g class="piece" transform="translate(34 176) rotate(45 24 24)">
+        <rect x="0" y="0" width="21" height="21" rx="4" /><rect x="27" y="0" width="21" height="21" rx="4" />
+        <rect x="0" y="27" width="21" height="21" rx="4" /><rect class="tint" x="27" y="27" width="21" height="21" rx="4" />
+        <rect class="tone" x="0" y="0" width="21" height="21" rx="4" /><circle class="dot" cx="37.5" cy="37.5" r="2.4" />
+      </g>
+    }
+    @case ('digital') {
+      <g class="piece" transform="translate(314 18) rotate(6 36 26)">
+        <path class="tone" d="M0 14V9a9 9 0 0 1 9-9h56a9 9 0 0 1 9 9v5Z" /><rect x="0" y="0" width="74" height="52" rx="9" />
+        <circle class="dot" cx="10" cy="7" r="1.6" /><circle class="dot" cx="16" cy="7" r="1.6" /><circle class="dot" cx="22" cy="7" r="1.6" /><path d="M0 14h74M24 26l-9 8 9 8M50 26l9 8-9 8M41 24l-7 20" />
+      </g>
+      <g class="piece" transform="translate(8 168) rotate(-10 30 38)">
+        <rect x="0" y="6" width="58" height="72" rx="6" />
+        <path d="M12 0v12M23 0v12M35 0v12M46 0v12M10 50h38M10 60h38M10 69h22" />
+        <rect class="tone" x="10" y="20" width="17" height="20" rx="3" /><circle class="dot" cx="18.5" cy="28" r="2.4" /><path d="M34 22h14M34 31h14M34 40h9" />
+      </g>
+    }
+    @case ('graphic') {
+      <g class="piece" transform="translate(312 4)">
+        <path d="M8 58C24 8 64 8 80 58" /><path class="thin" d="M22 10h44" />
+        <rect class="tone" x="3" y="53" width="10" height="10" rx="2" /><rect class="tone" x="75" y="53" width="10" height="10" rx="2" />
+        <circle class="dot" cx="44" cy="20.5" r="2.4" /><circle cx="18" cy="10" r="4" /><circle cx="70" cy="10" r="4" />
+      </g>
+      <g class="piece" transform="translate(12 176)">
+        <path d="M30 0C12 0 0 13 0 29s13 29 29 29c6 0 8-4 6-9-3-7 1-11 8-11h7c6 0 10-4 10-10C60 12 47 0 30 0Z" />
+        <circle class="dot" cx="15" cy="27" r="4" /><circle class="tone" cx="26" cy="14" r="4" /><circle cx="42" cy="16" r="4" />
+      </g>
+    }
+  }
+</svg>
+<!-- La lista de un solo elemento crea la imagen de nuevo: así entra con su animación -->
+@for (item of [scene()]; track item.id) {
+  <img
+    [class]="'mascot ' + item.id"
+    [src]="item.illustration"
+    [alt]="item.alt"
+    [width]="item.width"
+    [height]="item.height"
+  />
+}
+<p class="greetings">
+  ¡Hola! <span lang="en">Hello!</span> <span lang="zh">你好!</span>
+</p>

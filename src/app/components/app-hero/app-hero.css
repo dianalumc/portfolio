@@ -1,0 +1,144 @@
+:host {
+  display: block;
+}
+.hero {
+  scroll-snap-align: start;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(46% 48% at 74% 49%, var(--haze-lilac), transparent);
+  color: var(--text);
+}
+.inside {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-medium);
+  padding-block: var(--space-medium);
+}
+/* Al entrar solo se ve la portada: ocupa lo que deja libre el encabezado */
+.full {
+  min-height: calc(100svh - var(--header));
+  padding-bottom: 0;
+}
+/* Trama de puntos, como un lienzo de diseño */
+.hero::before {
+  position: absolute;
+  background: radial-gradient(var(--glass-line) 1px, transparent 1.5px) 0 0 / 20px 20px;
+  content: '';
+  inset: 0;
+  mask-image: linear-gradient(90deg, transparent 35%, black), linear-gradient(transparent, black 25%, black 70%, transparent);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+.copy {
+  position: relative;
+}
+.full .copy {
+  padding-bottom: var(--space-wide);
+}
+h1 {
+  margin-top: var(--space-regular);
+}
+h1.long {
+  font-size: clamp(var(--size-medium), 3.4vw, var(--size-figure));
+}
+.crumbs {
+  grid-column: 1 / -1;
+}
+.lead {
+  max-width: 620px;
+  margin: var(--space-small) 0 var(--space-regular);
+  font-size: var(--size-subtitle);
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xsmall);
+}
+.note {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-snug);
+  margin: var(--space-small) 0 0;
+  color: var(--text-soft);
+  font-size: var(--size-small);
+}
+.media {
+  position: relative;
+}
+.media > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius-large) 0 var(--radius-large) 0;
+  box-shadow: var(--shadow-soft);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-small);
+}
+.after {
+  position: relative;
+  grid-column: 1 / -1;
+}
+.after:empty {
+  display: none;
+}
+.more {
+  position: absolute;
+  bottom: var(--space-small);
+  left: 50%;
+  animation: asomar 2s ease-in-out infinite alternate;
+}
+/* Al bajar, la portada se apaga, donde el navegador lo permite */
+@supports (animation-timeline: view()) {
+  .full:not(:has(.after > *)) {
+    animation: apagar linear both;
+    animation-range: exit 10% exit 100%;
+    animation-timeline: view();
+  }
+}
+@keyframes apagar {
+  to {
+    opacity: 0.15;
+  }
+}
+@keyframes asomar {
+  to {
+    transform: translateY(6px);
+  }
+}
+/* Con contenido abajo, el título va más chico para que todo entre en una pantalla */
+.inside:has(.after > *) h1 {
+  margin-top: var(--space-small);
+  font-size: clamp(36px, 3.6vw, 52px);
+}
+.full:has(.after > *) {
+  align-content: center;
+  gap: var(--space-regular) var(--space-medium);
+  padding-block: var(--space-small);
+}
+.full:has(.after > *) .copy {
+  padding-bottom: 0;
+}
+.after {
+  --section-gap: var(--space-snug);
+  display: grid;
+  gap: var(--space-regular);
+}
+@media (max-width: 1000px) {
+  .inside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .full .copy {
+    padding-bottom: 0;
+  }
+  .more {
+    display: none;
+  }
+}

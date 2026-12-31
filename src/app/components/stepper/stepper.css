@@ -1,0 +1,108 @@
+:host {
+  display: block;
+}
+ol {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+li {
+  position: relative;
+}
+strong {
+  display: block;
+}
+.vertical strong {
+  font-size: 18px;
+}
+
+.horizontal {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+.horizontal li {
+  padding: 20px;
+  border-radius: var(--radius-medium) 0 var(--radius-medium) 0;
+  background: var(--strong);
+  color: var(--on-strong);
+}
+.horizontal li:not(:last-child)::after {
+  position: absolute;
+  top: 50%;
+  right: -23px;
+  color: var(--text);
+  content: '→' / '';
+  font-size: 20px;
+  transform: translateY(-50%);
+}
+
+/* Vertical: número a la izquierda y una línea que une los pasos */
+.vertical {
+  counter-reset: paso;
+}
+.vertical li {
+  min-height: 44px;
+  padding: 0 0 28px 64px;
+  counter-increment: paso;
+}
+.vertical li:last-child {
+  padding-bottom: 0;
+}
+.vertical li::before {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: var(--radius-small) 0 var(--radius-small) 0;
+  background: var(--strong);
+  color: var(--on-strong);
+  content: counter(paso) / '';
+  font-family: var(--font-display);
+  font-size: 20px;
+}
+.vertical li:not(:last-child)::after {
+  position: absolute;
+  top: 44px;
+  bottom: 0;
+  left: 21px;
+  border-left: 2px dashed var(--line-control);
+  content: '';
+}
+/* Avance: completado, actual y por venir */
+.vertical .done::before {
+  content: '✓' / '';
+}
+.vertical .done:not(:last-child)::after {
+  border-left-style: solid;
+  border-color: var(--line-strong);
+}
+.vertical .current::before {
+  background: var(--brand);
+  box-shadow: 0 0 0 3px var(--line-strong);
+  color: var(--on-brand);
+}
+.vertical .next::before {
+  border: 2px dashed var(--line-control);
+  background: var(--surface);
+  color: var(--text-soft);
+}
+.vertical .next strong,
+.vertical .next > span {
+  color: var(--text-soft);
+}
+@media (max-width: 700px) {
+  .horizontal {
+    grid-template-columns: 1fr;
+  }
+  .horizontal li:not(:last-child)::after {
+    top: auto;
+    right: 50%;
+    bottom: -30px;
+    transform: rotate(90deg);
+  }
+}

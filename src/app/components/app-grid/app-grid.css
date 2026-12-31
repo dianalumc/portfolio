@@ -1,0 +1,24 @@
+:host {
+  --gap: var(--space-small);
+  display: grid;
+  /* Cada columna mide su parte del ancho, pero nunca menos de 250px */
+  grid-template-columns: repeat(auto-fill, minmax(max(min(100%, 250px), (100% - (var(--columns) - 1) * var(--gap)) / var(--columns)), 1fr));
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* De cuatro pasa a dos y a una: con tres quedaría una tarjeta suelta */
+:host(.four) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 1000px) {
+  :host(.four) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  :host(.four) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

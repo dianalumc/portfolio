@@ -1,1 +1,22 @@
-<router-outlet />
+@if (!embedded) {
+  <button type="button" class="skip-link" (click)="content.focus()">Saltar al contenido</button>
+  <app-header />
+}
+<main
+  #content
+  tabindex="-1"
+  [class.loading]="loading()"
+  [attr.aria-label]="embedded ? 'Vista previa' : null"
+>
+  @if (loading()) {
+    <app-page-skeleton />
+  }
+  <router-outlet />
+</main>
+@if (!embedded) {
+  <app-footer />
+  <app-toaster />
+  @if (isPrivate) {
+    <app-view-switch />
+  }
+}

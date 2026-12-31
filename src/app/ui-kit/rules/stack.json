@@ -1,0 +1,26 @@
+[
+  {
+    "logo": "/assets/angular.svg",
+    "badge": "Framework",
+    "title": "Angular 22",
+    "text": "Componentes reutilizables"
+  },
+  {
+    "mark": "TS",
+    "badge": "Lenguaje",
+    "title": "TypeScript 6",
+    "text": "Lógica y tipado"
+  },
+  {
+    "mark": "CSS",
+    "badge": "Estilos",
+    "title": "CSS puro",
+    "text": "Tokens de diseño y temas"
+  },
+  {
+    "mark": "{ }",
+    "badge": "Datos",
+    "title": "JSON",
+    "text": "Reglas del UI kit"
+  }
+]

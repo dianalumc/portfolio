@@ -1,0 +1,31 @@
+:host {
+  display: block;
+}
+label {
+  display: block;
+  margin-bottom: var(--space-xsmall);
+  font-weight: var(--weight-middle);
+}
+label span {
+  color: var(--danger);
+}
+input,
+textarea {
+  display: block;
+  width: 100%;
+  padding: 12px var(--space-small);
+  border: var(--border-control);
+  border-radius: var(--radius-small) 0 var(--radius-small) 0;
+  background: var(--surface);
+  color: var(--text);
+  resize: vertical;
+}
+[aria-invalid='true'] {
+  border: var(--border-danger);
+}
+p {
+  min-height: 24px;
+  margin: 4px 0 var(--space-xsmall);
+  color: var(--danger);
+  font-size: 14px;
+}

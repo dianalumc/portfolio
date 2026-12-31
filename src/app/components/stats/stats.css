@@ -1,0 +1,61 @@
+:host {
+  display: block;
+}
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+p {
+  margin: var(--space-snug) 0 0;
+  color: var(--text-soft);
+  font-size: var(--size-note);
+}
+li {
+  color: var(--figure);
+}
+strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+  line-height: 1.1;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-small);
+}
+.cards li {
+  --figure: var(--lavender); /* el fondo es oscuro en los dos modos */
+  padding: var(--space-regular);
+  border-radius: var(--radius-large) 0 var(--radius-large) 0;
+  background: var(--strong);
+}
+.cards strong {
+  font-size: clamp(var(--size-figure), 5vw, var(--size-large));
+}
+.inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-snug) var(--space-medium);
+}
+.inline strong {
+  font-size: var(--size-figure);
+}
+@media (max-width: 700px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+/* Dentro de un bloque de entidad en celular: las tres cifras en una línea */
+@container entidad (max-width: 640px) {
+  .inline {
+    gap: var(--space-snug) var(--space-small);
+  }
+  .inline li {
+    font-size: var(--size-note);
+  }
+  .inline strong {
+    font-size: var(--size-medium);
+  }
+}

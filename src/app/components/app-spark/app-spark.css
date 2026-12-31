@@ -1,0 +1,27 @@
+/* Mide según la letra que acompaña */
+:host {
+  display: inline-block;
+  flex: none;
+  line-height: 1;
+}
+i {
+  display: block;
+  color: var(--icon);
+  font-size: 1em;
+}
+/* Brilla con su enlace o su título, no solo al tocar la estrella */
+:host(:hover) i,
+:host-context(a:hover) i,
+:host-context([app-heading]:hover) i {
+  animation: brillar 0.9s ease-in-out;
+}
+@keyframes brillar {
+  40% {
+    filter: drop-shadow(0 0 5px var(--icon));
+    transform: scale(1.3) rotate(18deg);
+  }
+  70% {
+    opacity: 0.6;
+    transform: scale(0.92);
+  }
+}

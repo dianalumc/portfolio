@@ -1,0 +1,221 @@
+[
+  {
+    "code": "P01",
+    "kind": "Patrón",
+    "name": "Entidad con sus proyectos",
+    "when": "Cuando una entidad reúne varios proyectos y conviene entenderlos juntos.",
+    "components": [
+      "client-block",
+      "stats",
+      "project-card"
+    ],
+    "screen": {
+      "label": "Inicio",
+      "link": "/"
+    },
+    "steps": [
+      {
+        "title": "Contexto",
+        "text": "Entidad, fechas y mi rol."
+      },
+      {
+        "title": "Prueba",
+        "text": "Cifras, solo si son reales."
+      },
+      {
+        "title": "Proyectos",
+        "text": "Tarjetas en orden de importancia."
+      }
+    ],
+    "cases": [
+      {
+        "title": "Una entidad sin cifras",
+        "text": "El bloque se muestra sin ese espacio."
+      },
+      {
+        "title": "Productos sin caso propio",
+        "text": "Van en Card, en preparación y sin enlace."
+      }
+    ]
+  },
+  {
+    "code": "P02",
+    "kind": "Patrón",
+    "name": "Caso de estudio",
+    "when": "Para contar un proyecto completo, siempre en el mismo orden.",
+    "components": [
+      "tag",
+      "stats",
+      "stepper",
+      "card",
+      "button"
+    ],
+    "screen": {
+      "label": "Caso PlanEx",
+      "link": "/proyectos/planex"
+    },
+    "steps": [
+      {
+        "title": "Resumen",
+        "text": "Rol, equipo y quién hizo qué."
+      },
+      {
+        "title": "Problema",
+        "text": "Qué pasaba y qué se investigó."
+      },
+      {
+        "title": "Solución",
+        "text": "Decisiones y cómo quedó."
+      },
+      {
+        "title": "Cierre",
+        "text": "Resultado y aprendizajes."
+      }
+    ],
+    "cases": [
+      {
+        "title": "Falta un dato",
+        "text": "Se marca con [COMPLETAR: …]. No se inventa."
+      },
+      {
+        "title": "Trabajo confidencial",
+        "text": "Se avisa al inicio y se usan ilustraciones."
+      }
+    ]
+  },
+  {
+    "code": "P03",
+    "kind": "Patrón",
+    "name": "Cargar contenido",
+    "when": "Cuando una imagen, un dato o una página tarda en llegar.",
+    "components": [
+      "avatar",
+      "stats",
+      "card",
+      "data-table",
+      "hero",
+      "page-header",
+      "project-card",
+      "project-summary",
+      "gallery",
+      "pdf-viewer",
+      "client-block"
+    ],
+    "screen": {
+      "label": "Proyectos",
+      "link": "/proyectos"
+    },
+    "steps": [
+      {
+        "title": "Esperar",
+        "text": "Si carga rápido, no se muestra nada: sería un parpadeo."
+      },
+      {
+        "title": "Mostrar la forma",
+        "text": "La pieza pasa a skeleton, con sus mismas medidas."
+      },
+      {
+        "title": "Reemplazar",
+        "text": "El contenido aparece apenas llega, sin mover la página."
+      }
+    ],
+    "cases": [
+      {
+        "title": "Una acción en curso",
+        "text": "Un botón o un campo no usa skeleton: el botón dice “Enviando…”."
+      },
+      {
+        "title": "Un layout",
+        "text": "No tiene skeleton propio: lo muestra cada pieza que va dentro."
+      },
+      {
+        "title": "Lector de pantalla",
+        "text": "La pieza se marca como ocupada y no recibe el foco."
+      }
+    ]
+  },
+  {
+    "code": "FL-01",
+    "kind": "Flujo",
+    "name": "Enviar un mensaje",
+    "when": "Cuando alguien quiere contactarme desde el sitio.",
+    "components": [
+      "text-field",
+      "button",
+      "toast"
+    ],
+    "screen": {
+      "label": "Contacto",
+      "link": "/contacto"
+    },
+    "steps": [
+      {
+        "title": "Escribir",
+        "text": "Nombre, correo y mensaje."
+      },
+      {
+        "title": "Validar",
+        "text": "Se revisa al enviar."
+      },
+      {
+        "title": "Enviar",
+        "text": "El botón se bloquea y dice “Enviando…”."
+      },
+      {
+        "title": "Confirmar",
+        "text": "Un toast dice si se envió o no."
+      }
+    ],
+    "cases": [
+      {
+        "title": "Hay errores",
+        "text": "Cada campo explica el suyo y el foco va al primero."
+      },
+      {
+        "title": "No se pudo enviar",
+        "text": "El texto se conserva y se ofrece el correo como alternativa."
+      },
+      {
+        "title": "Se envió",
+        "text": "El formulario se limpia y un toast lo confirma."
+      }
+    ]
+  },
+  {
+    "code": "FL-02",
+    "kind": "Flujo",
+    "name": "Encontrar un proyecto",
+    "when": "Cuando alguien busca trabajos de un área específica.",
+    "components": [
+      "project-card"
+    ],
+    "screen": {
+      "label": "Proyectos",
+      "link": "/proyectos"
+    },
+    "steps": [
+      {
+        "title": "Filtrar",
+        "text": "UX/UI, Frontend o Diseño gráfico."
+      },
+      {
+        "title": "Elegir",
+        "text": "Se comparan tarjetas con los mismos datos."
+      },
+      {
+        "title": "Leer",
+        "text": "El caso termina con el siguiente proyecto."
+      }
+    ],
+    "cases": [
+      {
+        "title": "Compartir un filtro",
+        "text": "Cada filtro tiene su propia dirección."
+      },
+      {
+        "title": "El proyecto no existe",
+        "text": "Lleva al inicio."
+      }
+    ]
+  }
+]

@@ -1,0 +1,97 @@
+:host {
+  display: block;
+}
+label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+}
+label:has(:disabled) {
+  color: var(--text-soft);
+  cursor: not-allowed;
+}
+b,
+p {
+  color: var(--danger);
+}
+p {
+  margin: 0;
+  font-size: 14px;
+}
+input {
+  position: relative;
+  flex: none;
+  margin: 0;
+  appearance: none;
+  border: 2px solid var(--line-control);
+  background: var(--surface);
+  cursor: inherit;
+  transition: background 0.2s ease;
+}
+label:hover input:not(:disabled) {
+  border-color: var(--line-strong);
+}
+input:checked {
+  border-color: var(--line-strong);
+  background: var(--brand);
+}
+input:disabled {
+  border-style: dashed;
+}
+input:disabled:checked {
+  border-color: var(--line-control);
+  background: var(--line-control);
+}
+input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.checkbox {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px 0 8px 0;
+}
+.checkbox:checked::after {
+  position: absolute;
+  top: 2px;
+  left: 6px;
+  width: 7px;
+  height: 12px;
+  border: solid var(--on-brand);
+  border-width: 0 3px 3px 0;
+  content: '';
+  transform: rotate(45deg);
+}
+
+.switch {
+  width: 48px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+}
+.switch::after {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--line-control);
+  content: '';
+  transition: transform 0.2s ease;
+}
+.switch:checked::after {
+  background: var(--on-brand);
+  transform: translateX(20px);
+}
+
+/* En modo de alto contraste de Windows se usa el control del sistema */
+@media (forced-colors: active) {
+  input {
+    appearance: auto;
+  }
+  input::after {
+    display: none;
+  }
+}

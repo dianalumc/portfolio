@@ -1,0 +1,21 @@
+<section class="highlight">
+  <h2 app-heading>{{ data().title }}</h2>
+  <p>{{ data().text }}</p>
+  <div class="views">
+    @for (view of data().views; track view.title) {
+      <div class="view">
+        <h3>{{ view.title }}</h3>
+        <p>{{ view.text }}</p>
+        <ul>
+          @for (row of view.rows; track row.label) {
+            <li><span>{{ row.label }}</span> <em>{{ row.detail }}</em></li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+  <p class="caption">{{ data().caption }}</p>
+  @if (data().after) {
+    <p>{{ data().after }}</p>
+  }
+</section>

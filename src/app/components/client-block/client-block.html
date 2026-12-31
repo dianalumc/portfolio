@@ -1,0 +1,59 @@
+@if (compact()) {
+  <!-- Resumen: lleva a su bloque en Proyectos -->
+  @if (projects().length) {
+    <a class="summary" routerLink="/proyectos" [fragment]="'bloque-' + client().slug">
+      <div class="cover">
+        <img appSkeletonImage [src]="projects()[0].cover" alt="" width="800" height="500" />
+        @if (client().kind; as kind) {
+          <app-tag [label]="kind" variant="solid" />
+        }
+      </div>
+      <div class="summary-body">
+        <h3>{{ client().name }}</h3>
+        <p>{{ client().text }}</p>
+        @if (client().highlight; as highlight) {
+          <app-tag [label]="highlight" variant="glow" />
+        }
+      </div>
+    </a>
+  } @else {
+    <div class="summary draft">
+      <div class="summary-body">
+        <h3>{{ client().name }}</h3>
+        <p>{{ client().headline }}</p>
+        <p>{{ client().text }}</p>
+      </div>
+    </div>
+  }
+} @else {
+  <article
+    [id]="'bloque-' + client().slug"
+    [class.empty]="!projects().length"
+    [attr.aria-labelledby]="'entidad-' + client().slug"
+  >
+    <header>
+      @if (client().period) {
+        <p class="soft">{{ client().period }}</p>
+      }
+      <h3 app-heading [id]="'entidad-' + client().slug">{{ client().name }}</h3>
+      <p class="soft headline">{{ client().headline }}</p>
+      <p>{{ client().text }}</p>
+      @if (client().role) {
+        <p><strong>Mi rol:</strong> {{ client().role }}</p>
+      }
+      @if (client().metrics; as metrics) {
+        <app-stats [metrics]="metrics" variant="inline" />
+      }
+    </header>
+    @if (projects().length) {
+      <div class="projects" [class.pairs]="projects().length + (client().pending?.length ?? 0) === 4">
+        @for (project of projects(); track project.slug) {
+          <app-project-card [project]="project" [compact]="true" />
+        }
+        @for (item of client().pending; track item.title) {
+          <app-card state="pending" [heading]="item.title" [text]="item.text" [level]="4" />
+        }
+      </div>
+    }
+  </article>
+}

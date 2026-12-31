@@ -1,0 +1,35 @@
+:host {
+  display: block;
+}
+/* Sin marco, igual que la portada: la luz y los puntos se funden con la página */
+header {
+  position: relative;
+  padding-block: var(--space-large) var(--space-medium);
+}
+header::before {
+  position: absolute;
+  background:
+    radial-gradient(var(--glass-line) 1px, transparent 1.5px) 0 0 / 20px 20px,
+    radial-gradient(60% 100% at 85% 45%, var(--haze-lilac), transparent);
+  content: '';
+  inset: 0;
+  mask-image: linear-gradient(90deg, transparent 25%, black), linear-gradient(transparent, black 30%, black 60%, transparent);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+.shell {
+  position: relative;
+}
+p {
+  position: relative;
+  max-width: 620px;
+  margin: var(--space-snug) 0 0;
+  font-size: var(--size-lead);
+}
+.extra {
+  position: relative;
+  margin-top: var(--space-regular);
+}
+.extra:empty {
+  display: none;
+}

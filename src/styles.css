@@ -4,20 +4,183 @@
 * {
   box-sizing: border-box;
 }
-html {
-  scroll-behavior: smooth;
+/* Lo que se busca con un enlace o con Tab no queda debajo del menú fijo */
+html:has(app-header) {
+  scroll-padding-top: var(--header);
 }
 body {
   margin: 0;
-  background: var(--white);
-  color: var(--gray-dark);
-  font-family: 'Google Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
   font-size: 16px;
   font-weight: 400;
+  line-height: 1.6;
   letter-spacing: 0.025em;
 }
 button,
+input,
+textarea,
 a {
   font: inherit;
+  letter-spacing: inherit;
+}
+a {
+  color: var(--text);
   text-decoration: none;
+}
+main p a {
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+}
+img {
+  max-width: 100%;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  overflow-wrap: break-word;
+}
+h1,
+h2 {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-weight: var(--weight-regular);
+  line-height: 1.1;
+}
+h1 {
+  font-size: var(--size-heading);
+}
+h2 {
+  font-size: var(--size-subheading);
+}
+
+/* Íconos: siempre PrimeIcons y en el lavanda del tema. Sobre un bloque oscuro cambia --icon. */
+.pi {
+  color: var(--icon);
+}
+.pi-times,
+.pi-times-circle {
+  color: inherit;
+}
+
+/* Ancho y márgenes comunes a todas las páginas */
+.shell {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--space-medium);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 700px) {
+  .shell {
+    padding-inline: var(--space-small);
+  }
+}
+/* La página no se desplaza detrás de una imagen ampliada */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+/* Esqueleto de carga. Va aquí porque tiene que llegar dentro de cada componente */
+.skeleton-box,
+.skeleton :is(h1, h2, h3, h4, p, strong, img, dt, dd, label, legend, th, td, input, select, textarea, button, .tag, li:not(:has(p, h3, a)), a:not(:has(h3, h4, p))) {
+  border-color: transparent !important;
+  border-radius: var(--space-xsmall);
+  background: linear-gradient(100deg, var(--skeleton) 35%, var(--skeleton-shine) 50%, var(--skeleton) 65%) 0 0 / 300% 100% !important;
+  box-shadow: none !important;
+  color: transparent !important;
+  text-shadow: none !important;
+  animation: cargar 1.8s linear infinite;
+}
+.skeleton :is(h1, h2, h3, h4, p) {
+  width: fit-content;
+}
+/* Sin separación entre líneas, los textos parecerían un solo bloque */
+.skeleton :is(h1, h2, h3, h4, p) + :is(h1, h2, h3, h4, p) {
+  margin-top: var(--space-xsmall);
+}
+/* En la tabla y las opciones, una barra por texto y no un bloque entero */
+.skeleton.skeleton.skeleton.skeleton :is(td, th, li, label) {
+  background-clip: content-box !important;
+}
+.skeleton img {
+  object-position: -9999px 0 !important;
+}
+.skeleton :is(i, svg),
+.skeleton :is(h1, h2, h3, h4, p, label, button, td, th, li:not(:has(p, h3, a)), a:not(:has(h3, h4, p))) > *,
+.skeleton *::before,
+.skeleton *::after {
+  visibility: hidden !important;
+}
+@keyframes cargar {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+/* Cambio de tema: theme.ts anima un círculo desde el botón */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+[data-theme='dark']::view-transition-old(root) {
+  z-index: 1;
+}
+[data-theme='dark']::view-transition-new(root) {
+  z-index: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* En el inicio, el scroll se acomoda en la sección cercana sin obligar a detenerse */
+@media (min-width: 1001px) and (prefers-reduced-motion: no-preference) {
+  html:has(app-home-page) {
+    scroll-snap-type: y proximity;
+  }
+}
+
+/* Luces de fondo de las páginas de portafolio */
+:is(app-home-page, app-projects-page, app-project-detail, app-contact-page) {
+  display: block;
+  background:
+    radial-gradient(700px 520px at 0% 22%, var(--haze-lilac), transparent),
+    radial-gradient(800px 620px at 100% 48%, var(--haze-lilac), transparent);
+}
+
+/* Mientras se ve el esqueleto, la página anterior se oculta */
+main.loading > :not(app-page-skeleton) {
+  display: none;
+}
+
+/* En el UI kit, el menú lateral va desde el encabezado hasta el pie */
+app-root:has(app-ui-kit-layout) {
+  --footer-gap: 0px;
+}
+main:has(> app-ui-kit-layout) {
+  display: flex;
+  flex-direction: column;
+}
+main > app-ui-kit-layout {
+  flex: 1;
 }

@@ -1,0 +1,41 @@
+:host {
+  position: relative;
+  display: block;
+}
+ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-tiny) var(--space-xsmall);
+  margin: 0;
+  padding: 0;
+  font-size: var(--size-note);
+  list-style: none;
+}
+li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xsmall);
+}
+a {
+  padding-block: var(--space-xsmall);
+  color: var(--text-soft);
+}
+a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+/* La estrellita lleva al inicio */
+.home {
+  --icon: var(--active);
+  display: inline-grid;
+  min-width: var(--space-regular);
+  min-height: var(--space-medium);
+  place-items: center start;
+  font-size: var(--size-subtitle);
+}
+[aria-current] {
+  font-weight: var(--weight-middle);
+}
+i {
+  font-size: var(--size-note);
+}

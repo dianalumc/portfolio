@@ -1,26 +1,90 @@
-<main class="detail-page">
-  <header class="detail-header">
-    <app-button class="back-link" label="Volver al portafolio" icon="pi pi-arrow-left" routerLink="/" />
-  </header>
-  <section class="detail-hero">
-    <div class="detail-title-row">
-      <div><h1>{{ project.title }}</h1><p>{{ project.description }}</p></div>
-      <div class="detail-tags">@for (tag of project.tags; track tag) { <app-project-tag [label]="tag" /> }</div>
-    </div>
-  </section>
-  <section class="detail-body">
-    <div class="detail-gallery">
-      @for (image of project.images; track image) {
-        <img [src]="'/assets/' + image" [alt]="project.title + ' — imagen del proyecto'" />
+<app-hero
+  [tag]="category()"
+  [start]="heading().start"
+  [heading]="heading().text"
+  [end]="heading().end"
+  [text]="study().intro ?? project().summary"
+  [tags]="project().tags"
+  [note]="study().note ?? ''"
+  [image]="project().cover"
+  [crumbs]="crumbs()"
+/>
+
+<app-container>
+  <app-sidebar label="Ficha del proyecto">
+    @if (study().metrics; as metrics) {
+      <app-stats [metrics]="metrics" [note]="study().metricsNote ?? ''" />
+    }
+    <app-story heading="Problema" [items]="study().problem" />
+    <app-story heading="Investigación" [items]="study().research" />
+    <app-story heading="Decisiones" [items]="study().decisions" />
+    @if (study().needs; as needs) {
+      <app-section heading="Decisiones">
+        <app-data-table label="Decisiones de diseño: necesidad y propuesta" [columns]="needColumns()" [rows]="needs.rows" />
+      </app-section>
+    }
+    @if (study().comparison; as rows) {
+      <app-section heading="Antes y después">
+        <app-data-table label="Decisiones de diseño: antes, propuesta y motivo" [columns]="comparison" [rows]="rows" />
+      </app-section>
+    }
+    @if (study().highlight; as highlight) {
+      <app-highlight-block [data]="highlight" />
+    }
+    @if (study().guidelines; as guidelines) {
+      <app-section heading="Los lineamientos UX/UI">
+        <ul app-grid>
+          @for (item of guidelines; track item.title) {
+            <li><app-card [heading]="item.title" [text]="item.text" /></li>
+          }
+        </ul>
+      </app-section>
+    }
+    <app-story heading="Solución" [items]="study().solution">
+      @if (study().steps; as steps) {
+        <app-stepper [steps]="steps" />
       }
-    </div>
-    <div class="detail-copy">
-      <p>
-        Aquí podremos desarrollar el caso completo: contexto, decisiones de diseño, exploraciones y
-        resultado final.
-      </p>
-      <app-button label="Hablemos de tu proyecto" icon="pi pi-arrow-up-right" routerLink="/contacto" />
-    </div>
-  </section>
-  <app-footer />
-</main>
+    </app-story>
+    @if (study().feature; as feature) {
+      <app-story [heading]="feature.title" [items]="[feature.text]">
+        <app-gallery [images]="[feature.image]" [caption]="feature.caption" />
+      </app-story>
+    }
+    @if (project().images.length) {
+      <app-section heading="Galería">
+        <app-gallery [images]="project().images" />
+      </app-section>
+    }
+    @if (study().products; as products) {
+      <app-section heading="Productos que salieron del UI kit">
+        <ul app-grid>
+          @for (product of products; track product.title) {
+            <li>
+              <app-card
+                [heading]="product.title"
+                [text]="product.text"
+                [kicker]="product.badge ?? ''"
+                [link]="product.projectSlug ? '/proyectos/' + product.projectSlug : ''"
+              />
+            </li>
+          }
+        </ul>
+      </app-section>
+    }
+    <app-story heading="Accesibilidad" [items]="study().accessibility ?? []" />
+    <app-story heading="Resultado" [items]="study().result" />
+    <app-story heading="Aprendizajes" [items]="study().learnings" />
+    @if (study().demo; as demo) {
+      <app-banner [heading]="demo.title" headingId="titulo-demo" [text]="demo.text">
+        <app-button [label]="demo.label" icon="pi pi-th-large" [link]="demo.link" />
+      </app-banner>
+    }
+
+    <ng-container ngProjectAs="[aside]">
+      <app-project-summary [facts]="facts()" [mine]="study().myWork" [team]="study().teamWork" [teamLabel]="study().teamLabel ?? 'Qué hizo el equipo'" />
+      <nav aria-label="Siguiente proyecto">
+        <app-card kicker="Siguiente proyecto" [arrow]="true" [heading]="next().title" [link]="'/proyectos/' + next().slug" />
+      </nav>
+    </ng-container>
+  </app-sidebar>
+</app-container>

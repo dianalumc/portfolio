@@ -1,17 +1,20 @@
-import { Component, Input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ProjectTag } from '../project-tag/project-tag';
-
-export interface ProjectCardData { slug: string; title: string; description: string; tags: string[]; }
+import { categoryLabels, Project } from '../../data/projects';
+import { Tag } from '../tag/tag';
+import { SkeletonImage } from '../skeleton/skeleton';
 
 @Component({
-  imports: [RouterLink, ProjectTag],
+  imports: [Tag, RouterLink, SkeletonImage],
   selector: 'app-project-card',
   styleUrl: './project-card.css',
   templateUrl: './project-card.html',
 })
 export class ProjectCard {
-  @Input({ required: true }) project!: ProjectCardData;
+  readonly project = input.required<Project>();
+  /** Versión chica, para ir dentro del bloque de una entidad. */
+  readonly compact = input(false);
+  protected readonly categories = computed(() => categoryLabels(this.project()).split(' · '));
 
   protected trackPointer(event: PointerEvent) {
     const card = event.currentTarget as HTMLElement;

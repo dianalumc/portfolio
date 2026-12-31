@@ -1,0 +1,76 @@
+[
+  {
+    "topic": "Botones",
+    "rule": "Empiezan con un verbo y dicen qué va a pasar.",
+    "examples": [
+      {
+        "no": "Aceptar",
+        "yes": "Enviar mensaje"
+      },
+      {
+        "no": "Clic aquí",
+        "yes": "Ver todos los proyectos"
+      }
+    ],
+    "note": "Mientras se envía, el mismo botón dice “Enviando…”."
+  },
+  {
+    "topic": "Errores",
+    "rule": "Dicen qué hacer. No culpan a la persona.",
+    "examples": [
+      {
+        "no": "Campo inválido",
+        "yes": "Usa el formato nombre@correo.com."
+      },
+      {
+        "no": "Error 500",
+        "yes": "No se pudo enviar el mensaje. Tu texto sigue aquí: inténtalo de nuevo."
+      }
+    ],
+    "note": "Si algo falla, se ofrece otra forma de lograrlo."
+  },
+  {
+    "topic": "Errores en campos",
+    "rule": "Tienen 35 caracteres como máximo, con espacios y punto. Así entran en una sola línea.",
+    "examples": [
+      {
+        "no": "Escribe un correo válido, por ejemplo nombre@correo.com.",
+        "yes": "Usa el formato nombre@correo.com."
+      }
+    ],
+    "note": "Si no alcanza, se dice solo qué hacer."
+  },
+  {
+    "topic": "Confirmaciones",
+    "rule": "Confirman lo que pasó y dicen qué sigue.",
+    "examples": [
+      {
+        "no": "Operación exitosa",
+        "yes": "¡Mensaje enviado! Gracias por escribirme. Te responderé pronto."
+      }
+    ],
+    "note": "Solo aparecen cuando el envío terminó bien de verdad."
+  },
+  {
+    "topic": "Mi trabajo y el del equipo",
+    "rule": "Se separa lo que hice yo de lo que hizo el equipo.",
+    "examples": [
+      {
+        "no": "Hicimos 500 pantallas",
+        "yes": "~500 pantallas, entre todo el equipo"
+      }
+    ],
+    "note": "“Lideré” y “diseñé” no significan lo mismo: se usa la palabra exacta."
+  },
+  {
+    "topic": "Datos que faltan",
+    "rule": "Se marcan a la vista y se dice qué falta.",
+    "examples": [
+      {
+        "no": "Próximamente",
+        "yes": "[COMPLETAR: año del proyecto]"
+      }
+    ],
+    "note": "Es una marca de trabajo: se resuelve antes de publicar."
+  }
+]

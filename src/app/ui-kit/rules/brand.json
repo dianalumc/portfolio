@@ -1,0 +1,70 @@
+{
+  "traits": [
+    {
+      "title": "Cercana",
+      "text": "Habla de tú, con palabras simples y una sonrisa."
+    },
+    {
+      "title": "Clara",
+      "text": "Dice qué se hizo, quién lo hizo y qué falta."
+    },
+    {
+      "title": "Ordenada",
+      "text": "La parte divertida se apoya en reglas y componentes."
+    }
+  ],
+  "logoDo": [
+    "Usarlo en un solo color: tinta sobre claro; blanco o lavanda sobre oscuro.",
+    "Dejar a su alrededor un espacio libre de al menos un cuarto de su ancho.",
+    "Acompañarlo del nombre Diana Lu cuando la marca aún no se conoce."
+  ],
+  "logoDont": [
+    "Deformarlo, girarlo o ponerle sombra.",
+    "Pintarlo de lima sobre blanco: no se lee.",
+    "Ponerlo sobre una foto sin un fondo liso detrás."
+  ],
+  "voice": [
+    {
+      "no": "Soluciones digitales innovadoras de alto impacto",
+      "yes": "Diseñadora UX/UI, desarrolladora front-end e ilustradora"
+    },
+    {
+      "no": "Póngase en contacto con nosotros",
+      "yes": "Escríbeme"
+    }
+  ],
+  "inherits": [
+    {
+      "title": "El saludo",
+      "text": "Recibe con la mano en alto. Es la parte cercana de la marca."
+    },
+    {
+      "title": "Los colores",
+      "text": "Su polo amarillo combina con el lima y resalta sobre lavanda y tinta."
+    },
+    {
+      "title": "La forma de hablar",
+      "text": "Frases cortas, de tú y sin palabras difíciles."
+    }
+  ],
+  "mascotDo": [
+    "Usarla para dar la bienvenida, acompañar o celebrar.",
+    "Mostrarla en grande una sola vez por página; si se repite, que sea en un círculo pequeño.",
+    "Describirla en el texto alternativo cuando aporta algo."
+  ],
+  "mascotDont": [
+    "Ponerla junto a un error serio o un tema delicado.",
+    "Taparle la cara, deformarla o cambiarle los rasgos.",
+    "Usarla en lugar del logo: son piezas distintas."
+  ],
+  "sparkDo": [
+    "Usarla chica, una vez por título o por nombre.",
+    "Usarla en lila. En los subtítulos del modo oscuro va en lima.",
+    "Si lleva a otra página, darle un nombre para lectores de pantalla."
+  ],
+  "sparkDont": [
+    "Cambiar su forma o ponerle borde.",
+    "Llenar una pantalla de estrellitas.",
+    "Ponerla junto a otro ícono en el mismo título."
+  ]
+}

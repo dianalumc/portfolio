@@ -1,0 +1,26 @@
+:host {
+  display: block;
+  width: 176px;
+  pointer-events: none;
+  transform: rotate(-8deg);
+}
+:host(.large) {
+  width: 260px;
+}
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  animation: flotar 4s ease-in-out infinite alternate;
+}
+/* Su línea es oscura: en modo oscuro va sobre un círculo lila para que se lea */
+:host-context([data-theme='dark']) img {
+  background: var(--brand);
+  box-shadow: var(--shadow-soft);
+}
+@keyframes flotar {
+  to {
+    transform: translateY(-5px) rotate(3deg);
+  }
+}

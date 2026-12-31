@@ -1,13 +1,26 @@
-@if (routerLink !== null) {
-  <a [routerLink]="routerLink" [class]="variant" (click)="pressed.emit()">
-    <i [class]="icon"></i>
+@if (link !== null) {
+  <a [routerLink]="link" [class]="variant" [attr.aria-label]="ariaLabel">
+    <i [class]="icon" aria-hidden="true"></i>
+    @if (label) {
+      <span>{{ label }}</span>
+    }
+  </a>
+} @else if (download !== null) {
+  <a [href]="download" download [class]="variant" [attr.aria-label]="ariaLabel">
+    <i [class]="icon" aria-hidden="true"></i>
     @if (label) {
       <span>{{ label }}</span>
     }
   </a>
 } @else {
-  <button pButton [type]="type" [class]="variant" [disabled]="disabled" (click)="pressed.emit()">
-    <i [class]="icon"></i>
+  <button
+    [type]="type"
+    [class]="variant"
+    [disabled]="disabled"
+    [attr.aria-label]="ariaLabel"
+    (click)="pressed.emit()"
+  >
+    <i [class]="icon" aria-hidden="true"></i>
     @if (label) {
       <span>{{ label }}</span>
     }

@@ -1,0 +1,44 @@
+<app-level-tag class="kind" [level]="rule().atomic" />
+<h1 app-heading size="title" lang="en">{{ rule().name }}</h1>
+<p class="lead">{{ rule().summary }}</p>
+
+<section>
+  <h2 app-heading lang="en">Playground</h2>
+  <app-component-demo [componentId]="rule().id" />
+</section>
+
+<section>
+  <h2 app-heading>Cuándo usarlo</h2>
+  <ul>
+    @for (item of rule().when; track item) {
+      <li>{{ item }}</li>
+    }
+  </ul>
+  <app-do-dont [dont]="rule().dont" [do]="rule().do" />
+</section>
+
+<section>
+  <h2 app-heading>Accesibilidad</h2>
+  <ul>
+    @for (item of rule().a11y; track item) {
+      <li>{{ item }}</li>
+    }
+  </ul>
+</section>
+
+@if (rule().api.length) {
+  <section>
+    <h2 app-heading>Propiedades</h2>
+    <app-data-table label="Propiedades" [columns]="apiColumns" [rows]="rule().api" />
+  </section>
+}
+
+<section>
+  <h2 app-heading>Ficha técnica</h2>
+  <app-data-table label="Ficha técnica" [columns]="factColumns" [rows]="facts()" />
+  @if (rule().figma) {
+    <p><a class="link" [href]="rule().figma">Ver diseño en Figma</a></p>
+  }
+</section>
+
+<p class="next">Siguiente: <a class="link" [routerLink]="['/ui-kit/componentes', next().id]">{{ next().name }}</a></p>

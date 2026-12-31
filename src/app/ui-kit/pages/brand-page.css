@@ -1,0 +1,112 @@
+.logos,
+.colors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: var(--space-small);
+  padding: 0;
+  list-style: none;
+}
+.logos li {
+  position: relative;
+  display: grid;
+  height: 180px;
+  place-items: center;
+  border: var(--border-control);
+  border-radius: var(--radius-large) 0 var(--radius-large) 0;
+}
+.logos span {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 22px;
+  font-weight: var(--weight-bold);
+}
+.logos img {
+  width: 64px;
+  height: auto;
+  filter: brightness(0);
+}
+.logos small {
+  position: absolute;
+  bottom: 12px;
+  font-size: 14px;
+}
+.star {
+  font-size: var(--size-large);
+}
+/* Muestras fijas: no cambian con el tema */
+.light {
+  --icon: var(--lavender-37);
+  background: var(--white);
+  color: var(--ink);
+}
+.dark {
+  --icon: var(--lavender);
+  background: var(--ink);
+  color: var(--white);
+}
+.dark img {
+  filter: brightness(0) invert(1);
+}
+.lavender {
+  --icon: var(--lavender-37);
+  background: var(--lavender);
+  color: var(--ink);
+}
+.colors span {
+  display: block;
+  height: 90px;
+  margin-bottom: 10px;
+  border: var(--border-control);
+  border-radius: var(--radius-large) 0 var(--radius-large) 0;
+}
+.colors strong {
+  display: block;
+}
+.fonts {
+  font-size: clamp(22px, 3vw, 32px);
+}
+.fonts span {
+  font-family: var(--font-display);
+}
+.nani > h3 {
+  margin-top: 32px;
+}
+.card {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 320px);
+  align-items: end;
+  gap: var(--space-medium);
+  padding: 32px 48px 0;
+  border-radius: var(--radius-xlarge) 0 var(--radius-xlarge) 0;
+  background: var(--brand);
+  color: var(--on-brand);
+}
+.card > div {
+  align-self: center;
+  padding-bottom: 32px;
+}
+.card h2 {
+  color: inherit;
+  font-size: clamp(30px, 4vw, 48px);
+}
+.kind {
+  margin: 0 0 4px;
+}
+.card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 700px) {
+  .card {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    padding: 28px 24px 0;
+  }
+  .card img {
+    max-width: 260px;
+    margin-inline: auto;
+  }
+}

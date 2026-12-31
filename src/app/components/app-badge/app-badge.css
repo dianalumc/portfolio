@@ -1,0 +1,14 @@
+:host {
+  position: relative;
+  display: inline-grid;
+  min-width: var(--space-regular);
+  height: var(--space-regular);
+  padding-inline: var(--space-xsmall);
+  place-items: center;
+  border-radius: var(--radius-pill);
+  background: var(--badge);
+  color: var(--on-badge);
+  font-size: var(--size-note);
+  font-weight: var(--weight-bold);
+  line-height: 1;
+}

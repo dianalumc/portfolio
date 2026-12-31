@@ -1,0 +1,42 @@
+<div class="panel">
+<a class="brand" [routerLink]="headingLink()"><strong>{{ heading() }}</strong>@if (badge()) {<app-tag variant="glow" [label]="badge()" />}</a>
+<button type="button" class="sections" [attr.aria-expanded]="open()" aria-controls="side-nav" (click)="open.set(!open())">
+  <i class="pi" [class.pi-bars]="!open()" [class.pi-times]="open()" aria-hidden="true"></i>
+  Ver secciones
+</button>
+<nav id="side-nav" [attr.aria-label]="heading()" [class.open]="open()" (click)="open.set(false)">
+  @for (item of items(); track item.link) {
+    <app-nav-item
+      [label]="item.label"
+      [link]="item.link"
+      [note]="item.note ?? ''"
+      [expandable]="!!item.groups"
+      [open]="expanded() === item.link"
+      (openChange)="expanded.set($event ? item.link : '')"
+    >
+      @for (group of item.groups; track group.title) {
+        @if (group.title) {
+          <app-nav-item
+            [label]="group.title"
+            [expandable]="true"
+            [open]="expandedGroup() === group.title"
+            (openChange)="expandedGroup.set($event ? group.title : '')"
+          >
+            <ng-container [ngTemplateOutlet]="pages" [ngTemplateOutletContext]="{ $implicit: group.items }" />
+          </app-nav-item>
+        } @else {
+          <ng-container [ngTemplateOutlet]="pages" [ngTemplateOutletContext]="{ $implicit: group.items }" />
+        }
+      }
+    </app-nav-item>
+  }
+</nav>
+</div>
+
+<ng-template #pages let-items>
+  <ul>
+    @for (child of items; track child.link) {
+      <li><app-nav-item size="small" [label]="child.label" [link]="child.link" /></li>
+    }
+  </ul>
+</ng-template>

@@ -1,0 +1,49 @@
+:host {
+  display: inline-block;
+}
+.tag {
+  display: inline-block;
+  padding: var(--space-xsmall) var(--space-snug);
+  border: var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--on-tag);
+  font-size: var(--size-note);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+i {
+  margin-right: var(--space-xsmall);
+  font-size: 1em;
+  vertical-align: -1px;
+}
+.glow {
+  padding-inline: var(--space-small);
+  text-transform: uppercase;
+  --icon: var(--on-highlight);
+  border-color: transparent;
+  background: var(--highlight);
+  box-shadow: var(--highlight-shadow);
+  color: var(--on-highlight);
+  font-weight: var(--weight-middle);
+}
+/* Sobre una imagen: fondo opaco para que siempre se lea */
+.solid {
+  border-color: var(--glass-line);
+  background: var(--surface);
+}
+/* Tres pesos en lila, del más ligero al más lleno */
+.dashed {
+  border: 1px dashed var(--line-control);
+}
+.soft {
+  border-color: var(--glass-line);
+  background: var(--haze-lilac);
+}
+.brand {
+  --icon: var(--on-tag-fill);
+  border-color: var(--tag-fill);
+  background: var(--tag-fill);
+  color: var(--on-tag-fill);
+  font-weight: var(--weight-middle);
+}

@@ -1,0 +1,51 @@
+:host {
+  display: block;
+  margin-top: var(--space-small);
+  container-type: inline-size;
+}
+.pair {
+  display: grid;
+  gap: var(--space-small);
+}
+/* Los dos lados se ven como un Card de solo vista */
+.pair > div {
+  padding: var(--space-small) var(--space-regular);
+  border-radius: var(--radius-medium) 0 var(--radius-medium) 0;
+  background: var(--surface-soft);
+}
+i {
+  display: grid;
+  width: var(--space-regular);
+  height: var(--space-regular);
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 12px;
+}
+.do i {
+  background: var(--good);
+  color: var(--on-good);
+}
+.dont i {
+  background: var(--bad);
+  color: var(--on-bad);
+}
+p {
+  margin: 0;
+}
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xsmall);
+  margin-bottom: var(--space-xsmall);
+  font-weight: var(--weight-bold);
+}
+ul {
+  margin: 0;
+  padding-left: var(--space-regular);
+}
+@container (min-width: 520px) {
+  .pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}

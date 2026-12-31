@@ -8,62 +8,118 @@
   isolation: isolate;
   display: flex;
   height: 100%;
-  min-height: 380px;
   flex-direction: column;
-  justify-content: space-between;
-  padding: var(--space-medium);
-  border: 1px solid var(--gray-pale);
-  border-radius: 48px 0 48px 0;
-  background: var(--white);
-  color: var(--gray-dark);
-  cursor: pointer;
-  text-decoration: none;
+  overflow: hidden;
+  border: var(--border);
+  border-radius: var(--radius-large) 0 var(--radius-large) 0;
+  background: var(--surface);
+  color: var(--text);
   transition:
     transform 220ms ease,
     box-shadow 220ms ease;
 }
-.project-card::before { position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: radial-gradient(circle 110px at var(--pointer-x) var(--pointer-y), rgb(var(--violet-light-rgb) / 0.28), transparent 72%); content: ''; opacity: 0; pointer-events: none; transition: opacity 220ms ease; }
+.project-card::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(
+    circle 110px at var(--pointer-x) var(--pointer-y),
+    color-mix(in srgb, var(--lavender) 28%, transparent),
+    transparent 72%
+  );
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
 .project-card:hover,
 .project-card:focus-visible {
-  transform: translateY(calc(var(--space-small) * -0.25));
-  border-color: var(--violet-light);
-  box-shadow: 4px 4px 10px var(--violet-light);
-  outline: none;
+  box-shadow: var(--shadow-soft);
+  transform: translateY(-4px);
 }
 .project-card:hover::before,
-.project-card:focus-visible::before { opacity: 1; }
-.project-card:hover h3,
-.project-card:focus-visible h3 { color: var(--violet-light); }
-.card-bottom {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  font-size: var(--size-small);
-  font-weight: var(--weight-middle);
+.project-card:focus-visible::before {
+  opacity: 1;
+}
+.project-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
 }
 .card-body {
-  margin: 0 0;
-}
-.card-body h3 {
-  margin: 0 0 var(--space-small);
-  font-family: var(--font-display);
-  font-size: var(--size-medium);
-  font-weight: var(--weight-regular);
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: var(--space-regular);
 }
 .card-body p {
   margin: 0;
-  line-height: 1.6;
 }
-.tag-list {
+.tags {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-small);
-  max-width: 100%;
+  gap: var(--space-xsmall);
+}
+.card-body h3 {
+  margin: var(--space-snug) 0 var(--space-xsmall);
+  color: var(--text-brand);
+  font-family: var(--font-display);
+  font-size: var(--size-medium);
+  font-weight: var(--weight-regular);
+  line-height: 1.2;
+}
+.card-body .card-summary {
+  display: -webkit-box;
+  margin-bottom: var(--space-small);
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+.card-body .card-role {
+  margin-top: auto;
+  font-size: var(--size-note);
 }
 @media (max-width: 700px) {
   .project-card {
-    min-height: var(--space-large);
-    padding: var(--space-medium);
-    border-radius: var(--space-medium) 0 var(--space-medium) 0;
+    border-radius: var(--radius-medium) 0 var(--radius-medium) 0;
+  }
+}
+
+/* Versión chica */
+.compact {
+  border-radius: var(--radius-medium) 0 var(--radius-medium) 0;
+}
+.compact img {
+  width: calc(100% - 2 * var(--space-xsmall));
+  margin: var(--space-xsmall) var(--space-xsmall) 0;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-regular) var(--radius-small) var(--radius-small);
+}
+.compact .card-body {
+  padding: var(--space-snug) var(--space-small) var(--space-small);
+  font-size: var(--size-note);
+  line-height: 1.4;
+}
+.compact h4 {
+  color: var(--text-brand);
+  margin: 0 0 var(--space-tiny);
+  font-family: var(--font-display);
+  font-size: var(--size-subtitle);
+  font-weight: var(--weight-regular);
+  line-height: 1.2;
+}
+/* En celular, imagen al costado */
+@container entidad (max-width: 640px) {
+  .compact {
+    flex-direction: row;
+  }
+  .compact img {
+    width: 104px;
+    margin: var(--space-xsmall) 0 var(--space-xsmall) var(--space-xsmall);
+    flex: none;
+    aspect-ratio: auto;
   }
 }

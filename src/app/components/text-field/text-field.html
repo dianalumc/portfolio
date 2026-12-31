@@ -1,0 +1,26 @@
+<label [attr.for]="fieldId()">{{ label() }}@if (required()) {<span aria-hidden="true"> *</span>}</label>
+@if (multiline()) {
+  <textarea
+    [id]="fieldId()"
+    rows="6"
+    [formControl]="control()"
+    [required]="required()"
+    [attr.aria-invalid]="invalid"
+    [attr.aria-describedby]="fieldId() + '-error'"
+  ></textarea>
+} @else {
+  <input
+    [id]="fieldId()"
+    [type]="type()"
+    [formControl]="control()"
+    [attr.autocomplete]="autocomplete()"
+    [required]="required()"
+    [attr.aria-invalid]="invalid"
+    [attr.aria-describedby]="fieldId() + '-error'"
+  />
+}
+<p [id]="fieldId() + '-error'">
+  @if (invalid) {
+    {{ error() }}
+  }
+</p>

@@ -1,0 +1,29 @@
+<div class="scroll" tabindex="0" role="region" [attr.aria-label]="label()">
+  <table>
+    <thead>
+      <tr>
+        @for (column of columns(); track column.key) {
+          <th scope="col">{{ column.label }}</th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows(); track $index) {
+        <tr>
+          @for (column of columns(); track column.key) {
+            @let value = cell(row, column.key);
+            <td>
+              @if (value.link) {
+                <a [routerLink]="value.link">{{ value.text }}</a>
+              } @else if (value.tag) {
+                <app-tag [label]="value.text" [variant]="value.tag.variant" [icon]="value.tag.icon" />
+              } @else {
+                <span [class]="column.kind ?? 'text'">{{ value.text || '-' }}</span>
+              }
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

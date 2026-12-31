@@ -12,8 +12,8 @@
   width: min(1360px, 100%);
   margin: 0;
   overflow: hidden;
-  border-radius: 24px;
-  background: var(--white);
+  border-radius: var(--radius-medium);
+  background: var(--surface);
   perspective: 1400px;
 }
 .pdf-page {
@@ -23,7 +23,7 @@
   aspect-ratio: 1;
   place-items: center;
   overflow: hidden;
-  background: var(--white);
+  background: var(--surface);
 }
 .pdf-page canvas {
   display: block;
@@ -39,7 +39,7 @@
   display: grid;
   place-content: center;
   gap: var(--space-small);
-  color: var(--gray-dark);
+  color: var(--text);
   font-size: var(--size-small);
   text-align: center;
 }
@@ -63,7 +63,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--violet-light);
+  color: var(--brand);
   font-size: 14px;
   font-weight: var(--weight-middle);
 }
@@ -78,12 +78,12 @@
 .progress-track {
   width: 80px;
   height: 1px;
-  background: rgb(var(--white-rgb) / 0.2);
+  background: var(--surface-glass);
 }
 .progress-track span {
   display: block;
   height: 1px;
-  background: var(--white);
+  background: var(--surface);
   transition: width 0.35s ease;
 }
 
@@ -126,8 +126,9 @@
   .pdf-book {
     grid-template-columns: 1fr;
   }
-  .pdf-page {
-    aspect-ratio: 1 / 0.92;
+  /* La portada no tiene página izquierda: en una sola columna sería un hueco vacío */
+  .pdf-page.is-blank {
+    display: none;
   }
   .zoom-status {
     position: static;

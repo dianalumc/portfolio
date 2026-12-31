@@ -1,0 +1,196 @@
+/* Se queda arriba al bajar */
+:host {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: block;
+  background: linear-gradient(90deg, transparent 45%, color-mix(in srgb, var(--lavender) 12%, transparent) 75%, transparent), var(--bg);
+  box-shadow: inset 0 -1px var(--glass-line);
+  color: var(--text);
+}
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xsmall) var(--space-small);
+  padding-block: var(--space-small);
+}
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: var(--space-small);
+  font-weight: var(--weight-bold);
+}
+/* El corazón del logo, en el color que lee bien en cada tema */
+.heart {
+  width: 48px;
+  aspect-ratio: 73 / 56;
+  background: var(--logo-fill);
+  mask: url('/assets/corazon.png') center / contain no-repeat;
+}
+app-spark {
+  margin-left: -8px;
+}
+.round {
+  position: relative;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  place-items: center;
+  border: var(--border-control);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+.round:hover {
+  background: var(--surface-soft);
+}
+.theme svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+.sun {
+  color: var(--brand);
+}
+.sun circle {
+  fill: currentColor;
+}
+.sun path {
+  transform-origin: center;
+  transition: transform 0.5s ease;
+}
+.theme:hover .sun path {
+  transform: rotate(45deg);
+}
+.moon .body {
+  fill: var(--brand);
+  transform-origin: center;
+  transition: transform 0.5s ease;
+}
+.theme:hover .moon .body {
+  transform: rotate(-14deg);
+}
+.star {
+  animation: titilar 2.4s ease-in-out infinite;
+}
+.late {
+  animation-delay: 1.2s;
+}
+/* Resplandor de amanecer o de noche al cambiar */
+.changed::after {
+  position: absolute;
+  border-radius: 50%;
+  inset: 0;
+  animation: resplandor 1s ease-out;
+  box-shadow: 0 0 40px 18px var(--brand);
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+}
+:host-context([data-theme='light']) .changed::after {
+  animation-name: amanecer;
+}
+.changed svg {
+  animation: entrar 0.7s cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+@keyframes titilar {
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes resplandor {
+  from {
+    opacity: 0.8;
+  }
+}
+@keyframes amanecer {
+  from {
+    opacity: 1;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: rotate(-120deg) scale(0.4);
+  }
+}
+.wide {
+  display: flex;
+  gap: 4px;
+  margin-inline: auto;
+}
+nav a {
+  position: relative;
+  padding: 10px 14px;
+  font-weight: var(--weight-middle);
+}
+.wide a::after {
+  position: absolute;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--active);
+  content: '';
+  inset: auto 14px 4px;
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+.wide a:hover::after,
+.wide a.active::after {
+  transform: none;
+}
+.open {
+  display: none;
+}
+.open i {
+  font-size: 20px;
+}
+
+.drawer-nav {
+  display: grid;
+  width: 100%;
+  gap: 4px;
+}
+.drawer-nav a {
+  padding: 12px 20px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: 18px;
+}
+.drawer-nav a:hover {
+  background: var(--surface-soft);
+}
+.drawer-nav a.active {
+  background: var(--highlight);
+  box-shadow: var(--highlight-shadow);
+  color: var(--on-highlight);
+}
+@media (max-width: 1000px) {
+  .wide {
+    display: none;
+  }
+  .open {
+    display: grid;
+  }
+  .topbar > .theme {
+    margin-left: auto;
+  }
+}
+/* “Escríbeme” pasa a verse solo en el panel */
+@media (max-width: 700px) {
+  .write {
+    display: none;
+  }
+}

@@ -1,6 +1,7 @@
 <div class="pdf-book" #bookEl>
-  <div class="pdf-page pdf-page-left">
+  <div class="pdf-page pdf-page-left" [class.is-blank]="pageIndex() === 0">
     <canvas
+      role="img"
       #leftCanvas
       [style.transform]="'scale(' + zoom() + ')'"
       [attr.aria-label]="'Página izquierda del portafolio' + (label ? ' ' + label : '')"
@@ -8,24 +9,25 @@
   </div>
   <div class="pdf-page pdf-page-right">
     <canvas
+      role="img"
       #rightCanvas
       [style.transform]="'scale(' + zoom() + ')'"
       [attr.aria-label]="'Página derecha del portafolio' + (label ? ' ' + label : '')"
     ></canvas>
   </div>
   @if (error()) {
-    <div class="pdf-loading pdf-error">
+    <div class="pdf-loading pdf-error" role="alert">
       No se pudo abrir el PDF<span>{{ errorMessage() }}</span>
     </div>
   } @else if (!pageCount()) {
-    <div class="pdf-loading">Abriendo portafolio<span>—</span></div>
+    <div class="pdf-loading skeleton-box" role="status"><span class="sr-only">Abriendo portafolio…</span></div>
   }
 </div>
 <div class="book-controls">
-  <div class="zoom-controls" aria-label="Controles de zoom">
-    <app-button icon="pi pi-minus" variant="zoom-button" [disabled]="zoom() === 1" (pressed)="zoomOut()" />
-    <app-button icon="pi pi-refresh" variant="zoom-button" [disabled]="zoom() === 1" (pressed)="resetZoom()" />
-    <app-button icon="pi pi-plus" variant="zoom-button" [disabled]="zoom() === 1.5" (pressed)="zoomIn()" />
+  <div class="zoom-controls" role="group" aria-label="Controles de zoom">
+    <app-button icon="pi pi-minus" ariaLabel="Alejar" variant="zoom-button" [disabled]="zoom() === 1" (pressed)="zoomOut()" />
+    <app-button icon="pi pi-refresh" ariaLabel="Restablecer zoom" variant="zoom-button" [disabled]="zoom() === 1" (pressed)="resetZoom()" />
+    <app-button icon="pi pi-plus" ariaLabel="Acercar" variant="zoom-button" [disabled]="zoom() === 1.5" (pressed)="zoomIn()" />
   </div>
   @if (zoomIsActive) {
     <span class="zoom-status"
@@ -35,6 +37,7 @@
   }
   <app-button
     icon="pi pi-arrow-left"
+    ariaLabel="Páginas anteriores"
     variant="nav-button"
     [disabled]="pageIndex() === 0 || isTurning()"
     (pressed)="previousSpread()"
@@ -44,6 +47,7 @@
   </div>
   <app-button
     icon="pi pi-arrow-right"
+    ariaLabel="Páginas siguientes"
     variant="nav-button"
     [disabled]="!pageCount() || pageIndex() + 2 >= pageCount() || isTurning()"
     (pressed)="nextSpread()"

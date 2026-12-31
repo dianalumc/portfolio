@@ -1,30 +1,70 @@
 :host {
   display: inline-block;
 }
-.solid-button {
+.solid-button,
+.outline-button {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-small);
-  padding: var(--space-small);
-  border: 0;
-  border-radius: 30px;
-  background: var(--gray-light);
-  color: var(--gray-dark);
+  justify-content: center;
+  gap: var(--space-snug);
+  min-height: var(--touch);
+  padding: var(--space-xsmall) var(--space-regular);
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
   cursor: pointer;
   font-weight: var(--weight-middle);
+  line-height: 1.3;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+.solid-button {
+  border: 1px solid var(--brand);
+  background: var(--brand);
+  color: var(--on-brand);
+}
+.solid-button:not(:disabled) {
+  --icon: currentColor;
+  box-shadow: var(--shadow-soft);
+}
+.solid-button:hover:not(:disabled) {
+  background: var(--brand-hover);
+}
+.outline-button {
+  --icon: currentColor;
+  border-color: var(--line-strong);
+  background: var(--surface);
+  color: var(--text-brand);
+}
+.outline-button:hover:not(:disabled) {
+  background: var(--surface-soft);
+}
+.solid-button:disabled,
+.outline-button:disabled {
+  border-style: dashed;
+  border-color: var(--line-control);
+  background: var(--surface);
+  color: var(--text-soft);
+  cursor: not-allowed;
+}
+:disabled i {
+  color: inherit;
 }
 .nav-button,
 .zoom-button {
-  width: 32px;
-  height: 32px;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--white);
-  color: var(--gray-dark);
+  background: var(--surface);
+  color: var(--text);
   box-shadow:
-    0 2px 6px rgb(var(--black-rgb) / 0.25),
-    0 1px 2px rgb(var(--black-rgb) / 0.15);
+    0 2px 6px rgb(var(--shadow-rgb) / 0.25),
+    0 1px 2px rgb(var(--shadow-rgb) / 0.15);
   transition:
     box-shadow 0.2s ease,
     transform 0.15s ease,
@@ -32,14 +72,18 @@
 }
 .nav-button:hover:not(:disabled),
 .zoom-button:hover:not(:disabled) {
-  background: var(--gray-pale);
+  background: var(--surface-muted);
   box-shadow:
-    0 4px 12px rgb(var(--black-rgb) / 0.3),
-    0 2px 4px rgb(var(--black-rgb) / 0.2);
+    0 4px 12px rgb(var(--shadow-rgb) / 0.3),
+    0 2px 4px rgb(var(--shadow-rgb) / 0.2);
   transform: translateY(-1px);
 }
 .nav-button:disabled,
 .zoom-button:disabled {
   box-shadow: none;
   opacity: 0.4;
+}
+.nav-button:focus-visible,
+.zoom-button:focus-visible {
+  outline-color: var(--focus);
 }

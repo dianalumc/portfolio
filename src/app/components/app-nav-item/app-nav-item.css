@@ -1,0 +1,81 @@
+:host {
+  display: block;
+}
+.row {
+  display: flex;
+}
+a {
+  flex: 1;
+  padding: var(--space-xsmall) var(--space-snug);
+  border-radius: var(--radius-small);
+  color: var(--text);
+}
+a:hover,
+button:hover {
+  background: var(--surface-soft);
+}
+a:focus-visible,
+button:focus-visible {
+  outline-offset: -3px;
+}
+a.active {
+  --icon: var(--on-brand);
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: var(--weight-middle);
+}
+.small {
+  padding-block: 5px;
+  font-size: 15px;
+}
+.private {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-xsmall);
+  border: 1px dashed var(--line-control);
+}
+span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--size-note);
+}
+/* Se despliega */
+.group {
+  margin-block: var(--space-tiny);
+  border-radius: 0 var(--space-small) 0 var(--space-small);
+  background: var(--glass);
+}
+.group a {
+  border-radius: 0 0 0 var(--space-small);
+}
+button {
+  width: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0 var(--space-small) 0 0;
+  background: none;
+  cursor: pointer;
+}
+button i {
+  font-size: var(--size-note);
+  transition: transform 0.2s ease;
+}
+[aria-expanded='true'] i {
+  transform: rotate(180deg);
+}
+/* Un grupo sin página, como "Átomos" */
+.title {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--space-snug) 15px;
+  border-radius: var(--radius-small);
+  color: var(--text-brand);
+  font-weight: var(--weight-middle);
+  text-align: left;
+}
+.inside {
+  margin: 0 0 var(--space-xsmall) var(--space-snug);
+}

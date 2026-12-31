@@ -1,0 +1,53 @@
+:host {
+  display: block;
+}
+section {
+  position: relative;
+  padding: var(--space-medium) var(--space-medium) var(--space-small);
+  border-radius: var(--space-medium);
+  background: var(--strong);
+  color: var(--on-strong);
+}
+h1 {
+  --mark: var(--mark-on-strong);
+  margin-bottom: var(--space-medium);
+  color: var(--on-strong);
+}
+/* La esquina usa el color de la página: así parece recortada */
+.corner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: var(--space-small) var(--space-regular);
+  border-radius: 0 0 0 var(--radius-medium);
+  background: var(--bg);
+}
+/* Dos curvas que unen el recorte con el panel */
+.corner::before,
+.corner::after {
+  position: absolute;
+  width: var(--space-regular);
+  height: var(--space-regular);
+  background: radial-gradient(circle at 0% 100%, transparent var(--space-regular), var(--bg) var(--space-regular));
+  content: '';
+}
+.corner::before {
+  top: 0;
+  right: 100%;
+}
+.corner::after {
+  top: 100%;
+  right: 0;
+}
+@media (max-width: 700px) {
+  section {
+    padding: 80px var(--space-snug) var(--space-small);
+    border-radius: var(--radius-medium);
+  }
+  h1 {
+    margin: 0 var(--space-xsmall) var(--space-small);
+  }
+  .corner {
+    padding: var(--space-snug);
+  }
+}

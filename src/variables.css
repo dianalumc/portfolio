@@ -1,15 +1,54 @@
+/*
+ * Tokens del UI kit. Se muestran en vivo en /ui-kit/fundamentos.
+ * 1. Base: la paleta, por familia y de oscuro a claro. El número es la luz: 0 es negro y 100, blanco.
+ *    Todo color sólido nuevo se agrega aquí; así aparece solo en Fundamentos. Los componentes NO la usan directo.
+ * 2. Por función: qué papel cumple cada color. Es lo que usan los componentes.
+ *    Cada función tiene un valor claro y uno oscuro.
+ */
 :root {
-  --white: #ffffff;
-  --gray-pale: #E8E8E6;
-  --gray-light: #A5A5A5;
-  --gray-dark: #3C3C3A;
-  --violet-light: #B7A9C9;
-  --violet-dark: #412e56;
+  /* 1. Base */
+  --ink-7: #14151a;
+  --ink-11: #1d1e25;
+  --ink-19: #2d2e39;
+  --ink-26: #3a3c4a;
+  --ink-39: #5a5b66;
+  --ink-65: #9d9eac;
+  --ink-77: #bcbdc9;
+  --ink-93: #ebebf0;
+  --ink-100: #ffffff;
 
-  /* Canales RGB para colores que necesitan alfa, p.ej. rgb(var(--violet-light-rgb) / 0.5) */
-  --black-rgb: 0 0 0;
-  --white-rgb: 255 255 255;
-  --violet-light-rgb: 183 169 201;
+  --lavender-18: #2b2a3d;
+  --lavender-32: #4a4a63;
+  --lavender-37: #5648a8;
+  --lavender-49: #7566cf;
+  --lavender-80: #c6c0f6;
+  --lavender-88: #dcd8fb;
+  --lavender-93: #ebe9fc;
+  --lavender-96: #f4f3fb;
+  --lavender-97: #f7f6fe;
+
+  --green-46: #4c7a00;
+  --green-94: #d8ff3a;
+  --green-97: #ebff9d;
+
+  --red-37: #a4262c;
+  --red-65: #ff6b8b;
+
+  /* Nombres de la marca */
+  --ink: var(--ink-11);
+  --lavender: var(--lavender-80);
+  --lime: var(--green-94);
+  --white: var(--ink-100);
+  --error: var(--red-37);
+  --error-bright: var(--red-65); /* error sobre fondo oscuro */
+
+  /* Forma */
+  --radius-small: 16px;
+  --radius-regular: 24px;
+  --radius-medium: 32px;
+  --radius-large: 48px;
+  --radius-xlarge: 64px;
+  --radius-pill: 30px;
 
   --font-ui: 'Google Sans', sans-serif;
   --font-display: 'Happy Monkey', cursive;
@@ -18,12 +57,211 @@
   --weight-middle: 500;
   --weight-bold: 700;
 
+  /* Título y subtítulo: crecen con la pantalla. Los usa Heading */
+  --size-heading: clamp(36px, 5vw, 60px);
+  --size-subheading: clamp(26px, 3vw, 32px);
+
+  --size-note: 14px;
   --size-small: 16px;
+  --size-lead: 18px;
+  --size-subtitle: 20px;
+  --size-title: 28px;
   --size-medium: 32px;
+  --size-figure: 44px;
+  --size-page: 60px;
   --size-large: 64px;
 
+  --space-tiny: 4px;
   --space-xsmall: 8px;
+  --space-snug: 12px;
   --space-small: 16px;
+  --space-regular: 24px;
   --space-medium: 32px;
+  --space-wide: 48px;
   --space-large: 64px;
+
+  --touch: 48px; /* alto mínimo de lo que se toca */
+  --dot: 10px; /* puntito de adorno */
+  --header: 80px; /* alto del encabezado del sitio */
+}
+
+/* 2. Por función: tema claro */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: var(--white); /* página */
+  --surface: var(--white); /* tarjetas y campos */
+  --surface-soft: var(--lavender-93); /* bloques suaves y filas resaltadas */
+  --surface-muted: var(--ink-93);
+  --surface-glass: color-mix(in srgb, var(--white) 20%, transparent);
+  --text: var(--ink);
+  --text-soft: var(--ink-39);
+
+  --strong: var(--ink); /* bloques oscuros */
+  --strong-hover: var(--ink-26);
+  --on-strong: var(--white);
+  --on-strong-accent: var(--lavender);
+
+  --brand: var(--lavender);
+  --brand-hover: var(--lavender-88);
+  --on-brand: var(--ink);
+  --accent: var(--lime);
+  --detail: var(--lavender-37); /* bordes al pasar el puntero */
+  --name: var(--ink); /* nombre destacado en un título */
+  --heading-mark: var(--lavender-49); /* estrellita del subtítulo */
+  --heading-small: var(--lavender-37); /* subtítulo chico */
+  --figure: var(--ink); /* cifras: tinta, porque el lila no se lee sobre blanco */
+  --active: var(--green-46); /* enlace activo */
+  --text-brand: var(--lavender-37); /* texto en lila: botón con borde */
+  --on-tag: var(--lavender-37); /* texto de etiquetas y filtros */
+  --tag-fill: var(--lavender-88); /* etiqueta llena */
+  --on-tag-fill: var(--lavender-37);
+  /* Contador: igual en los dos temas */
+  --badge: var(--lavender-88);
+  --on-badge: var(--lavender-37);
+
+  /* Código, siempre sobre bloque oscuro */
+  --code-tag: var(--lavender);
+  --code-attr: var(--lavender-93);
+  --code-string: var(--green-97);
+  --code-text: var(--ink-77);
+
+  /* Toast de éxito: lila con toques de lima en claro; lima en oscuro */
+  --toast-surface: var(--lavender-93);
+  --toast: var(--lavender-49);
+  --toast-mix: var(--lime);
+  --toast-glow: 0 0 18px color-mix(in srgb, var(--lime) 45%, transparent);
+
+  /* Correcto e incorrecto: ícono dentro de un círculo */
+  --good: var(--lime);
+  --on-good: var(--ink);
+  --bad: var(--danger);
+  --on-bad: var(--white);
+  --icon: var(--lavender-37); /* íconos */
+  --drawing: var(--lavender-49); /* dibujos de línea */
+  --drawing-fill: var(--lavender-80); /* detallitos rellenos del dibujo */
+  --greeting: var(--lavender-49); /* el hola en tres idiomas */
+  --glow-greeting: 0 4px 14px color-mix(in srgb, var(--lavender-49) 38%, transparent);
+  --logo-fill: var(--ink);
+
+  --line: var(--lavender); /* solo separa: no transmite información */
+  --line-control: var(--ink-39); /* campos: contraste 3:1 o más */
+  --line-strong: var(--lavender-37);
+  --line-on-strong: var(--lavender);
+
+  --danger: var(--error);
+
+  --shadow-rgb: 0 0 0;
+  --haze-lilac: color-mix(in srgb, var(--lavender) 42%, transparent);
+  --mark: var(--lavender); /* franjita del título principal */
+  --mark-on-strong: var(--lavender-37);
+  --shadow-soft: 0 10px 28px color-mix(in srgb, var(--ink) 10%, transparent);
+
+  /* Etiqueta que resalta: lila en claro, verde en oscuro */
+  --highlight: var(--lavender-97);
+  --highlight-shadow: 0 0 0 1px var(--lavender-37), 0 2px 10px color-mix(in srgb, var(--lavender-49) 18%, transparent);
+  --on-highlight: var(--lavender-37);
+
+  /* Lo seleccionado: pestañas y filtros */
+  --selected: var(--lavender-93);
+  --selected-shadow: var(--highlight-shadow);
+  --selected-icon: var(--lavender-37);
+  --on-selected: var(--lavender-37);
+  --glass: color-mix(in srgb, var(--white) 72%, transparent);
+  --glass-line: var(--lavender);
+  --card: var(--lavender-97); /* tarjeta sin línea */
+  --skeleton: var(--lavender-88); /* carga: lila clarito */
+  --skeleton-shine: var(--lavender-93);
+}
+
+/* 2. Por función: tema oscuro. Se activa con data-theme="dark" en <html>. */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: var(--ink-7);
+  --surface: var(--ink-11);
+  --surface-soft: var(--lavender-18);
+  --surface-muted: var(--ink-19);
+  --surface-glass: color-mix(in srgb, var(--ink-7) 40%, transparent);
+  --text: var(--lavender-96);
+  --text-soft: var(--ink-77);
+
+  --strong: var(--ink-19);
+  --strong-hover: var(--ink-26);
+  --on-strong: var(--white);
+  --on-strong-accent: var(--lavender);
+
+  --brand: var(--lavender);
+  --brand-hover: var(--lavender-88);
+  --on-brand: var(--ink);
+  --accent: var(--lime);
+  --detail: var(--lavender);
+  --name: var(--lavender);
+  --heading-mark: var(--lime);
+  --heading-small: var(--lime);
+  --figure: var(--lavender);
+  --active: var(--lime);
+  --text-brand: var(--lavender);
+  --on-tag: var(--text);
+  --tag-fill: var(--brand);
+  --on-tag-fill: var(--on-brand);
+  --toast-surface: var(--ink-11);
+  --toast: var(--lime);
+  --toast-mix: var(--lavender);
+  --toast-glow: var(--glow-lime);
+  --bad: var(--danger);
+  --on-bad: var(--ink);
+  --icon: var(--lavender);
+  --drawing: var(--lavender);
+  --drawing-fill: var(--lavender-49);
+  --greeting: var(--green-97);
+  --glow-greeting: 0 0 8px color-mix(in srgb, var(--lime) 55%, transparent), 0 0 22px color-mix(in srgb, var(--lime) 32%, transparent);
+  --logo-fill: var(--lavender);
+
+  --line: var(--lavender-32);
+  --line-control: var(--ink-65);
+  --line-strong: var(--lavender);
+  --line-on-strong: var(--lavender);
+
+  --danger: var(--error-bright);
+
+  --shadow-rgb: 0 0 0;
+  --haze-lilac: color-mix(in srgb, var(--lavender) 20%, transparent);
+  --mark: var(--mark-on-strong);
+  --shadow-soft: 0 12px 32px rgb(var(--shadow-rgb) / 0.32);
+  --glow-lime: 0 0 0 1px color-mix(in srgb, var(--lime) 48%, transparent), 0 0 12px color-mix(in srgb, var(--lime) 13%, transparent);
+
+  --highlight: color-mix(in srgb, var(--lime) 8%, transparent);
+  --highlight-shadow: var(--glow-lime);
+  --on-highlight: var(--green-97);
+
+  --selected: var(--lavender-32);
+  --selected-shadow: 0 0 0 1px var(--lavender);
+  --selected-icon: var(--lavender);
+  --on-selected: var(--text);
+
+  --glow-danger: 0 0 0 1px color-mix(in srgb, var(--error-bright) 48%, transparent), 0 0 12px color-mix(in srgb, var(--error-bright) 13%, transparent);
+  --glass: color-mix(in srgb, var(--lavender-18) 62%, transparent);
+  --glass-line: color-mix(in srgb, var(--lavender) 32%, transparent);
+  --card: var(--glass);
+  --skeleton: color-mix(in srgb, var(--lavender) 52%, transparent);
+  --skeleton-shine: color-mix(in srgb, var(--lavender) 78%, transparent);
+}
+
+/* Bordes y foco: se arman con los colores del tema activo */
+:root,
+[data-theme] {
+  --border: 1px solid var(--line);
+  --border-control: 1px solid var(--line-control);
+  --border-danger: 2px solid var(--danger);
+  --focus: var(--line-strong);
+  --focus-on-strong: var(--lavender);
+}
+
+/* Si la persona pide más contraste en su equipo, las líneas suaves se marcan más */
+@media (prefers-contrast: more) {
+  :root,
+  [data-theme] {
+    --line: var(--line-control);
+    --text-soft: var(--text);
+  }
 }

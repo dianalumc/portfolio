@@ -1,0 +1,53 @@
+:host {
+  display: block;
+}
+.stage {
+  display: grid;
+  min-height: 240px;
+  padding: var(--space-medium);
+  overflow: clip;
+  place-items: center;
+  background: radial-gradient(var(--line) 1.5px, transparent 1.5px) 0 0 / 20px 20px;
+}
+.stage > :is(app-text-field, app-select, app-checkbox, app-radio-group) {
+  width: min(100%, 420px);
+  padding: 20px;
+  background: var(--surface);
+}
+.stage > app-toast,
+.stage > app-card,
+.stage > app-client-block:not(.full),
+.stage > app-project-card {
+  width: min(100%, 360px);
+  height: auto;
+}
+.stage > app-side-nav {
+  width: min(100%, 320px);
+  position: static;
+}
+/* Lo que se abre encima necesita alto para verse */
+.stage:has(app-drawer, app-header) {
+  min-height: 480px;
+}
+.stage:has(> app-header) {
+  padding: 0;
+  place-items: start stretch;
+}
+.narrow {
+  width: min(100%, 480px);
+  padding: 24px;
+  background: var(--bg);
+}
+.strong {
+  padding: var(--space-small);
+  border-radius: var(--radius-medium);
+  background: var(--strong);
+  color: var(--on-strong);
+}
+.full {
+  width: 100%;
+}
+
+.spark-demo {
+  font-size: var(--size-large);
+}

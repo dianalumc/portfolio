@@ -1,0 +1,103 @@
+<h1 app-heading size="title">Branding</h1>
+<p class="lead">
+  Diana Lu es la marca con la que presento mi trabajo en UX/UI, frontend y diseño gráfico. NaniLu es
+  su mascota y hereda su forma de ser.
+</p>
+
+<section>
+  <h2 app-heading>Cómo es</h2>
+  <ul class="grid">
+    @for (item of brand.traits; track item.title) {
+      <li><app-card [heading]="item.title" [text]="item.text" /></li>
+    }
+  </ul>
+</section>
+
+<section>
+  <h2 app-heading>Logo</h2>
+  <p>Un corazón de un solo trazo. @if (showDrafts) { [COMPLETAR: qué significa el corazón para ti] }</p>
+  <ul class="logos">
+    @for (logo of logos; track logo.tone) {
+      <li [class]="logo.tone">
+        <span><img src="/assets/corazon.png" alt="" width="73" height="56" />Diana Lu<app-spark /></span>
+        <small>{{ logo.name }}</small>
+      </li>
+    }
+  </ul>
+  <app-do-dont [dont]="brand.logoDont" [do]="brand.logoDo" />
+</section>
+
+<section>
+  <h2 app-heading>La estrellita</h2>
+  <p>Acompaña a mi nombre, abre cada parte de una página y lleva al inicio. Brilla un poco al pasar el puntero.</p>
+  <ul class="logos">
+    @for (logo of logos; track logo.tone) {
+      <li [class]="logo.tone + ' star'">
+        <app-spark />
+        <small>{{ logo.name }}</small>
+      </li>
+    }
+  </ul>
+  <app-do-dont [dont]="brand.sparkDont" [do]="brand.sparkDo" />
+</section>
+
+<section>
+  <h2 app-heading>Color y letra</h2>
+  <ul class="colors">
+    @for (color of colors; track color.token) {
+      <li>
+        <span [style.background]="'var(' + color.token + ')'"></span>
+        <strong>{{ color.name }}</strong>
+        {{ color.role }}
+      </li>
+    }
+  </ul>
+  <p class="fonts"><span>Happy Monkey saluda.</span> Google Sans explica.</p>
+  <p>Los valores y el contraste están en <a class="link" routerLink="/ui-kit/fundamentos">Fundamentos</a>.</p>
+</section>
+
+<section>
+  <h2 app-heading>Voz</h2>
+  @for (example of brand.voice; track example.yes) {
+    <app-do-dont doLabel="Escribe" [dont]="[example.no]" [do]="[example.yes]" />
+  }
+  <p>Más ejemplos en <a class="link" routerLink="/ui-kit/ux-writing">UX writing</a>.</p>
+</section>
+
+<section>
+  <h2 app-heading>Componentes de la marca</h2>
+  <p>Solo tienen sentido en esta marca. En otro sitio se cambiarían; los demás componentes, no.</p>
+  <ul class="grid">
+    @for (item of components; track item.id) {
+      <li><app-card [heading]="item.name" [text]="item.summary" [arrow]="true" [link]="'/ui-kit/componentes/' + item.id" /></li>
+    }
+  </ul>
+</section>
+
+<section class="nani">
+  <div class="card">
+    <div>
+      <p class="kind">La mascota</p>
+      <h2 app-heading>Hola, soy NaniLu</h2>
+      <p>
+        Soy una versión de Diana Lu. Salí de sus ilustraciones: ahí cuenta anécdotas y cosas que
+        vive.
+      </p>
+      <p>Aquí saludo, acompaño y le pongo cara a la marca.</p>
+    </div>
+    <img
+      src="/assets/nanilu.webp"
+      width="820"
+      height="937"
+      alt="NaniLu: cabello castaño largo, lentes, polo amarillo y una gran sonrisa"
+    />
+  </div>
+  <h3 app-heading size="small">Qué hereda de la marca</h3>
+  <ul class="grid">
+    @for (item of brand.inherits; track item.title) {
+      <li><app-card [heading]="item.title" [text]="item.text" /></li>
+    }
+  </ul>
+  <h3 app-heading size="small">Cómo usarla</h3>
+  <app-do-dont [dont]="brand.mascotDont" [do]="brand.mascotDo" [level]="4" />
+</section>

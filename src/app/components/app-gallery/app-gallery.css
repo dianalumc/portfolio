@@ -1,0 +1,120 @@
+:host {
+  display: block;
+}
+.gallery {
+  display: grid;
+  gap: var(--space-medium);
+}
+@media (min-width: 701px) {
+  .pairs {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-small);
+  }
+}
+.gallery button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius-regular);
+  background: none;
+  cursor: zoom-in;
+}
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* Con varias, todas del mismo alto; completas se ven al ampliar */
+.pairs img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: top;
+}
+.enlarge-hint {
+  --icon: var(--on-strong-accent);
+  position: absolute;
+  top: var(--space-small);
+  right: var(--space-small);
+}
+.enlarge-hint {
+  transition: transform 0.2s ease;
+}
+.gallery button:hover .enlarge-hint {
+  transform: translateY(-2px);
+}
+.enlarge-hint,
+.dialog-bar button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xsmall);
+  padding: 10px 18px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--strong);
+  color: var(--on-strong);
+  font-weight: var(--weight-middle);
+}
+dialog {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: var(--strong);
+}
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.dialog-bar {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--space-xsmall) var(--space-small);
+}
+.dialog-bar button {
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+.dialog-bar button:focus-visible,
+.dialog-scroll:focus-visible {
+  outline-color: var(--focus-on-strong);
+}
+.dialog-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.dialog-scroll:focus-visible {
+  outline-offset: -3px;
+}
+/* Tamaño real: en pantallas chicas se recorre con scroll en ambos sentidos */
+.dialog-scroll img {
+  display: block;
+  max-width: none;
+  margin-inline: auto;
+}
+figure {
+  margin: 0;
+}
+/* Con aclaración: la imagen y su pie forman una sola pieza */
+.framed {
+  overflow: hidden;
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius-regular);
+}
+.framed .gallery button {
+  border: 0;
+  border-radius: 0;
+  outline-offset: -4px;
+}
+figcaption {
+  padding: var(--space-snug) var(--space-small);
+  background: var(--surface-muted);
+  color: var(--text-soft);
+  font-size: var(--size-note);
+}

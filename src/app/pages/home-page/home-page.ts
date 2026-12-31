@@ -1,31 +1,73 @@
-import { Component, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { ProjectCard } from '../../components/project-card/project-card';
-import { AppDivider } from '../../components/app-divider/app-divider';
+import { afterNextRender, Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import { AppAvatar } from '../../components/app-avatar/app-avatar';
+import { AppGrid } from '../../components/app-grid/app-grid';
+import { AppHero } from '../../components/app-hero/app-hero';
+import { AppContainer } from '../../components/app-container/app-container';
+import { AppSection } from '../../components/app-section/app-section';
+import { NaniScene } from '../../components/nani-scene/nani-scene';
+import { AppBanner } from '../../components/app-banner/app-banner';
 import { AppButton } from '../../components/app-button/app-button';
-import { AppFooter } from '../../components/app-footer/app-footer';
-import { PdfViewer } from '../../components/pdf-viewer/pdf-viewer';
-import { projects } from '../../data/projects';
-
-type PortfolioTab = 'web' | 'graphic';
+import { AppDivider } from '../../components/app-divider/app-divider';
+import { AppStamp } from '../../components/app-stamp/app-stamp';
+import { AppTabs } from '../../components/app-tabs/app-tabs';
+import { ClientBlock } from '../../components/client-block/client-block';
+import { AppCard } from '../../components/app-card/app-card';
+import { clients } from '../../data/clients';
+import { idleScene, modes } from '../../data/modes';
+import { showDrafts } from '../../data/drafts';
+import { profile } from '../../data/profile';
+import { categories, projects, projectsIn } from '../../data/projects';
 
 @Component({
-  imports: [RouterLink, ProjectCard, AppDivider, AppButton, AppFooter, PdfViewer],
+  imports: [AppAvatar, AppBanner, AppButton, AppDivider, AppGrid, AppHero, AppContainer, AppSection, AppStamp, AppTabs, ClientBlock, AppCard, NaniScene],
   selector: 'app-home-page',
   styleUrl: './home-page.css',
   templateUrl: './home-page.html',
 })
 export class HomePage {
-  protected readonly projects = projects;
-  protected readonly activePortfolio = signal<PortfolioTab>('web');
-  // El visor de diseño gráfico se monta recién al elegir esa pestaña (lazy),
-  // y luego queda montado (oculto con [hidden]) para no reabrir el PDF cada vez.
-  protected readonly graphicMounted = signal(false);
+  protected readonly profile = profile;
+  protected readonly showDrafts = showDrafts;
+  protected readonly clients = clients;
+  protected readonly total = projects.length;
+  // La cantidad se cuenta de data/projects.ts: nunca se escribe a mano
+  protected readonly categories = categories.map((category) => {
+    const count = projectsIn(category.slug).length;
+    return { ...category, badge: `${count} ${count === 1 ? 'proyecto' : 'proyectos'}` };
+  });
 
-  protected selectPortfolio(portfolio: PortfolioTab) {
-    this.activePortfolio.set(portfolio);
-    if (portfolio === 'graphic') {
-      this.graphicMounted.set(true);
-    }
+  protected readonly modes = modes;
+  /** Vacío al entrar: NaniLu aparece recostada. */
+  protected readonly modeId = signal('');
+  protected readonly scene = computed(
+    () => modes.find(({ id }) => id === this.modeId()) ?? idleScene,
+  );
+  private timer?: ReturnType<typeof setTimeout>;
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => this.stopTour());
+    afterNextRender(() => {
+      // Los otros dibujos se piden al inicio, para que el cambio sea inmediato
+      modes.forEach(({ illustration }) => (new Image().src = illustration));
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) this.tour(0);
+    });
+  }
+
+  /** Muestra cada faceta una vez y se queda en la última. */
+  private tour(index: number) {
+    if (index === modes.length) return;
+    this.timer = setTimeout(() => {
+      this.modeId.set(modes[index].id);
+      this.tour(index + 1);
+    }, 5000);
+  }
+
+  /** La persona tomó el control: ya nada cambia solo. */
+  protected stopTour() {
+    clearTimeout(this.timer);
+  }
+
+  protected goTo(section: HTMLElement) {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    section.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
   }
 }

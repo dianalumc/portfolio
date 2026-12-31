@@ -1,0 +1,21 @@
+{
+  "pairs": [
+    { "a": "Eliminar", "aText": "Borra algo para siempre. Pide confirmar.", "aExample": "Eliminar proyecto", "b": "Quitar", "bText": "Lo saca de aquí, pero sigue existiendo.", "bExample": "Quitar de destacados" },
+    { "a": "Crear", "aText": "Hace algo que no existía.", "aExample": "Crear proyecto", "b": "Agregar", "bText": "Suma algo que ya existe.", "bExample": "Agregar imagen" },
+    { "a": "Guardar", "aText": "Conserva los cambios. Nadie más los recibe.", "aExample": "Guardar borrador", "b": "Enviar", "bText": "Otra persona lo recibe.", "bExample": "Enviar mensaje" },
+    { "a": "Cancelar", "aText": "Deja una tarea y descarta lo que no se guardó.", "aExample": "Cancelar edición", "b": "Cerrar", "bText": "Oculta una ventana. No se pierde nada.", "bExample": "Cerrar imagen" },
+    { "a": "Editar", "aText": "Cambia una parte de lo que hay.", "aExample": "Editar descripción", "b": "Reemplazar", "bText": "Pone otro en su lugar.", "bExample": "Reemplazar imagen" },
+    { "a": "Buscar", "aText": "La persona escribe lo que quiere encontrar.", "aExample": "Buscar un término", "b": "Filtrar", "bText": "Reduce una lista con opciones dadas.", "bExample": "Filtrar por categoría" },
+    { "a": "Restablecer", "aText": "Vuelve al valor inicial.", "aExample": "Restablecer zoom", "b": "Limpiar", "bText": "Deja vacío lo que se escribió.", "bExample": "Limpiar búsqueda" },
+    { "a": "Ver", "aText": "Abre otra página o un detalle.", "aExample": "Ver proyectos", "b": "Mostrar", "bText": "Hace visible algo en el mismo lugar.", "bExample": "Mostrar contraseña" },
+    { "a": "Descargar", "aText": "Guarda un archivo en el equipo.", "aExample": "Descargar CV", "b": "Subir", "bText": "Envía un archivo desde el equipo.", "bExample": "Subir archivo" }
+  ],
+  "words": [
+    { "use": "Correo", "avoid": "Email, e-mail, mail", "why": "Es la palabra en español y la más corta." },
+    { "use": "Celular", "avoid": "Móvil, smartphone", "why": "Es como se dice en Perú." },
+    { "use": "Contraseña", "avoid": "Clave, password", "why": "“Clave” puede confundirse con un código." },
+    { "use": "Obligatorio", "avoid": "Requerido, mandatorio", "why": "Se entiende sin conocer sistemas." },
+    { "use": "Inténtalo de nuevo", "avoid": "Reintente la operación", "why": "Habla de tú, como el resto del sitio." },
+    { "use": "Página", "avoid": "Pantalla, vista, módulo", "why": "Las otras son palabras del equipo, no de quien visita." }
+  ]
+}

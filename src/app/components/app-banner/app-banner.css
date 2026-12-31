@@ -1,0 +1,69 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+.inside {
+  display: grid;
+  align-items: center;
+  gap: var(--space-medium);
+  padding-block: var(--space-medium);
+}
+/* Como un Card grande: sin línea */
+section:not(.wide) {
+  padding-inline: var(--space-regular);
+  border-radius: var(--radius-large) 0 var(--radius-large) 0;
+  background:
+    radial-gradient(50% 120% at 12% 0%, var(--haze-lilac), transparent),
+    var(--card);
+}
+/* A todo el ancho: la luz y los puntos se funden con la página, como en la portada */
+.wide {
+  position: relative;
+  padding-block: var(--space-large);
+}
+.wide::before {
+  position: absolute;
+  background:
+    radial-gradient(var(--glass-line) 1px, transparent 1.5px) 0 0 / 20px 20px,
+    radial-gradient(46% 60% at 22% 50%, var(--haze-lilac), transparent);
+  content: '';
+  inset: 0;
+  mask-image: linear-gradient(transparent, black 30%, black 70%, transparent);
+  pointer-events: none;
+}
+.wide .inside {
+  position: relative;
+}
+.wide p {
+  font-size: var(--size-subtitle);
+}
+.body {
+  max-width: 720px;
+}
+p {
+  margin: var(--space-snug) 0 0;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-small);
+}
+@container (min-width: 760px) {
+  .inside {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  section:not(.wide) {
+    padding-inline: var(--space-wide);
+  }
+  .wide .inside {
+    gap: var(--space-large);
+  }
+  .body:first-child {
+    grid-column: 1 / 3;
+  }
+  .actions {
+    max-width: 280px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

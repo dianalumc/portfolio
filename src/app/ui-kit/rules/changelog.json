@@ -1,0 +1,162 @@
+[
+  {
+    "version": "0.1.0",
+    "date": "31 dic. 2026",
+    "areas": [
+      {
+        "name": "Componentes",
+        "items": [
+          {
+            "type": "Nuevo",
+            "text": "Átomos:",
+            "components": [
+              "stamp",
+              "avatar",
+              "checkbox",
+              "switch",
+              "heading",
+              "badge",
+              "spark"
+            ]
+          },
+          {
+            "type": "Nuevo",
+            "text": "Moléculas:",
+            "components": [
+              "text-field",
+              "select",
+              "radio-group",
+              "tabs",
+              "filter-chips",
+              "toast",
+              "stats",
+              "stepper",
+              "vertical-stepper",
+              "card",
+              "nav-item",
+              "do-dont",
+              "breadcrumbs"
+            ]
+          },
+          {
+            "type": "Nuevo",
+            "text": "Organismos:",
+            "components": [
+              "data-table",
+              "hero",
+              "page-header",
+              "banner",
+              "project-summary",
+              "gallery",
+              "tab-panel",
+              "client-block",
+              "header",
+              "drawer",
+              "side-nav"
+            ]
+          },
+          {
+            "type": "Nuevo",
+            "text": "Layouts:",
+            "components": [
+              "container",
+              "section",
+              "grid",
+              "sidebar"
+            ]
+          },
+          {
+            "type": "Nuevo",
+            "text": "Estado de carga (skeleton) en las piezas que muestran datos o imágenes."
+          },
+          {
+            "type": "Cambio",
+            "text": "Contraste AA y nombre para lectores de pantalla cuando solo lleva un ícono:",
+            "components": [
+              "button"
+            ]
+          },
+          {
+            "type": "Cambio",
+            "text": "Seis variantes y un ícono opcional:",
+            "components": [
+              "tag"
+            ]
+          },
+          {
+            "type": "Cambio",
+            "text": "Diseño nuevo, con versión chica:",
+            "components": [
+              "project-card"
+            ]
+          },
+          {
+            "type": "Cambio",
+            "text": "Botones con nombre para lectores de pantalla y colores del tema:",
+            "components": [
+              "pdf-viewer"
+            ]
+          },
+          {
+            "type": "Cambio",
+            "text": "Colores del tema claro y oscuro:",
+            "components": [
+              "divider",
+              "footer"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "UX writing",
+        "items": [
+          {
+            "type": "Nuevo",
+            "text": "Reglas para botones, errores (35 caracteres en campos), confirmaciones y datos que faltan."
+          },
+          {
+            "type": "Nuevo",
+            "text": "Términos frecuentes: qué significa cada verbo y qué palabra preferir."
+          },
+          {
+            "type": "Nuevo",
+            "text": "Tipos de dato: cómo se escribe y se muestra cada uno."
+          }
+        ]
+      },
+      {
+        "name": "Variables",
+        "items": [
+          {
+            "type": "Cambio",
+            "text": "Paleta por familias, de oscuro a claro, con tinta, lavanda y lima como colores de la marca."
+          },
+          {
+            "type": "Nuevo",
+            "text": "Colores por función, con un valor para el modo claro y otro para el oscuro."
+          },
+          {
+            "type": "Nuevo",
+            "text": "Lavanda como color principal; verde solo en líneas y brillos, nunca como relleno."
+          },
+          {
+            "type": "Nuevo",
+            "text": "Escalas de espacio, letra y forma."
+          },
+          {
+            "type": "Nuevo",
+            "text": "Sombra suave para todo lo que flota y un brillo leve para etiquetas y toast."
+          },
+          {
+            "type": "Nuevo",
+            "text": "Tamaños de pantalla: desktop, tablet y mobile, con dos cortes."
+          },
+          {
+            "type": "Nuevo",
+            "text": "Colores del estado de carga."
+          }
+        ]
+      }
+    ]
+  }
+]

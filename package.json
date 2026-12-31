@@ -5,8 +5,7 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build --configuration production",
-    "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "watch": "ng build --watch --configuration development"
   },
   "private": true,
   "engines": {
@@ -21,10 +20,8 @@
     "@angular/forms": "^22.1.0",
     "@angular/platform-browser": "^22.1.0",
     "@angular/router": "^22.1.0",
-    "@primeuix/themes": "^3.0.0",
     "pdfjs-dist": "^6.3.289",
-    "primeicons": "^8.0.1",
-    "primeng": "^22.1.1",
+    "primeicons": "7.0.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },

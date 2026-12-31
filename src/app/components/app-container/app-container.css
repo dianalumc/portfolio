@@ -1,0 +1,9 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-large);
+  padding-block: var(--space-medium);
+}
+:host(.narrow) {
+  grid-template-columns: minmax(0, 760px);
+}

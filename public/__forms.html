@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Formulario de contacto</title>
+  </head>
+  <body>
+    <!-- Netlify lee este archivo al publicar para registrar el formulario "contacto".
+         Los nombres de los campos deben coincidir con los de contact-page.ts. -->
+    <form name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="bot-field" />
+      <input name="nombre" />
+      <input name="email" type="email" />
+      <textarea name="mensaje"></textarea>
+    </form>
+  </body>
+</html>

@@ -1,0 +1,285 @@
+<div class="stage" [appSkeleton]="state()['loading'] === true">
+  @switch (componentId()) {
+    @case ('button') {
+      <app-button
+        [label]="state()['variant'] === 'zoom-button' ? '' : text('label')"
+        [ariaLabel]="state()['variant'] === 'zoom-button' ? text('label') : null"
+        icon="pi pi-arrow-right"
+        [variant]="$any(state()['variant'])"
+        [disabled]="state()['disabled'] === true"
+      />
+    }
+    @case ('container') {
+      <app-container class="full" [width]="$any(state()['width'])">
+        <app-card heading="Título" text="Una frase corta." />
+        <app-card heading="Título" text="Una frase corta." />
+      </app-container>
+    }
+    @case ('section') {
+      <app-section class="full" [heading]="text('heading')" [text]="state()['text'] === true ? 'Una frase que la presenta.' : ''">
+        @if (state()['action'] === true) {
+          <app-button action label="Ver todos" icon="pi pi-arrow-right" variant="outline-button" />
+        }
+        <app-card heading="Título" text="Una frase corta." />
+      </app-section>
+    }
+    @case ('grid') {
+      <ul app-grid class="full" [columns]="$any(+text('columns'))">
+        @for (item of six; track item) {
+          <li><app-card heading="Título" text="Una frase corta." /></li>
+        }
+      </ul>
+    }
+    @case ('sidebar') {
+      <app-sidebar class="full" label="Panel de ejemplo">
+        <app-card heading="Contenido" text="Lo principal, a la izquierda." />
+        <app-card aside heading="Panel" text="Acompaña al bajar." />
+      </app-sidebar>
+    }
+    @case ('hero') {
+      <app-hero
+        class="full"
+        heading="Hola, soy"
+        end="Diana Lu"
+        [text]="text('text')"
+        [tag]="state()['tag'] === true ? 'Lo mejor de dos mundos' : ''"
+        tagIcon="pi pi-sparkles"
+        [image]="state()['image'] === true ? '/assets/card-planex.webp' : ''"
+      >
+        <app-button actions label="Ver proyectos" icon="pi pi-arrow-right" />
+        @if (state()['image'] !== true) {
+          <app-nani-scene ngProjectAs="[media]" [scene]="idleScene" />
+        }
+      </app-hero>
+    }
+    @case ('toast') {
+      @if (toastOpen()) {
+        <app-toast
+          [type]="$any(state()['type'])"
+          [heading]="state()['type'] === 'error' ? 'No se pudo enviar el mensaje' : '¡Mensaje enviado!'"
+          [message]="state()['type'] === 'error' ? 'Tu texto sigue aquí. Inténtalo de nuevo.' : 'Gracias por escribirme. Te responderé pronto.'"
+          [duration]="+text('duration')"
+          (closed)="toastOpen.set(false)"
+        />
+      } @else {
+        <app-button label="Mostrar toast" icon="pi pi-refresh" (pressed)="toastOpen.set(true)" />
+      }
+    }
+    @case ('avatar') {
+      <app-avatar src="/assets/nanilu.webp" [caption]="text('caption')" />
+    }
+    @case ('project-summary') {
+      <app-project-summary class="narrow" [facts]="facts" [mine]="['Una tarea mía']" [team]="['Una tarea del equipo']" />
+    }
+    @case ('gallery') {
+      <app-gallery class="full" [images]="images().slice(0, state()['two'] === true ? 2 : 1)" />
+    }
+    @case ('tag') {
+      <app-tag
+        [label]="text('label')"
+        [variant]="$any(state()['variant'])"
+        [icon]="state()['icon'] === true ? 'pi pi-sparkles' : ''"
+      />
+    }
+    @case ('stamp') {
+      <app-stamp [size]="$any(state()['size'])" />
+    }
+    @case ('tabs') {
+      <div class="narrow">
+        <app-tabs label="Información de la pieza" panelId="demo-panel" [tabs]="tabs()" [(value)]="tab" />
+        <p id="demo-panel" role="tabpanel" tabindex="0" [attr.aria-labelledby]="'demo-panel-' + tab()">
+          {{ tabText() }}
+        </p>
+      </div>
+    }
+    @case ('tab-panel') {
+      <app-tab-panel
+        class="full"
+        [heading]="text('heading')"
+        label="Información de la pieza"
+        panelId="demo-esquina"
+        [tabs]="tabs()"
+        [(value)]="tab"
+      >
+        <p>{{ tabText() }}</p>
+      </app-tab-panel>
+    }
+    @case ('pdf-viewer') {
+      <div class="full strong">
+        @defer (on immediate) {
+          <app-pdf-viewer src="/assets/Portafolio-Web.pdf" label="web" />
+        } @placeholder {
+          <p>Abriendo portafolio…</p>
+        }
+      </div>
+    }
+    @case ('filter-chips') {
+      <app-filter-chips label="Filtros de ejemplo" [items]="filters()" />
+    }
+    @case ('page-header') {
+      <app-page-header
+        class="full"
+        [heading]="text('heading')"
+        [text]="state()['text'] === true ? 'Diseño y código creados con lógica y corazón.' : ''"
+      />
+    }
+    @case ('banner') {
+      <app-banner class="full" [wide]="state()['wide'] === true" [heading]="text('heading')" headingId="demo-franja">
+        @if (state()['media'] === true) {
+          <app-stamp media />
+        }
+        <p>Cuéntame un poco más.</p>
+        <app-button label="Escríbeme" icon="pi pi-send" link="/contacto" />
+      </app-banner>
+    }
+    @case ('text-field') {
+      <app-text-field
+        fieldId="demo-email"
+        [label]="text('label')"
+        type="email"
+        [required]="state()['required'] === true"
+        [multiline]="state()['multiline'] === true"
+        error="Usa el formato nombre&#64;correo.com."
+        [control]="email"
+      />
+    }
+    @case ('select') {
+      <app-select
+        fieldId="demo-lista"
+        [label]="text('label')"
+        placeholder="Elige una opción"
+        [options]="areas"
+        [required]="state()['required'] === true"
+        [disabled]="state()['disabled'] === true"
+        [error]="state()['error'] === true ? 'Elige un área para continuar.' : ''"
+      />
+    }
+    @case ('checkbox') {
+      <app-checkbox
+        fieldId="demo-casilla"
+        [label]="text('label')"
+        [checked]="true"
+        [required]="state()['required'] === true"
+        [disabled]="state()['disabled'] === true"
+        [error]="state()['error'] === true ? 'Marca la casilla para continuar.' : ''"
+      />
+    }
+    @case ('switch') {
+      <app-checkbox
+        fieldId="demo-interruptor"
+        variant="switch"
+        [label]="text('label')"
+        [checked]="true"
+        [required]="state()['required'] === true"
+        [disabled]="state()['disabled'] === true"
+        [error]="state()['error'] === true ? 'No se guardó. Inténtalo de nuevo.' : ''"
+      />
+    }
+    @case ('radio-group') {
+      <app-radio-group
+        fieldId="demo-opciones"
+        [label]="text('label')"
+        [options]="channels"
+        value="correo"
+        [required]="state()['required'] === true"
+        [disabled]="state()['disabled'] === true"
+        [error]="state()['error'] === true ? 'Elige una opción para continuar.' : ''"
+      />
+    }
+    @case ('stats') {
+      <app-stats class="full" [metrics]="metrics" [variant]="$any(state()['variant'])" />
+    }
+    @case ('stepper') {
+      <app-stepper class="full" [steps]="steps()" />
+    }
+    @case ('vertical-stepper') {
+      <app-stepper class="narrow" [steps]="longSteps()" orientation="vertical" [current]="+text('current')" />
+    }
+    @case ('card') {
+      <app-card
+        [heading]="text('heading')"
+        text="Una frase corta que la explica."
+        [link]="state()['kind'] === 'link' ? '/proyectos' : ''"
+        [state]="cardState()"
+        [size]="$any(state()['size'])"
+        [iconPosition]="$any(state()['iconPosition'])"
+        [kicker]="state()['kicker'] === true ? 'Texto chico' : ''"
+        [badge]="state()['badge'] === true ? '3 proyectos' : ''"
+        [icon]="state()['icon'] === true ? 'pi pi-code' : ''"
+        [mark]="state()['mark'] === true ? 'TS' : ''"
+        [arrow]="state()['arrow'] === true"
+      />
+    }
+    @case ('data-table') {
+      <app-data-table class="full" label="Colores" [columns]="columns" [rows]="rows()" />
+    }
+    @case ('project-card') {
+      <app-project-card [project]="project()" />
+    }
+    @case ('client-block') {
+      <app-client-block
+        [class.full]="state()['compact'] !== true"
+        [client]="client()"
+        [compact]="state()['compact'] === true"
+      />
+    }
+    @case ('divider') {
+      <app-divider class="full" />
+    }
+    @case ('header') {
+      <app-header class="full" label="Principal de ejemplo" />
+    }
+    @case ('footer') {
+      <app-footer class="full" />
+    }
+    @case ('drawer') {
+      <app-button label="Abrir panel" icon="pi pi-bars" (pressed)="drawer.open()" />
+      <app-drawer #drawer label="Panel de ejemplo">
+        <app-card heading="Contenido" text="Aquí va el menú o lo que se necesite." />
+      </app-drawer>
+    }
+    @case ('spark') {
+      <span class="spark-demo"><app-spark /></span>
+    }
+    @case ('badge') {
+      <app-badge [value]="+text('value')" [label]="text('value') + ' proyectos'" />
+    }
+    @case ('breadcrumbs') {
+      <app-breadcrumbs label="Ruta de ejemplo" [items]="crumbs" />
+    }
+    @case ('heading') {
+      @switch (state()['size']) {
+        @case ('title') {
+          <h1 app-heading size="title" [start]="text('start')" [end]="text('end')">{{ text('text') }}</h1>
+        }
+        @case ('subtitle') {
+          <h2 app-heading>{{ text('text') }}</h2>
+        }
+        @default {
+          <h3 app-heading size="small">{{ text('text') }}</h3>
+        }
+      }
+    }
+    @case ('nav-item') {
+      <div class="narrow">
+        <app-nav-item label="Componentes" link="/ui-kit/componentes" [expandable]="state()['expandable'] === true" [open]="true" [note]="state()['note'] === true ? 'Solo tú' : ''">
+          <app-nav-item size="small" label="Átomos" [expandable]="true" [open]="true">
+            <app-nav-item size="small" label="Button" link="/ui-kit/componentes/button" />
+            <app-nav-item size="small" label="Tag" link="/ui-kit/componentes/tag" />
+          </app-nav-item>
+          <app-nav-item size="small" label="Moléculas" [expandable]="true" />
+        </app-nav-item>
+      </div>
+    }
+    @case ('do-dont') {
+      <app-do-dont
+        class="full"
+        [dont]="state()['list'] === true ? ['Aceptar', 'Clic aquí'] : ['Aceptar']"
+        [do]="state()['list'] === true ? ['Enviar mensaje', 'Ver todos los proyectos'] : ['Enviar mensaje']"
+      />
+    }
+    @case ('side-nav') {
+      <app-side-nav heading="Mi sección" headingLink="/ui-kit" [badge]="state()['badge'] === true ? 'v0.1.0' : ''" [items]="menu" />
+    }
+  }
+</div>

@@ -1,0 +1,118 @@
+:host {
+  display: block;
+  height: 100%;
+}
+.card {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  gap: var(--space-small);
+  padding: var(--space-small) var(--space-regular);
+  border: 1px solid transparent;
+  border-radius: var(--radius-medium) 0 var(--radius-medium) 0;
+  background:
+    radial-gradient(70% 90% at 100% 0%, var(--haze-lilac), transparent),
+    var(--card);
+  color: var(--text);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+/* La línea solo aparece al pasar el puntero o al llegar con el teclado */
+a.card:hover,
+a.card:focus-visible {
+  border-color: var(--detail);
+  box-shadow: var(--shadow-soft);
+  transform: translateY(-4px);
+}
+/* Cargando no recibe el puntero: la línea aparece al pasar sobre su lugar */
+:host(:hover) .skeleton {
+  border-color: var(--detail);
+}
+.view {
+  background: var(--surface-soft);
+}
+.pending {
+  background: var(--card);
+}
+.pending:hover {
+  border: 1px dashed var(--line-control);
+}
+.body {
+  min-width: 0;
+  flex: 1;
+  align-self: start;
+}
+.mark ~ .body,
+.body:has(~ i) {
+  align-self: center;
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-snug);
+  margin-bottom: var(--space-xsmall);
+}
+i {
+  font-size: 26px;
+}
+h3 {
+  font-family: var(--font-display);
+  font-size: var(--size-subtitle);
+  font-weight: var(--weight-regular);
+  line-height: 1.2;
+}
+p {
+  margin: var(--space-tiny) 0 0;
+  font-size: var(--size-note);
+}
+.kicker {
+  margin: 0 0 var(--space-tiny);
+  color: var(--text-soft);
+}
+.pending p {
+  color: var(--text-soft);
+}
+/* Presenta una sección */
+.big {
+  padding: var(--space-regular);
+  border-radius: var(--radius-large) 0 var(--radius-large) 0;
+}
+.big .top {
+  margin-bottom: var(--space-small);
+}
+.big i {
+  font-size: 32px;
+}
+.big h3 {
+  font-size: 26px;
+}
+.big p {
+  margin-top: var(--space-xsmall);
+  font-size: 1em;
+}
+.mark {
+  display: grid;
+  width: var(--touch);
+  aspect-ratio: 1;
+  flex: none;
+  place-items: center;
+  border-radius: var(--space-small) 0 var(--space-small) 0;
+  background: var(--haze-lilac);
+  color: var(--figure);
+  font-weight: var(--weight-bold);
+}
+.big .mark {
+  width: var(--space-large);
+}
+.mark i {
+  font-size: var(--size-title);
+}
+.logo {
+  width: 26px;
+  aspect-ratio: 1;
+  background: currentColor;
+  mask: center / contain no-repeat;
+}

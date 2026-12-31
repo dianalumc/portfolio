@@ -1,0 +1,22 @@
+:host {
+  display: block;
+  width: 168px;
+  text-align: center;
+}
+img {
+  display: block;
+  width: 144px;
+  height: 144px;
+  margin-inline: auto;
+  border: 3px solid var(--detail);
+  border-radius: 50%;
+  background: var(--brand);
+  box-shadow: 0 0 32px var(--haze-lilac);
+  object-fit: cover;
+  object-position: 50% 0;
+}
+p {
+  margin: var(--space-snug) 0 0;
+  font-size: var(--size-note);
+  font-weight: var(--weight-middle);
+}

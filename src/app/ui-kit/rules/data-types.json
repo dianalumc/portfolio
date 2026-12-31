@@ -1,0 +1,8 @@
+[
+  { "name": "Correo", "use": "Ingreso", "format": "nombre@correo.com", "rule": "Se aceptan espacios al inicio o al final. Debe tener @ y un dominio.", "message": "Usa el formato nombre@correo.com.", "no": "nombre@correo", "yes": "nombre@correo.com" },
+  { "name": "Texto obligatorio", "use": "Ingreso", "format": "Texto libre", "rule": "Solo espacios cuenta como vacío.", "message": "Escribe tu nombre.", "no": "(espacios en blanco)", "yes": "Diana" },
+  { "name": "Teléfono", "use": "Lectura", "format": "000 000 000", "rule": "Se muestra en grupos de tres. El enlace para llamar lleva el código del país.", "no": "900217417", "yes": "900 217 417" },
+  { "name": "Periodo", "use": "Lectura", "format": "Mmm. aaaa – mmm. aaaa", "rule": "Mes abreviado con punto y guion medio entre espacios.", "no": "09/2025-12/2026", "yes": "Set. 2025 – dic. 2026" },
+  { "name": "Cifra aproximada", "use": "Lectura", "format": "~000", "rule": "El signo ~ va pegado al número.", "no": "500 aprox.", "yes": "~500" },
+  { "name": "Rango", "use": "Lectura", "format": "00–00", "rule": "Guion medio sin espacios.", "no": "30 - 40", "yes": "30–40" }
+]

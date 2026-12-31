@@ -1,0 +1,67 @@
+<h1 app-heading size="title">Accesibilidad</h1>
+<p class="lead">
+  Un sitio bonito que alguien no puede usar está a medias. La meta es cumplir WCAG 2.2, nivel AA.
+</p>
+
+<section>
+  <h2 app-heading>Qué se cuida</h2>
+  <ul class="grid">
+    @for (item of rules.criteria; track item.title) {
+      <li><app-card [heading]="item.title" [text]="item.text" /></li>
+    }
+  </ul>
+</section>
+
+<section>
+  <h2 app-heading>Prueba el contraste</h2>
+  <p>Elige dos colores del UI kit y mira si se pueden usar juntos.</p>
+  <div class="checker">
+    <div class="controls">
+      <app-select fieldId="color-texto" label="Texto" [options]="colors" [(value)]="text" />
+      <app-select fieldId="color-fondo" label="Fondo" [options]="colors" [(value)]="background" />
+    </div>
+    <div
+      class="sample"
+      aria-hidden="true"
+      [style.color]="'var(' + text() + ')'"
+      [style.background]="'var(' + background() + ')'"
+    >
+      <span>Aa</span>Así se ve un texto
+    </div>
+    <div class="results" role="status">
+      <p class="ratio">{{ shown() }}<span class="sr-only"> de contraste</span></p>
+      <ul>
+        @for (item of results(); track item.name) {
+          <li>
+            <i class="pi" [class.pi-check-circle]="item.passes" [class.pi-times-circle]="!item.passes" aria-hidden="true"></i>
+            {{ item.name }}: <strong>{{ item.passes ? 'cumple' : 'no cumple' }}</strong> (mínimo {{ item.min }})
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 app-heading>Con el teclado</h2>
+  <app-data-table label="Teclas" [columns]="keyColumns" [rows]="rules.keyboard" />
+</section>
+
+<section>
+  <h2 app-heading>Por componente</h2>
+  @for (component of components; track component.id) {
+    <details>
+      <summary>{{ component.name }}</summary>
+      <ul>
+        @for (item of component.a11y; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </details>
+  }
+</section>
+
+<section>
+  <h2 app-heading>Cómo se revisa</h2>
+  <app-stepper [steps]="rules.review" orientation="vertical" />
+</section>

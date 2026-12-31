@@ -1,0 +1,135 @@
+<h1 app-heading size="title">Fundamentos</h1>
+<p class="lead">La base que comparten todos los componentes. Los valores se leen en vivo del código.</p>
+
+<section>
+  <h2 app-heading>Paleta</h2>
+  <p>Todos los colores del sitio, de oscuro a claro. El número es la luz: 0 es negro y 100, blanco. La lista sale del código y se actualiza sola.</p>
+  @for (family of palette; track family.name) {
+    <h3 app-heading size="small">{{ family.name }}</h3>
+    <ul class="colors">
+      @for (color of family.colors; track color.token) {
+        <li>
+          <span class="swatch" [style.background]="color.hex"></span>
+          <strong>{{ color.token }}</strong>
+          <code>{{ color.hex }}</code>
+          @if (color.brand) {
+            <small>{{ color.brand }}</small>
+          }
+        </li>
+      }
+    </ul>
+  }
+  <p>Los brillos y los vidrios son estos mismos colores con transparencia, por eso no se repiten aquí.</p>
+</section>
+
+<section>
+  <h2 app-heading>Color por función</h2>
+  <p>
+    Los componentes no piden “lavanda”: piden “borde” o “fondo de tarjeta”. Así, un tema oscuro solo
+    cambia estos valores y no hay que tocar los componentes.
+  </p>
+  <div class="roles">
+    @for (role of roles; track role.token) {
+      <div class="role">
+        <span data-theme="light" [style.background]="'var(' + role.token + ')'"></span>
+        <span data-theme="dark" [style.background]="'var(' + role.token + ')'"></span>
+        <div>
+          <strong>{{ role.name }}</strong>
+          <code>{{ role.token }}</code>
+        </div>
+      </div>
+    }
+  </div>
+  <p>A la izquierda, el valor del tema claro. A la derecha, el del tema oscuro.</p>
+</section>
+
+<section>
+  <h2 app-heading>Sombra y brillo</h2>
+  <p>Todo flota con una sombra suave. El brillo es la excepción: marca una etiqueta o un toast, y casi no se nota.</p>
+  <ul class="glows">
+    <li>
+      <span class="sample soft">Tarjeta</span>
+      <code>--shadow-soft</code>
+      <p>Tarjetas al pasar el puntero, botones y menús.</p>
+    </li>
+    <li>
+      <span class="sample highlight">Etiqueta</span>
+      <code>--highlight-shadow</code>
+      <p>Un dato que resalta: lila en modo claro y verde en modo oscuro.</p>
+    </li>
+    <li data-theme="dark">
+      <span class="sample danger">Error</span>
+      <code>--glow-danger</code>
+      <p>Un toast de error.</p>
+    </li>
+  </ul>
+</section>
+
+<section>
+  <h2 app-heading>Contraste</h2>
+  <p>El mínimo es 4.5 para texto normal y 3 para bordes de campos (WCAG AA). Lima sobre blanco llega a {{ limeOnWhite }}: por eso nunca se usa como texto ahí.</p>
+  <app-data-table class="space" label="Contraste por tema" [columns]="pairColumns" [rows]="pairs" />
+</section>
+
+<section>
+  <h2 app-heading>Tipografía</h2>
+  <div class="example-type">
+    <div class="panel">
+      <p class="display">Happy Monkey</p>
+      <p>Títulos y cifras. Da el tono cercano.</p>
+    </div>
+    <div class="panel">
+      <p class="ui">Google Sans</p>
+      <p>Textos, botones y formularios. Se lee bien en tamaños chicos.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 app-heading>Tamaños de letra</h2>
+  <ul class="spaces">
+    @for (size of sizes; track size.token) {
+      <li>
+        <span class="bar" [style.width]="size.value"></span>
+        <strong>{{ size.value }}</strong>
+        <span>{{ size.use }}</span>
+      </li>
+    }
+  </ul>
+</section>
+
+<section>
+  <h2 app-heading>Espacio</h2>
+  <ul class="spaces">
+    @for (space of spaces; track space.token) {
+      <li>
+        <span class="bar" [style.width]="space.value"></span>
+        <strong>{{ space.value }}</strong>
+        <span>{{ space.use }}</span>
+      </li>
+    }
+  </ul>
+</section>
+
+<section>
+  <h2 app-heading>Pantallas</h2>
+  <p>
+    Hay tres tamaños y solo dos cortes: 700 y 1000 px. Un componente que vive en espacios distintos mira su propio ancho,
+    no el de la pantalla.
+  </p>
+  <app-data-table class="space" label="Tamaños de pantalla" [columns]="screenColumns" [rows]="screens" />
+  <p>Lo que se toca apunta a 44 px de alto o más. Cada página se revisa en 360, 768 y 1440 px.</p>
+</section>
+
+<section>
+  <h2 app-heading>Forma</h2>
+  <p>Dos esquinas opuestas curvas y dos rectas. Es el rasgo que une tarjetas, bloques y campos. Los radios también son tokens.</p>
+  <ul class="shapes">
+    @for (radius of radii; track radius.token) {
+      <li [style.border-radius]="radius.value + ' 0 ' + radius.value + ' 0'">
+        <strong>{{ radius.value }}</strong>
+        <span>{{ radius.use }}</span>
+      </li>
+    }
+  </ul>
+</section>

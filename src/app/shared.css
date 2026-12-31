@@ -1,1 +1,24 @@
-:host { display: block; min-height: 100dvh; }
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+main {
+  flex: 1;
+  outline: none;
+}
+.skip-link {
+  position: fixed;
+  z-index: 20;
+  top: var(--space-xsmall);
+  left: var(--space-xsmall);
+  padding: var(--space-xsmall) var(--space-small);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--strong);
+  color: var(--on-strong);
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
